@@ -6,20 +6,15 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog'
 import { toast } from 'sonner'
-import { updatePassword, exportUserData, requestAccountDeletion } from '@/lib/actions/settings'
-import type { User } from '@/lib/types/database'
+import { updatePassword, exportUserData } from '@/lib/actions/settings'
+import { AccountDeletionSection } from '@/components/settings/account-deletion-section'
 
-export function AccountManagementSection({ user: _user }: { user: User }) {
+export function AccountManagementSection({
+  deletionScheduledFor,
+}: {
+  deletionScheduledFor: string | null
+}) {
   const t = useTranslations('settingsPage')
   return (
     <Card>
@@ -31,7 +26,7 @@ export function AccountManagementSection({ user: _user }: { user: User }) {
         <Separator />
         <DataExportSection />
         <Separator />
-        <AccountDeletionSection />
+        <AccountDeletionSection scheduledFor={deletionScheduledFor} />
       </CardContent>
     </Card>
   )
@@ -144,72 +139,6 @@ function DataExportSection() {
       <Button variant="outline" size="sm" onClick={handleExport} disabled={loading}>
         {loading ? t('working') : t('exportButton')}
       </Button>
-    </div>
-  )
-}
-
-function AccountDeletionSection() {
-  const t = useTranslations('settingsPage')
-  const [open, setOpen] = useState(false)
-  const [confirmText, setConfirmText] = useState('')
-  const [loading, setLoading] = useState(false)
-
-  async function handleDelete() {
-    setLoading(true)
-    try {
-      const result = await requestAccountDeletion()
-      if (result.error) {
-        toast.error(result.error)
-      } else {
-        toast.success(t('deleteRequested'))
-        setOpen(false)
-        setConfirmText('')
-      }
-    } catch {
-      toast.error(t('error'))
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  return (
-    <div className="space-y-3 rounded-lg border border-destructive/50 p-4">
-      <h3 className="text-sm font-medium text-destructive">{t('delete')}</h3>
-      <p className="text-sm text-muted-foreground">
-        {t('deleteNote')}
-      </p>
-      <Dialog open={open} onOpenChange={(nextOpen) => {
-        setOpen(nextOpen)
-        if (!nextOpen) setConfirmText('')
-      }}>
-        <DialogTrigger render={
-          <Button variant="destructive" size="sm" />
-        }>
-          {t('deleteButton')}
-        </DialogTrigger>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t('deleteTitle')}</DialogTitle>
-            <DialogDescription>
-              {t('deleteConfirm')}
-            </DialogDescription>
-          </DialogHeader>
-          <Input
-            placeholder="DELETE"
-            value={confirmText}
-            onChange={(e) => setConfirmText(e.target.value)}
-          />
-          <DialogFooter>
-            <Button
-              variant="destructive"
-              onClick={handleDelete}
-              disabled={confirmText !== 'DELETE' || loading}
-            >
-              {loading ? t('working') : t('deleteButton')}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </div>
   )
 }
