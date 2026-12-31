@@ -13,6 +13,7 @@ ESL SaaS platform for Japanese English learners.
 
 ## Commands
 - `npm run dev` — start dev server
+- `vercel dev` — start dev server with AI voice (WebSocket upgrades need the Vercel runtime)
 - `npm run build` — production build
 - `npm test` — run Vitest tests
 - `npm run lint` — ESLint
@@ -23,11 +24,12 @@ ESL SaaS platform for Japanese English learners.
 - `src/app/[locale]/(tutor)/` — tutor dashboard
 - `src/app/[locale]/(admin)/` — admin dashboard
 - `src/app/[locale]/(auth)/` — login, signup
-- `src/app/api/` — API routes (Stripe webhooks, AI chat, Daily.co)
+- `src/app/api/` — API routes (Stripe webhooks, AI chat, AI voice WebSocket, Daily.co)
 - `src/components/` — React components
 - `src/lib/` — utilities, server actions, types
 - `src/messages/` — i18n JSON files (ja.json, en.json)
-- `voice-server/` — separate WebSocket server for real-time voice AI
+- `src/lib/voice/` — real-time voice AI, served by `src/app/api/voice/route.ts`
+- `voice-server/` — old standalone voice server, replaced by the above and unused
 - `supabase/migrations/` — database migrations
 
 ## Conventions

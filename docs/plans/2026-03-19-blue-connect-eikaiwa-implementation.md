@@ -4,7 +4,7 @@
 
 **Goal:** Build a full-featured ESL SaaS for Japanese English learners with AI tutoring, structured courses, and a live tutor marketplace.
 
-**Architecture:** Monolithic Next.js 15 App Router app with Supabase (auth, DB, realtime, storage) as backend. Stripe for payments. Daily.co for video. Claude + Deepgram + ElevenLabs + Azure Speech for AI tutoring. Separate WebSocket server for real-time voice. Deployed on Vercel.
+**Architecture:** Monolithic Next.js 15 App Router app with Supabase (auth, DB, realtime, storage) as backend. Stripe for payments. Daily.co for video. Claude + Deepgram + ElevenLabs + Azure Speech for AI tutoring. WebSocket route (`/api/voice`) for real-time voice. Deployed on Vercel.
 
 **Tech Stack:** Next.js 15, TypeScript, Tailwind CSS, shadcn/ui, Supabase, Stripe, Daily.co, next-intl, Upstash Redis, Resend, Anthropic SDK, Deepgram SDK, ElevenLabs SDK, Azure Speech SDK
 
@@ -197,7 +197,6 @@ RESEND_API_KEY=re_...
 
 # App
 NEXT_PUBLIC_APP_URL=http://localhost:3000
-VOICE_WS_URL=ws://localhost:8080
 ```
 
 **Step 2: Ensure .gitignore includes .env.local**
@@ -3965,6 +3964,8 @@ git commit -m "feat: add pricing page with three subscription tiers"
 
 ## Phase 11: AI Voice (WebSocket Server)
 
+> **Superseded (2026-12-31):** voice now runs in the Next.js app as a Vercel Function: `src/app/api/voice/route.ts` and `src/lib/voice/`. See "Voice WebSocket Route" in `2026-03-19-fully-featured-modules-design.md`. The steps below describe the original standalone server.
+
 ### Task 11.1: Voice WebSocket Server Setup
 
 **Files:**
@@ -4892,7 +4893,7 @@ ESL SaaS platform for Japanese English learners.
 - `src/components/` — React components
 - `src/lib/` — utilities, server actions, types
 - `src/messages/` — i18n JSON files (ja.json, en.json)
-- `voice-server/` — separate WebSocket server for real-time voice AI
+- `src/lib/voice/` — real-time voice AI, served by `src/app/api/voice/route.ts`
 - `supabase/migrations/` — database migrations
 
 ## Conventions
@@ -4929,7 +4930,7 @@ git commit -m "feat: add CLAUDE.md project configuration"
 8. Tutor Marketplace (needs Phase 4, 5)
 9. Lesson Room (needs Phase 8)
 10. Landing & Pricing (needs Phase 4)
-11. AI Voice Server (independent, needs Phase 6 concepts)
+11. AI Voice (needs Phase 6 concepts)
 12. Admin Dashboard (needs Phase 4)
 13. Progress & Gamification (needs Phase 4)
 14. Email Notifications (needs Phase 8)

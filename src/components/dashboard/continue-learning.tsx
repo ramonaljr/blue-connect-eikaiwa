@@ -88,7 +88,11 @@ export function ContinueLearning({ recentConversation, recentCourseProgress }: C
                 <p className="text-xs text-muted-foreground mt-1 truncate">{lastMessage}</p>
               )}
             </div>
-            <Link href="/dashboard/ai-chat">
+            <Link
+              href={
+                recentConversation.mode === 'text_chat' ? '/dashboard/ai-chat' : '/dashboard/ai-voice'
+              }
+            >
               <Button size="sm" variant="outline">続ける</Button>
             </Link>
           </div>
