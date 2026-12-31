@@ -1,4 +1,5 @@
 import { requireAuth } from '@/lib/auth/guard'
+import { createClient } from '@/lib/supabase/server'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ProfileForm } from '@/components/settings/profile-form'
 import { AvatarUpload } from '@/components/settings/avatar-upload'
@@ -9,6 +10,12 @@ import { AccountManagementSection } from '@/components/settings/account-manageme
 
 export default async function SettingsPage() {
   const user = await requireAuth()
+  const supabase = await createClient()
+  const { data: deletion } = await supabase
+    .from('account_deletion_requests')
+    .select('scheduled_for')
+    .eq('user_id', user.id)
+    .maybeSingle()
 
   return (
     <div className="space-y-6">
@@ -36,7 +43,7 @@ export default async function SettingsPage() {
           <ConnectedAccountsSection user={user} />
         </TabsContent>
         <TabsContent value="account">
-          <AccountManagementSection user={user} />
+          <AccountManagementSection deletionScheduledFor={deletion?.scheduled_for ?? null} />
         </TabsContent>
       </Tabs>
     </div>
