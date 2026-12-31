@@ -198,29 +198,3 @@ export async function exportUserData() {
     return { error: 'Failed to export user data' }
   }
 }
-
-export async function requestAccountDeletion() {
-  try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-
-    if (!user) {
-      return { error: 'Not authenticated' }
-    }
-
-    const { error } = await supabase.from('notifications').insert({
-      user_id: user.id,
-      type: 'system',
-      title: 'アカウント削除リクエスト',
-      body: 'アカウントは30日後に削除される予定です。キャンセルするには設定ページをご確認ください。',
-    })
-
-    if (error) {
-      return { error: error.message }
-    }
-
-    return { success: true }
-  } catch {
-    return { error: 'Failed to request account deletion' }
-  }
-}

@@ -509,9 +509,20 @@
       "exportButton": "Export Data",
       "exporting": "Exporting...",
       "deleteAccount": "Delete Account",
-      "deleteWarning": "Deleting your account will permanently remove all data after 30 days. This action cannot be undone.",
+      "deleteWarning": "Your account and all its data will be permanently deleted after 30 days. You can change your mind until then. Any paid plan stops renewing now.",
       "deleteConfirm": "Type \"DELETE\" to confirm",
-      "deleteButton": "Delete Account"
+      "deleteButton": "Delete Account",
+      "deleteSchedule": "Schedule deletion",
+      "deleteScheduled": "Your account will be deleted on {date}. Until then you can keep using it or change your mind.",
+      "deleteCancel": "Keep my account",
+      "deleteCanceled": "Your account will not be deleted. If you had a paid plan, turn renewal back on in the Plan tab.",
+      "deleteErrors": {
+        "upcoming_lessons": "You still have a booked lesson. Cancel it or take it first, then try again.",
+        "unpaid_payouts": "You are still owed earnings. Your account can be deleted once they have been paid.",
+        "unauthenticated": "Please log in again.",
+        "too_late": "This can no longer be canceled because the deletion date has passed.",
+        "failed": "Something went wrong. Please try again."
+      }
     }
   },
   "aiChat": {
@@ -1298,13 +1309,7 @@
     "export": "Export your data",
     "exportNote": "Download all your learning data as JSON.",
     "exportButton": "Export data",
-    "exported": "Data exported",
-    "delete": "Delete account",
-    "deleteNote": "All your data is removed after 30 days. This cannot be undone.",
-    "deleteButton": "Delete account",
-    "deleteTitle": "Delete your account?",
-    "deleteConfirm": "This cannot be undone. Type “DELETE” to confirm.",
-    "deleteRequested": "We received your request to delete the account"
+    "exported": "Data exported"
   },
   "cancelLesson": {
     "title": "Cancel this lesson?",

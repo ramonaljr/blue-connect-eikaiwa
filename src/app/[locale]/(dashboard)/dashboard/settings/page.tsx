@@ -8,9 +8,16 @@ import { ProfileForm } from '@/components/settings/profile-form'
 import { SubscriptionSection } from '@/components/settings/subscription-section'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { requireAuth } from '@/lib/auth/guard'
+import { createClient } from '@/lib/supabase/server'
 
 export default async function SettingsPage() {
   const [user, t] = await Promise.all([requireAuth(), getTranslations('settingsPage')])
+  const supabase = await createClient()
+  const { data: deletion } = await supabase
+    .from('account_deletion_requests')
+    .select('scheduled_for')
+    .eq('user_id', user.id)
+    .maybeSingle()
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -29,7 +36,7 @@ export default async function SettingsPage() {
         <TabsContent value="subscription"><SubscriptionSection user={user} /></TabsContent>
         <TabsContent value="account" className="space-y-6">
           <ConnectedAccountsSection user={user} />
-          <AccountManagementSection user={user} />
+          <AccountManagementSection deletionScheduledFor={deletion?.scheduled_for ?? null} />
         </TabsContent>
       </Tabs>
     </div>

@@ -509,9 +509,20 @@
       "exportButton": "データをエクスポート",
       "exporting": "エクスポート中...",
       "deleteAccount": "アカウント削除",
-      "deleteWarning": "アカウントを削除すると、30日後にすべてのデータが完全に削除されます。この操作は取り消せません。",
+      "deleteWarning": "アカウントとすべてのデータは30日後に完全に削除されます。それまでは取り消せます。有料プランの自動更新はすぐに停止します。",
       "deleteConfirm": "確認のため「DELETE」と入力してください",
-      "deleteButton": "アカウントを削除"
+      "deleteButton": "アカウントを削除",
+      "deleteSchedule": "削除を予約する",
+      "deleteScheduled": "アカウントは{date}に削除されます。それまでは引き続きご利用いただけ、取り消しもできます。",
+      "deleteCancel": "アカウントを残す",
+      "deleteCanceled": "アカウントの削除を取り消しました。有料プランをご利用だった場合は、「プラン」タブから自動更新を再開してください。",
+      "deleteErrors": {
+        "upcoming_lessons": "予約中のレッスンがあります。キャンセルまたは受講後に、もう一度お試しください。",
+        "unpaid_payouts": "未払いの報酬があります。お支払いの完了後にアカウントを削除できます。",
+        "unauthenticated": "もう一度ログインしてください。",
+        "too_late": "削除予定日を過ぎているため、取り消せません。",
+        "failed": "エラーが発生しました。もう一度お試しください。"
+      }
     }
   },
   "aiChat": {
@@ -1298,13 +1309,7 @@
     "export": "データの書き出し",
     "exportNote": "学習データをすべてJSON形式でダウンロードできます。",
     "exportButton": "データを書き出す",
-    "exported": "データを書き出しました",
-    "delete": "アカウントの削除",
-    "deleteNote": "削除すると、30日後にすべてのデータが消えます。元に戻すことはできません。",
-    "deleteButton": "アカウントを削除する",
-    "deleteTitle": "アカウントを削除しますか？",
-    "deleteConfirm": "元に戻すことはできません。確認のため「DELETE」と入力してください。",
-    "deleteRequested": "削除の申請を受け付けました"
+    "exported": "データを書き出しました"
   },
   "cancelLesson": {
     "title": "レッスンをキャンセルしますか？",
