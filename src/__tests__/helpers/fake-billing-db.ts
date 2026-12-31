@@ -2,7 +2,10 @@ type Row = Record<string, unknown>
 type DbError = { code: string; message: string }
 type Result = { data: unknown; error: DbError | null }
 
-const PRIMARY_KEYS: Record<string, string> = { processed_stripe_events: 'event_id' }
+const PRIMARY_KEYS: Record<string, string> = {
+  processed_stripe_events: 'event_id',
+  account_deletion_requests: 'user_id',
+}
 
 // In-memory stand-in for the parts of supabase-js the billing code uses. Like
 // the real client it RETURNS errors instead of throwing, and it enforces
@@ -69,6 +72,14 @@ export function createFakeBillingDb(seed: Record<string, Row[]> = {}) {
       delete: () => ((op = 'delete'), q),
       eq: (c: string, v: unknown) => (filters.push((r) => r[c] === v), q),
       neq: (c: string, v: unknown) => (filters.push((r) => r[c] !== v), q),
+      in: (c: string, v: unknown[]) => (filters.push((r) => v.includes(r[c])), q),
+      gt: (c: string, v: string) => (filters.push((r) => String(r[c]) > v), q),
+      or: (expr: string) => {
+        const parts = expr.split(',').map((p) => p.split('.eq.'))
+        filters.push((r) => parts.some(([c, v]) => r[c] === v))
+        return q
+      },
+      limit: () => q,
       single: one(true),
       maybeSingle: one(false),
       then: (ok: (r: Result) => unknown, no?: (e: unknown) => unknown) =>

@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => {
     createCustomer: vi.fn(),
     createCheckout: vi.fn(),
     createPortal: vi.fn(),
+    updateSubscription: vi.fn(),
   }
 })
 
@@ -24,7 +25,7 @@ vi.mock('@/lib/stripe/client', () => ({
     customers: { create: mocks.createCustomer },
     checkout: { sessions: { create: mocks.createCheckout } },
     billingPortal: { sessions: { create: mocks.createPortal } },
-    subscriptions: { list: async () => ({ data: mocks.subscriptions }) },
+    subscriptions: { list: async () => ({ data: mocks.subscriptions }), update: mocks.updateSubscription },
   }),
 }))
 vi.mock('@/lib/supabase/server', () => ({
@@ -34,9 +35,11 @@ vi.mock('@/lib/supabase/server', () => ({
   }),
 }))
 vi.mock('@/lib/supabase/service', () => ({ createServiceClient: () => mocks.serviceDb }))
+vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }))
 vi.mock('next/headers', () => ({ headers: async () => new Headers({ origin: 'https://app.test' }) }))
 vi.mock('@/lib/observability', () => ({ captureException: vi.fn(), captureEvent: vi.fn() }))
 
+import { requestAccountDeletion } from '@/lib/actions/account-deletion'
 import { createCheckoutSession, createCustomerPortalSession, purchaseCredits } from '@/lib/actions/stripe'
 import { POST as checkoutRoute } from '@/app/api/stripe/checkout/route'
 
@@ -79,6 +82,14 @@ describe('first upgrade from Settings', () => {
       })
     )
     expect(await createCustomerPortalSession()).toEqual({ url: 'https://stripe.test/portal' })
+  })
+
+  it('lets a later account deletion stop the plan from renewing', async () => {
+    await createCheckoutSession('pro')
+    mocks.subscriptions = [proSubscription]
+
+    expect(await requestAccountDeletion()).toHaveProperty('scheduledFor')
+    expect(mocks.updateSubscription).toHaveBeenCalledWith('sub_1', { cancel_at_period_end: true })
   })
 
   it('reuses the saved customer', async () => {
