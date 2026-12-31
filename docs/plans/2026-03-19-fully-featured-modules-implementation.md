@@ -4,7 +4,7 @@
 
 **Goal:** Implement all 8 learner dashboard modules to full production depth, delivered in 5 feature slices.
 
-**Architecture:** Vertical feature slices building on existing Next.js 15 App Router codebase with Supabase backend. Each slice adds DB migrations, TypeScript types, server actions, API routes, and React components. The voice server (Railway WebSocket) is extended in Slice 2.
+**Architecture:** Vertical feature slices building on existing Next.js 15 App Router codebase with Supabase backend. Each slice adds DB migrations, TypeScript types, server actions, API routes, and React components. The voice server (WebSocket) is extended in Slice 2.
 
 **Tech Stack:** Next.js 15, TypeScript, Tailwind CSS, shadcn/ui, Supabase (PostgreSQL + Auth + Realtime + Storage), Stripe, Claude API, Deepgram, ElevenLabs, Azure Speech, Daily.co, Upstash Redis, next-intl, Vitest, framer-motion
 

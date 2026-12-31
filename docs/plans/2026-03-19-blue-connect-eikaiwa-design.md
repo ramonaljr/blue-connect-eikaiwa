@@ -9,7 +9,7 @@ Blue Connect Eikaiwa is a SaaS ESL platform targeting Japanese learners who want
 
 ## Architecture
 
-Monolithic Next.js 15 (App Router) application with Supabase as the backend, deployed on Vercel. A separate WebSocket server on Railway handles real-time AI voice conversations where serverless timeout limits would be a problem.
+Monolithic Next.js 15 (App Router) application with Supabase as the backend, deployed on Vercel. Real-time AI voice conversations use a WebSocket server (`voice-server/`), planned for Vercel Functions and not deployed yet. Sessions must reconnect when they reach the function duration limit.
 
 ### Stack
 
@@ -29,7 +29,7 @@ Monolithic Next.js 15 (App Router) application with Supabase as the backend, dep
 | Video Calls | Daily.co |
 | Payments | Stripe (subscriptions + Connect for payouts) |
 | Email | Resend |
-| Voice Server | Railway (WebSocket) |
+| Voice Server | Vercel Functions (WebSocket), planned |
 | Monitoring | Vercel Analytics + Sentry |
 | CI/CD | GitHub Actions → Vercel |
 | i18n | next-intl |
@@ -56,7 +56,7 @@ Monolithic Next.js 15 (App Router) application with Supabase as the backend, dep
     └─────────────────────┘  │  - Daily.co          │
                              └──────────────────────┘
                     ┌──────────────────────┐
-                    │  Railway (WebSocket)  │
+                    │  Vercel (WebSocket)   │
                     │  Voice conversation   │
                     │  server for real-time │
                     │  AI voice sessions    │
@@ -134,7 +134,7 @@ Monolithic Next.js 15 (App Router) application with Supabase as the backend, dep
 ### Voice WebSocket Flow
 
 ```
-Client → audio chunk → Railway WS → Deepgram STT → Claude → ElevenLabs TTS → Client
+Client → audio chunk → Voice WS → Deepgram STT → Claude → ElevenLabs TTS → Client
                                   → Azure Speech → pronunciation score → Client
 ```
 

@@ -196,10 +196,10 @@ ALTER TABLE ai_conversations ADD COLUMN title text;
 - "Practice again" / "Try different scenario" buttons
 - Score saved to `ai_conversations` table
 
-#### Voice WebSocket Server (Railway)
+#### Voice WebSocket Server
 ```
 Browser (MediaRecorder)
-  → WebSocket → Railway Server
+  → WebSocket → Voice Server
   → Deepgram STT (streaming)
   → Claude API (streaming response)
   → ElevenLabs TTS (streaming audio)
@@ -658,7 +658,7 @@ ALTER TABLE users ADD COLUMN weekly_email_opt_in boolean DEFAULT true;
 - `/api/stripe/checkout` — Credit purchase
 - `/api/export` — User data export
 
-### Voice Server (Railway)
+### Voice Server
 - Complete WebSocket server: `voice-server/src/`
 - Deepgram, Claude, ElevenLabs, Azure Speech integration
-- Dockerfile for Railway deployment
+- Dockerfile for container builds

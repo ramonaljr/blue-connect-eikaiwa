@@ -4,7 +4,7 @@
 
 **Goal:** Build a full-featured ESL SaaS for Japanese English learners with AI tutoring, structured courses, and a live tutor marketplace.
 
-**Architecture:** Monolithic Next.js 15 App Router app with Supabase (auth, DB, realtime, storage) as backend. Stripe for payments. Daily.co for video. Claude + Deepgram + ElevenLabs + Azure Speech for AI tutoring. Separate Railway WebSocket server for real-time voice. Deployed on Vercel.
+**Architecture:** Monolithic Next.js 15 App Router app with Supabase (auth, DB, realtime, storage) as backend. Stripe for payments. Daily.co for video. Claude + Deepgram + ElevenLabs + Azure Speech for AI tutoring. Separate WebSocket server for real-time voice. Deployed on Vercel.
 
 **Tech Stack:** Next.js 15, TypeScript, Tailwind CSS, shadcn/ui, Supabase, Stripe, Daily.co, next-intl, Upstash Redis, Resend, Anthropic SDK, Deepgram SDK, ElevenLabs SDK, Azure Speech SDK
 
