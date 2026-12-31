@@ -1,4 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["hnd1"]
+  "regions": ["hnd1"],
+  "functions": {
+    "src/app/api/jobs/delete-accounts/route.ts": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "delete-accounts": {
+      "schedule": "0 3 * * *",
+      "timezone": "Asia/Tokyo",
+      "function": "api/jobs/delete-accounts"
+    }
+  }
 }
