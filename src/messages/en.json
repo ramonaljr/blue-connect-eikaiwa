@@ -986,7 +986,6 @@
     "rebook": "Book again",
     "reason": "Reason: {reason}",
     "refundFull": "Credit returned in full",
-    "refundHalf": "50% of the credit returned",
     "refundNone": "No credit returned",
     "stars": "{count} out of 5"
   },
@@ -1311,8 +1310,7 @@
     "title": "Cancel this lesson?",
     "note": "How much credit you get back depends on how soon it starts.",
     "full": "You get the full credit back.",
-    "half": "You get 50% of the credit back.",
-    "none": "It starts in less than 2 hours, so no credit comes back.",
+    "none": "It starts in less than 24 hours, so no credit comes back.",
     "reason": "Reason (optional)",
     "back": "Go back",
     "confirm": "Cancel lesson",
