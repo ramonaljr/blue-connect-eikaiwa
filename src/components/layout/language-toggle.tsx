@@ -1,23 +1,26 @@
 'use client'
 
-import { useLocale } from 'next-intl'
-import { useRouter, usePathname } from 'next/navigation'
+import { useLocale, useTranslations } from 'next-intl'
+import { usePathname, useRouter } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 
 export function LanguageToggle() {
   const locale = useLocale()
+  const t = useTranslations('common')
   const router = useRouter()
   const pathname = usePathname()
-
-  function switchLocale() {
-    const newLocale = locale === 'ja' ? 'en' : 'ja'
-    const newPath = pathname.replace(`/${locale}`, `/${newLocale}`)
-    router.push(newPath)
-  }
+  const next = locale === 'ja' ? 'en' : 'ja'
 
   return (
-    <Button variant="ghost" size="sm" onClick={switchLocale}>
-      {locale === 'ja' ? 'EN' : '日本語'}
+    <Button
+      variant="ghost"
+      size="lg"
+      className="px-3"
+      lang={next}
+      aria-label={t('switchLanguage')}
+      onClick={() => router.replace(pathname, { locale: next })}
+    >
+      {next === 'en' ? 'EN' : '日本語'}
     </Button>
   )
 }

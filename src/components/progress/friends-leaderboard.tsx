@@ -45,7 +45,7 @@ export function FriendsLeaderboard({ userId }: { userId: string }) {
   return (
     <div className="space-y-4">
       {pending.length > 0 && (
-        <Card className="border-amber-200">
+        <Card className="border-border">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm">フレンドリクエスト</CardTitle>
           </CardHeader>
@@ -89,7 +89,7 @@ export function FriendsLeaderboard({ userId }: { userId: string }) {
                   </div>
                   <div className="flex items-center gap-3 text-sm">
                     <span>{f.xp} XP</span>
-                    <span className="flex items-center gap-1"><Flame className="h-3 w-3 text-orange-500" />{f.streak_days}</span>
+                    <span className="flex items-center gap-1"><Flame className="h-3 w-3 text-primary" />{f.streak_days}</span>
                   </div>
                 </div>
               ))}

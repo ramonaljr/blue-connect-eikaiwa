@@ -23,9 +23,9 @@ type Ranking = {
 }
 
 function RankIcon({ rank }: { rank: number }) {
-  if (rank === 1) return <Crown className="h-5 w-5 text-yellow-500" />
-  if (rank === 2) return <Medal className="h-5 w-5 text-gray-400" />
-  if (rank === 3) return <Medal className="h-5 w-5 text-amber-600" />
+  if (rank === 1) return <Crown className="h-5 w-5 text-primary" />
+  if (rank === 2) return <Medal className="h-5 w-5 text-muted-foreground" />
+  if (rank === 3) return <Medal className="h-5 w-5 text-primary" />
   return <span className="w-5 text-center text-sm font-semibold text-muted-foreground">{rank}</span>
 }
 

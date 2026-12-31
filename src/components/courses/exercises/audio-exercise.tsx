@@ -208,7 +208,7 @@ export function AudioExercise({ exercise, locale, testMode: _testMode, onComplet
             {submitted &&
               (subType === 'comprehension' ? (
                 isCorrect ? (
-                  <Badge className="bg-green-500">
+                  <Badge className="bg-success">
                     <CheckCircle className="mr-1 h-3 w-3" /> 正解!
                   </Badge>
                 ) : (
@@ -217,7 +217,7 @@ export function AudioExercise({ exercise, locale, testMode: _testMode, onComplet
                   </Badge>
                 )
               ) : (
-                <Badge className={dictationScore >= 80 ? 'bg-green-500' : dictationScore >= 50 ? 'bg-yellow-500' : 'bg-red-500'}>
+                <Badge className={dictationScore >= 80 ? 'bg-success' : dictationScore >= 50 ? 'bg-primary' : 'bg-destructive'}>
                   {dictationScore}%
                 </Badge>
               ))}
@@ -265,11 +265,11 @@ export function AudioExercise({ exercise, locale, testMode: _testMode, onComplet
                       !submitted && isSelected && 'border-primary bg-primary/10',
                       submitted &&
                         isCorrectAnswer &&
-                        'border-green-500 bg-green-50 dark:bg-green-950/30',
+                        'border-success bg-success/10',
                       submitted &&
                         isSelected &&
                         !isCorrectAnswer &&
-                        'border-red-500 bg-red-50 dark:bg-red-950/30'
+                        'border-destructive bg-destructive/10 '
                     )}
                   >
                     {option}
@@ -328,8 +328,8 @@ export function AudioExercise({ exercise, locale, testMode: _testMode, onComplet
                         className={cn(
                           'rounded px-1.5 py-0.5 text-sm font-mono',
                           diff.correct
-                            ? 'bg-green-100 text-green-800 dark:bg-green-950/50 dark:text-green-300'
-                            : 'bg-red-100 text-red-800 dark:bg-red-950/50 dark:text-red-300 line-through'
+                            ? 'bg-success/10 text-success '
+                            : 'bg-destructive/10 text-destructive line-through'
                         )}
                       >
                         {diff.word}

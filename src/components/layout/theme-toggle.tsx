@@ -1,6 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
+import { useTranslations } from 'next-intl'
 import { Moon, Sun } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
@@ -19,6 +20,7 @@ function getServerSnapshot() {
 }
 
 export function ThemeToggle() {
+  const t = useTranslations('common')
   const dark = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerSnapshot)
 
   function toggle() {
@@ -28,7 +30,7 @@ export function ThemeToggle() {
   }
 
   return (
-    <Button variant="ghost" size="icon-sm" onClick={toggle} title={dark ? 'Light mode' : 'Dark mode'}>
+    <Button variant="ghost" size="icon-lg" onClick={toggle} aria-label={dark ? t('useLight') : t('useDark')}>
       {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </Button>
   )

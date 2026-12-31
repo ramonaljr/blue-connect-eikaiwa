@@ -1,128 +1,66 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { ChoiceGroup } from '@/components/ui/choice-group'
 import type { AIPersonality } from '@/lib/types/database'
 
 interface GoalSettingProps {
-  onComplete: (data: {
-    dailyGoalMinutes: number
-    preferredTopics: string[]
-    aiPersonality: AIPersonality
-  }) => void
+  pending: boolean
+  onComplete: (data: { dailyGoalMinutes: number; preferredTopics: string[]; aiPersonality: AIPersonality }) => void
 }
 
-const DAILY_GOALS = [
-  { minutes: 5, label: '5分', description: 'カジュアルに' },
-  { minutes: 10, label: '10分', description: 'ちょうどいい' },
-  { minutes: 15, label: '15分', description: 'しっかり' },
-  { minutes: 30, label: '30分', description: '本気モード' },
-]
+const MINUTES = [5, 10, 15, 30]
+const TOPICS = ['daily_conversation', 'business', 'travel', 'toeic', 'eiken', 'academic'] as const
+const PERSONALITIES = ['friendly', 'balanced', 'strict'] as const
 
-const TOPICS = [
-  { key: 'daily_conversation', label: '日常会話' },
-  { key: 'business', label: 'ビジネス英語' },
-  { key: 'travel', label: '旅行英語' },
-  { key: 'toeic', label: 'TOEIC対策' },
-  { key: 'eiken', label: '英検対策' },
-  { key: 'academic', label: 'アカデミック英語' },
-]
-
-const PERSONALITIES: { key: AIPersonality; label: string; description: string }[] = [
-  { key: 'friendly', label: 'フレンドリー', description: '優しく楽しく教えてくれます' },
-  { key: 'balanced', label: 'バランス', description: '褒めながらもしっかり指導' },
-  { key: 'strict', label: 'ストリクト', description: '厳しく正確に指導します' },
-]
-
-export function GoalSetting({ onComplete }: GoalSettingProps) {
-  const [step, setStep] = useState<'minutes' | 'topics' | 'personality'>('minutes')
-  const [dailyGoalMinutes, setDailyGoalMinutes] = useState(10)
-  const [preferredTopics, setPreferredTopics] = useState<string[]>([])
-  const [aiPersonality, setAiPersonality] = useState<AIPersonality>('friendly')
-
-  const toggleTopic = (key: string) => {
-    setPreferredTopics(prev =>
-      prev.includes(key) ? prev.filter(t => t !== key) : [...prev, key]
-    )
-  }
-
-  if (step === 'minutes') {
-    return (
-      <Card className="mx-auto max-w-lg">
-        <CardHeader>
-          <CardTitle>毎日の学習目標は？</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {DAILY_GOALS.map(g => (
-            <Button
-              key={g.minutes}
-              variant={dailyGoalMinutes === g.minutes ? 'default' : 'outline'}
-              className="w-full justify-between"
-              onClick={() => { setDailyGoalMinutes(g.minutes); setStep('topics') }}
-            >
-              <span>{g.label}</span>
-              <span className="text-sm opacity-70">{g.description}</span>
-            </Button>
-          ))}
-        </CardContent>
-      </Card>
-    )
-  }
-
-  if (step === 'topics') {
-    return (
-      <Card className="mx-auto max-w-lg">
-        <CardHeader>
-          <CardTitle>興味のあるトピックは？（複数選択可）</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {TOPICS.map(t => (
-            <Button
-              key={t.key}
-              variant={preferredTopics.includes(t.key) ? 'default' : 'outline'}
-              className="w-full justify-start"
-              onClick={() => toggleTopic(t.key)}
-            >
-              {t.label}
-            </Button>
-          ))}
-          <Button
-            className="mt-4 w-full"
-            disabled={preferredTopics.length === 0}
-            onClick={() => setStep('personality')}
-          >
-            次へ
-          </Button>
-        </CardContent>
-      </Card>
-    )
-  }
+export function GoalSetting({ pending, onComplete }: GoalSettingProps) {
+  const t = useTranslations('onboarding')
+  const ts = useTranslations('settingsPage')
+  const [step, setStep] = useState(0)
+  const [minutes, setMinutes] = useState(10)
+  const [topics, setTopics] = useState<string[]>([])
+  const [personality, setPersonality] = useState<AIPersonality>('friendly')
 
   return (
-    <Card className="mx-auto max-w-lg">
-      <CardHeader>
-        <CardTitle>AIの性格を選んでください</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        {PERSONALITIES.map(p => (
-          <Button
-            key={p.key}
-            variant={aiPersonality === p.key ? 'default' : 'outline'}
-            className="w-full flex-col items-start gap-1 h-auto py-3"
-            onClick={() => setAiPersonality(p.key)}
-          >
-            <span className="font-medium">{p.label}</span>
-            <span className="text-xs opacity-70">{p.description}</span>
+    <div className="rounded-[2rem] border border-border bg-card p-5 md:p-9">
+      {step === 0 && (
+        <ChoiceGroup
+          legend={t('minutesTitle')}
+          options={MINUTES.map((value) => ({ value: String(value), label: t('minutes', { count: value }) }))}
+          selected={[String(minutes)]}
+          onToggle={(value) => setMinutes(Number(value))}
+        />
+      )}
+      {step === 1 && (
+        <ChoiceGroup
+          multiple
+          legend={t('topicsTitle')}
+          note={t('topicsNote')}
+          options={TOPICS.map((value) => ({ value, label: t(`topics.${value}`) }))}
+          selected={topics}
+          onToggle={(value) => setTopics((prev) => (prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]))}
+        />
+      )}
+      {step === 2 && (
+        <ChoiceGroup
+          legend={t('personalityTitle')}
+          options={PERSONALITIES.map((value) => ({ value, label: ts(`personalities.${value}`), note: ts(`personalityNotes.${value}`) }))}
+          selected={[personality]}
+          onToggle={(value) => setPersonality(value as AIPersonality)}
+        />
+      )}
+      <div className="mt-8 flex justify-between">
+        <Button variant="ghost" size="xl" onClick={() => setStep(step - 1)} className={step === 0 ? 'invisible' : undefined}>{t('back')}</Button>
+        {step < 2 ? (
+          <Button size="xl" disabled={step === 1 && topics.length === 0} onClick={() => setStep(step + 1)}>{t('next')}</Button>
+        ) : (
+          <Button size="xl" disabled={pending} onClick={() => onComplete({ dailyGoalMinutes: minutes, preferredTopics: topics, aiPersonality: personality })}>
+            {t(pending ? 'saving' : 'finish')}
           </Button>
-        ))}
-        <Button
-          className="mt-4 w-full"
-          onClick={() => onComplete({ dailyGoalMinutes, preferredTopics, aiPersonality })}
-        >
-          完了
-        </Button>
-      </CardContent>
-    </Card>
+        )}
+      </div>
+    </div>
   )
 }

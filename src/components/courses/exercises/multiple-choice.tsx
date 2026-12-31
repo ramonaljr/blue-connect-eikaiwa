@@ -176,7 +176,7 @@ export function MultipleChoice({ exercise, locale, testMode, onComplete }: Multi
             <Badge variant="outline">Multiple Choice</Badge>
             {submitted &&
               (isCorrect ? (
-                <Badge className="bg-green-500">
+                <Badge className="bg-success">
                   <CheckCircle className="mr-1 h-3 w-3" /> 正解!
                 </Badge>
               ) : (
@@ -230,11 +230,11 @@ export function MultipleChoice({ exercise, locale, testMode, onComplete }: Multi
                   !submitted && isSelected && 'border-primary bg-primary/10',
                   submitted &&
                     isCorrectAnswer &&
-                    'border-green-500 bg-green-50 dark:bg-green-950/30',
+                    'border-success bg-success/10',
                   submitted &&
                     isSelected &&
                     !isCorrectAnswer &&
-                    'border-red-500 bg-red-50 dark:bg-red-950/30'
+                    'border-destructive bg-destructive/10 '
                 )}
               >
                 {option}

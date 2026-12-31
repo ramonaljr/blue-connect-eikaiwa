@@ -33,10 +33,5 @@ export default async function TutorsPage({
     .map((p) => ({ ...p, user: byId.get(p.user_id) }))
     .filter((t): t is typeof t & { user: NonNullable<typeof t.user> } => Boolean(t.user))
 
-  return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">講師一覧</h1>
-      <TutorsPageContent tutors={tutors} locale={locale} />
-    </div>
-  )
+  return <TutorsPageContent tutors={tutors} locale={locale} />
 }

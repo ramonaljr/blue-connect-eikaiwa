@@ -148,7 +148,7 @@ export function Reorder({ exercise, locale, testMode: _testMode, onComplete }: R
           <Badge variant="outline">reorder</Badge>
           {submitted && (
             positionResults.every(Boolean) ? (
-              <Badge className="bg-green-500">
+              <Badge className="bg-success">
                 <CheckCircle className="mr-1 h-3 w-3" /> 正解
               </Badge>
             ) : (
@@ -176,9 +176,9 @@ export function Reorder({ exercise, locale, testMode: _testMode, onComplete }: R
               'flex w-full items-center gap-2 rounded-lg border-2 p-3 text-sm transition-colors '
 
             if (submitted && isCorrectPosition === true) {
-              className += 'border-green-500 bg-green-50'
+              className += 'border-success bg-success/10'
             } else if (submitted && isCorrectPosition === false) {
-              className += 'border-red-500 bg-red-50'
+              className += 'border-destructive bg-destructive/10'
             } else if (isSelected) {
               className += 'border-primary bg-primary/10'
             } else {
@@ -228,9 +228,9 @@ export function Reorder({ exercise, locale, testMode: _testMode, onComplete }: R
                 {submitted && (
                   <span>
                     {isCorrectPosition ? (
-                      <CheckCircle className="h-4 w-4 text-green-500" />
+                      <CheckCircle className="h-4 w-4 text-success" />
                     ) : (
-                      <XCircle className="h-4 w-4 text-red-500" />
+                      <XCircle className="h-4 w-4 text-destructive" />
                     )}
                   </span>
                 )}

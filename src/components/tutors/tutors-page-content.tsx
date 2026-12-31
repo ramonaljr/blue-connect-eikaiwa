@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react'
 import { useTranslations } from 'next-intl'
 import { TutorFilters, type TutorFilters as TutorFiltersType } from '@/components/tutors/tutor-filters'
+import { PageHeading } from '@/components/layout/page-heading'
 import { TutorCard } from '@/components/tutors/tutor-card'
 
 interface TutorsPageContentProps {
@@ -28,6 +29,7 @@ interface TutorsPageContentProps {
 
 export function TutorsPageContent({ tutors, locale }: TutorsPageContentProps) {
   const t = useTranslations('filters')
+  const td = useTranslations('tutorsDash')
   const [filters, setFilters] = useState<TutorFiltersType>({
     specialty: 'all',
     tutorType: 'all',
@@ -94,19 +96,23 @@ export function TutorsPageContent({ tutors, locale }: TutorsPageContentProps) {
   }, [tutors, filters, locale])
 
   return (
-    <div className="space-y-6">
-      <TutorFilters onFilterChange={setFilters} />
-
-      {filteredTutors.length > 0 ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredTutors.map((tutor) => (
-            <TutorCard key={tutor.id} tutor={tutor} locale={locale} />
-          ))}
+    <div className="mx-auto max-w-6xl">
+      <PageHeading title={td('title')} />
+      {tutors.length > 6 && (
+        <div className="mb-6">
+          <TutorFilters onFilterChange={setFilters} />
         </div>
+      )}
+      {filteredTutors.length > 0 ? (
+        <ul className="divide-y divide-border border-y border-border">
+          {filteredTutors.map((tutor) => (
+            <li key={tutor.id}>
+              <TutorCard tutor={tutor} locale={locale} />
+            </li>
+          ))}
+        </ul>
       ) : (
-        <p className="text-muted-foreground text-center py-12">
-          {t('noResults')}
-        </p>
+        <p className="py-12 text-base text-muted-foreground">{t('noResults')}</p>
       )}
     </div>
   )

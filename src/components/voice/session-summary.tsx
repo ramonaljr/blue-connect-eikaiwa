@@ -78,14 +78,14 @@ export function SessionSummary({
               {summary.corrections.map((correction, i) => (
                 <li key={i} className="text-sm">
                   <div className="flex items-start gap-2">
-                    <span className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full bg-orange-400" />
+                    <span className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full bg-primary" />
                     <div>
                       <p>
                         <span className="line-through text-muted-foreground">
                           {correction.original}
                         </span>
                         {' → '}
-                        <span className="font-medium text-green-600">
+                        <span className="font-medium text-success">
                           {correction.corrected}
                         </span>
                       </p>

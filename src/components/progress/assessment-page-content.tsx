@@ -1,37 +1,27 @@
 'use client'
 
-import { useTransition } from 'react'
-import { useRouter } from 'next/navigation'
-import { CEFRAssessment } from './cefr-assessment'
+import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
-import type { CEFRLevel } from '@/lib/types/database'
+import { PageHeading } from '@/components/layout/page-heading'
 import { createClient } from '@/lib/supabase/client'
+import type { CEFRLevel } from '@/lib/types/database'
+import { CEFRAssessment } from './cefr-assessment'
 
 export function AssessmentPageContent({ currentLevel, userId }: { currentLevel: CEFRLevel; userId: string }) {
-  const router = useRouter()
-  const [isPending, startTransition] = useTransition()
+  const t = useTranslations('assessmentPage')
 
-  const handleComplete = (newLevel: CEFRLevel) => {
-    if (newLevel !== currentLevel) {
-      startTransition(async () => {
-        const supabase = createClient()
-        await supabase.from('users').update({ english_level: newLevel }).eq('id', userId)
-        toast.success(`${newLevel}に昇格しました！`)
-        router.push('/dashboard/progress')
-      })
-    } else {
-      toast.info(`引き続き${currentLevel}で頑張りましょう！`)
-      setTimeout(() => router.push('/dashboard/progress'), 2000)
-    }
+  async function handleComplete(newLevel: CEFRLevel) {
+    if (newLevel === currentLevel) return
+    const { error } = await createClient().from('users').update({ english_level: newLevel }).eq('id', userId)
+    if (error) toast.error(t('saveFailed'))
   }
 
   return (
-    <div className="flex min-h-[60vh] items-center justify-center">
-      <div className="w-full max-w-lg space-y-4">
-        <h1 className="text-2xl font-bold text-center">CEFRレベルアセスメント</h1>
-        <p className="text-center text-muted-foreground">現在のレベル: {currentLevel}</p>
-        <CEFRAssessment currentLevel={currentLevel} onComplete={handleComplete} />
-      </div>
+    <div className="mx-auto max-w-3xl">
+      <PageHeading title={t('title')}>
+        <p className="text-base text-muted-foreground">{t('current', { level: currentLevel })}</p>
+      </PageHeading>
+      <CEFRAssessment currentLevel={currentLevel} onComplete={handleComplete} />
     </div>
   )
 }

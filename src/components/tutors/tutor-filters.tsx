@@ -9,7 +9,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from '@/components/ui/select'
 
 export interface TutorFilters {
@@ -97,7 +96,7 @@ export function TutorFilters({ onFilterChange }: TutorFiltersProps) {
           placeholder={t('searchTutors')}
           value={filters.search}
           onChange={(e) => handleSearchChange(e.target.value)}
-          className="pl-9"
+          className="h-11 pl-9 text-base"
         />
       </div>
 
@@ -107,8 +106,10 @@ export function TutorFilters({ onFilterChange }: TutorFiltersProps) {
           {TUTOR_TYPE_KEYS.map((type) => (
             <button
               key={type.value}
+              type="button"
+              aria-pressed={filters.tutorType === type.value}
               onClick={() => setFilters(prev => ({ ...prev, tutorType: type.value }))}
-              className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+              className={`inline-flex items-center rounded-full h-10 px-4 text-[0.9375rem] font-medium transition-colors ${
                 filters.tutorType === type.value
                   ? 'bg-primary text-primary-foreground'
                   : 'bg-muted text-muted-foreground hover:bg-muted/80'

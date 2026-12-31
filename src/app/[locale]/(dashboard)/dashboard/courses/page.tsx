@@ -1,47 +1,24 @@
-import { requireAuth } from '@/lib/auth/guard'
-import { createClient } from '@/lib/supabase/server'
 import { CoursesPageContent } from '@/components/courses/courses-page-content'
+import { requireAuth } from '@/lib/auth/guard'
+import { courseProgress } from '@/lib/course-progress'
+import { createClient } from '@/lib/supabase/server'
 
 export default async function CoursesPage() {
   const user = await requireAuth()
   const supabase = await createClient()
+  const [{ data: courses }, { data: progress }] = await Promise.all([
+    supabase.from('courses').select('*, course_units(id)').eq('is_published', true).order('sort_order'),
+    supabase.from('learner_progress').select('course_id, status').eq('user_id', user.id).not('unit_id', 'is', null),
+  ])
 
-  // Fetch courses with unit count
-  const { data: courses } = await supabase
-    .from('courses')
-    .select('*, course_units(id)')
-    .eq('is_published', true)
-    .order('sort_order')
-
-  // Add unit_count to each course
-  const coursesWithCount = (courses ?? []).map((c) => ({
-    ...c,
-    unit_count: (c.course_units as unknown[])?.length ?? 0,
-    course_units: undefined, // remove the join data
-  }))
-
-  const { data: progress } = await supabase
-    .from('learner_progress')
-    .select('course_id, status, score')
-    .eq('user_id', user.id)
-
-  // Build progress map as plain object (serializable for client component)
-  const progressMap: Record<string, number> = {}
-  if (progress) {
-    for (const p of progress) {
-      if (p.status === 'completed') {
-        progressMap[p.course_id] = 100
-      } else if (p.score) {
-        progressMap[p.course_id] = Math.round(p.score)
-      }
+  const items = (courses ?? []).map(({ course_units, ...course }) => {
+    const unitCount = (course_units as unknown[] | null)?.length ?? 0
+    return {
+      ...course,
+      unitCount,
+      progress: courseProgress(unitCount, (progress ?? []).filter((row) => row.course_id === course.id)),
     }
-  }
+  })
 
-  return (
-    <CoursesPageContent
-      courses={coursesWithCount}
-      progressMap={progressMap}
-      userLevel={user.english_level}
-    />
-  )
+  return <CoursesPageContent courses={items} userLevel={user.english_level} />
 }

@@ -18,7 +18,7 @@ export function RecordingPlayer({ recordingUrl, lessonDate, tutorName }: Recordi
     <Card>
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
-          <Video className="h-5 w-5 text-blue-600" />
+          <Video className="h-5 w-5 text-primary" />
           レッスン録画
         </CardTitle>
       </CardHeader>

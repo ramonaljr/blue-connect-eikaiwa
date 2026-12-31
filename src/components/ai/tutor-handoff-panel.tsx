@@ -1,12 +1,10 @@
 'use client'
 
 import { useState, useEffect, useTransition } from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Users, ArrowRight, BookOpen } from 'lucide-react'
 import { analyzeConversationWeaknesses } from '@/lib/actions/ai-handoff'
-import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+import { buttonVariants } from '@/components/ui/button-variants'
+import { Link } from '@/i18n/navigation'
 
 interface TutorHandoffPanelProps {
   conversationId: string | null
@@ -14,12 +12,13 @@ interface TutorHandoffPanelProps {
 }
 
 export function TutorHandoffPanel({ conversationId, correctionCount }: TutorHandoffPanelProps) {
+  const t = useTranslations('chatPage')
   const [analysis, setAnalysis] = useState<{
     primaryWeakness: string
     categories: Record<string, number>
     suggestedTopics: string
   } | null>(null)
-  const [isPending, startTransition] = useTransition()
+  const [, startTransition] = useTransition()
 
   useEffect(() => {
     if (!conversationId || correctionCount === 0) return
@@ -31,43 +30,21 @@ export function TutorHandoffPanel({ conversationId, correctionCount }: TutorHand
 
   if (!analysis || correctionCount < 2) return null
 
-  const weaknessLabels: Record<string, string> = {
-    grammar: '文法', vocabulary: '語彙', pronunciation: '発音', usage: '表現',
-  }
-
   return (
-    <Card className="border-blue-200 bg-blue-50/50">
-      <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <Users className="h-5 w-5 text-blue-600" />
-          講師とさらに上達しませんか？
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <p className="text-sm text-muted-foreground">
-          今回の会話で{correctionCount}個の修正がありました。
-          {analysis.suggestedTopics}
+    <aside className="mb-1 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl bg-accent px-5 py-4 text-accent-foreground">
+      <div className="flex-1">
+        <p className="font-bold">{t('handoffTitle', { count: correctionCount })}</p>
+        <p className="text-muted-foreground">
+          {Object.entries(analysis.categories).map(([type, count]) => {
+            const key = `types.${type}` as 'types.grammar'
+            return <span key={type} className="mr-4">{t.has(key) ? t(key) : type} {count}</span>
+          })}
         </p>
-        <div className="flex flex-wrap gap-1">
-          {Object.entries(analysis.categories).map(([type, count]) => (
-            <Badge key={type} variant="secondary">
-              {weaknessLabels[type] ?? type}: {count}回
-            </Badge>
-          ))}
-        </div>
-        <div className="flex gap-2">
-          <Link href="/dashboard/tutors">
-            <Button size="sm">
-              講師を探す <ArrowRight className="ml-1 h-4 w-4" />
-            </Button>
-          </Link>
-          <Link href="/dashboard/courses">
-            <Button variant="outline" size="sm">
-              <BookOpen className="mr-1 h-4 w-4" /> 関連コースを見る
-            </Button>
-          </Link>
-        </div>
-      </CardContent>
-    </Card>
+      </div>
+      <div className="flex gap-2">
+        <Link href="/dashboard/courses" className={buttonVariants({ variant: 'ghost', size: 'lg' })}>{t('seeCourses')}</Link>
+        <Link href="/dashboard/tutors" className={buttonVariants({ size: 'lg' })}>{t('findTutor')}</Link>
+      </div>
+    </aside>
   )
 }

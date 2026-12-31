@@ -9,9 +9,5 @@ export default async function OnboardingPage() {
     redirect('/dashboard')
   }
 
-  return (
-    <div className="flex min-h-[80vh] items-center justify-center">
-      <OnboardingWizard />
-    </div>
-  )
+  return <OnboardingWizard />
 }

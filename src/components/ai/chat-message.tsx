@@ -2,9 +2,9 @@
 
 import { cn } from '@/lib/utils'
 import type { AIMessage, AICorrection } from '@/lib/types/database'
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { Bot, User, Volume2, Bookmark } from 'lucide-react'
+import { useTranslations } from 'next-intl'
+import { Bookmark, Volume2 } from 'lucide-react'
 import { InlineCorrection } from './inline-correction'
 
 interface ChatMessageProps {
@@ -23,55 +23,35 @@ function handleSpeak(text: string) {
 }
 
 export function ChatMessage({ message, corrections, onSavePhrase }: ChatMessageProps) {
+  const t = useTranslations('chatPage')
   const isUser = message.role === 'user'
 
   return (
-    <div className={cn('flex gap-3', isUser && 'flex-row-reverse')}>
-      <Avatar>
-        <AvatarFallback className={cn(isUser ? 'bg-primary' : 'bg-blue-600')}>
-          {isUser ? <User className="h-4 w-4 text-primary-foreground" /> : <Bot className="h-4 w-4 text-white" />}
-        </AvatarFallback>
-      </Avatar>
-      <div className="flex flex-col gap-1 max-w-[80%]">
-        <div
-          className={cn(
-            'rounded-lg px-4 py-2 text-sm',
-            isUser
-              ? 'bg-primary text-primary-foreground'
-              : 'bg-muted'
-          )}
-        >
-          {isUser && corrections && corrections.length > 0 ? (
-            <UserMessageWithCorrections content={message.content} corrections={corrections} />
-          ) : (
-            <p className="whitespace-pre-wrap">{message.content}</p>
-          )}
-        </div>
-        {!isUser && message.content && (
-          <div className="flex gap-1">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-7 px-2 text-xs text-muted-foreground"
-              onClick={() => handleSpeak(message.content)}
-            >
-              <Volume2 className="mr-1 h-3 w-3" />
-              読み上げ
-            </Button>
-            {onSavePhrase && (
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-7 px-2 text-xs text-muted-foreground"
-                onClick={() => onSavePhrase(message.content)}
-              >
-                <Bookmark className="mr-1 h-3 w-3" />
-                保存
-              </Button>
-            )}
-          </div>
+    <div className={cn('flex flex-col gap-1', isUser ? 'items-end' : 'items-start')}>
+      <div
+        className={cn(
+          'max-w-[85%] rounded-3xl px-5 py-3 text-base leading-relaxed',
+          isUser ? 'rounded-br-md bg-primary text-primary-foreground' : 'rounded-bl-md bg-secondary'
+        )}
+      >
+        {isUser && corrections && corrections.length > 0 ? (
+          <UserMessageWithCorrections content={message.content} corrections={corrections} />
+        ) : (
+          <p className="whitespace-pre-wrap">{message.content}</p>
         )}
       </div>
+      {!isUser && message.content && (
+        <div className="flex">
+          <Button variant="ghost" size="icon" aria-label={t('speak')} title={t('speak')} onClick={() => handleSpeak(message.content)}>
+            <Volume2 className="size-5 text-muted-foreground" />
+          </Button>
+          {onSavePhrase && (
+            <Button variant="ghost" size="icon" aria-label={t('save')} title={t('save')} onClick={() => onSavePhrase(message.content)}>
+              <Bookmark className="size-5 text-muted-foreground" />
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   )
 }

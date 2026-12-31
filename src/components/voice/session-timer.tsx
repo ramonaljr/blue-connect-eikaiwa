@@ -33,9 +33,9 @@ export function SessionTimer({ maxMinutes }: SessionTimerProps) {
 
   const colorClass =
     ratio >= 0.9
-      ? 'text-red-500'
+      ? 'text-destructive'
       : ratio >= 0.8
-        ? 'text-orange-500'
+        ? 'text-primary'
         : 'text-muted-foreground'
 
   return (

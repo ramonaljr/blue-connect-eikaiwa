@@ -13,260 +13,309 @@
     "loading": "読み込み中...",
     "error": "エラーが発生しました",
     "success": "成功しました",
-    "or": "または"
+    "or": "または",
+    "startFree": "無料で始める",
+    "openMenu": "メニューを開く",
+    "mainNavigation": "メイン",
+    "switchLanguage": "Switch to English",
+    "useLight": "ライトモードにする",
+    "useDark": "ダークモードにする"
   },
   "landing": {
     "hero": {
-      "title": "AIと一緒に、英語がもっと楽しくなる",
-      "subtitle": "小学生からビジネスパーソンまで。AI英会話パートナーとプロ講師が、あなたの「話したい」を叶えます。24時間、いつでも、どこでも。",
+      "title1": "言いたかったことが、",
+      "title2": "英語で言えた。",
+      "lead": "まずはAIを相手に、気がねなく練習。慣れてきたら、講師との会話へ。あなたのレベルから始める英会話です。",
       "cta": "無料で始める",
-      "secondaryCta": "3分で分かる使い方",
-      "socialProof": "⭐ 4.9/5 — 5,000人以上が利用中"
+      "secondaryCta": "料金を見る"
     },
-    "features": {
-      "ai": {
-        "title": "AI英会話パートナー",
-        "description": "24時間、あなた専用の英語コーチ。テキスト・音声・ロールプレイで、ビジネス英語も日常会話もあなたのレベルに合わせて対応します。"
-      },
-      "courses": {
-        "title": "英語コース",
-        "description": "TOEIC・英検・日常会話まで。CEFR準拠のA1〜C2レベル別カリキュラムで、小学生の英語入門からTOEIC900点対策まで体系的に学べます。"
-      },
-      "tutors": {
-        "title": "オンライン英会話レッスン",
-        "description": "プロ講師とマンツーマン。認定講師やネイティブ講師とのマンツーマンビデオレッスン。月4回から、好きな時間に予約できます。"
+    "bridge": {
+      "pick": "場面を選ぶ",
+      "think": "頭の中",
+      "say": "英語にすると",
+      "scenes": {
+        "meeting": {
+          "label": "会議で",
+          "think": "少し持ち帰って、考えさせてください。",
+          "say": "Let me take this back and think it over.",
+          "photo": "同僚と話しながら、考えている人"
+        },
+        "travel": {
+          "label": "旅先で",
+          "think": "少し早めに、チェックインできますか？",
+          "say": "Could I check in a little early?",
+          "photo": "ホテルのフロントで話す人"
+        },
+        "smallTalk": {
+          "label": "雑談で",
+          "think": "それ、もっと聞きたい！",
+          "say": "I'd love to hear more about that.",
+          "photo": "外で話すふたり"
+        }
       }
     },
-    "howItWorks": {
-      "title": "使い方",
-      "step1": {
-        "title": "30秒で無料登録",
-        "description": "メールアドレスだけでOK。クレジットカード不要です"
+    "gap": {
+      "title": "知っているのに、出てこない。",
+      "body": "単語も文法も習ってきた。それでも会話で止まるのは、とっさに口に出す練習が足りないからです。",
+      "ask": "How was your weekend?",
+      "silence": "5秒の沈黙",
+      "thoughts": {
+        "1": "楽しかった… fun？ funny？",
+        "2": "家族で温泉に行って…",
+        "3": "“温泉”って、なんて言う？"
       },
-      "step2": {
-        "title": "AIがレベルを診断",
-        "description": "5分の会話でAIがあなたの強みと弱みを分析"
+      "answer": "It was… good.",
+      "meant": "本当は、こう言いたかった。",
+      "full": "I went to a hot spring with my family. It was so relaxing.",
+      "example": "会話の例"
+    },
+    "practice": {
+      "title": "間違えても、会話は止まらない。",
+      "body": "AIが相手役になって、あなたのレベルに合わせて話します。不自然な言い方は、日本語の説明つきでその場で直ります。",
+      "scenariosTitle": "練習できる場面",
+      "scenarios": "レストラン、面接、空港、会議、雑談、病院、買い物、ホテル、電話。自分で決めたテーマでも話せます。",
+      "panelTitle": "会議の練習",
+      "example": "表示例",
+      "ask": "Do you think we can finish the report by Friday?",
+      "choose": "あなたなら、どちらで返しますか？",
+      "a": "I think it is difficult a little.",
+      "b": "Sorry, I think we need more time.",
+      "fixLabel": "直すと",
+      "fixBefore": "difficult a little",
+      "fixAfter": "a little difficult",
+      "fixWhy": "a little は形容詞の前に置きます。",
+      "okLabel": "自然な言い方です",
+      "okWhy": "直すところがなければ、そのまま会話が続きます。",
+      "reply": "I see. How much more time do you need?",
+      "again": "もう一方でも返してみる"
+    },
+    "voice": {
+      "title": "苦手な音がわかる。だから直せる。",
+      "body": "声で話す練習では、発音を音ごとに採点します。たまった記録から、日本語話者がつまずきやすい音を見つけます。",
+      "plan": "AI音声はProとPremiumで使えます。",
+      "pick": "色のついた音を選ぶと、コツが出ます。",
+      "example": "表示例。映像はイメージです。",
+      "score": "スコア",
+      "sounds": {
+        "r": {
+          "tip": "舌先をどこにもつけずに、少し後ろへ引きます。"
+        },
+        "l": {
+          "tip": "舌先を上の前歯の裏につけたまま、声を出します。"
+        },
+        "th": {
+          "tip": "舌先を上下の歯で軽くはさみ、すきまから息を出します。"
+        }
       },
-      "step3": {
-        "title": "自分だけの学習プランで開始",
-        "description": "AI練習・コース・ライブレッスンをあなた好みにミックス"
-      },
-      "step4": {
-        "title": "成長を実感しよう！",
-        "description": "毎週の進捗レポートで、上達が目に見える"
+      "clip": "ヘッドセットをつけて話す人"
+    },
+    "levels": {
+      "title": "今のレベルから、次のひと言へ。",
+      "body": "CEFRのA1からC2まで。レベルを選ぶと、その頃に言えるようになりたい一文が見られます。",
+      "group": "レベルを選ぶ",
+      "courseLabel": "学び方",
+      "items": {
+        "A1": {
+          "can": "自分のことを短く伝える",
+          "say": "My name is Yuki. I live in Osaka.",
+          "course": "コース「英語の基礎」"
+        },
+        "A2": {
+          "can": "店や駅で用件を伝える",
+          "say": "Can I change my order, please?",
+          "course": "コース「日常会話」"
+        },
+        "B1": {
+          "can": "理由をつけて説明する",
+          "say": "I missed the train, so I'll be ten minutes late.",
+          "course": "コース「TOEIC対策」"
+        },
+        "B2": {
+          "can": "相手を受け止めて、意見を言う",
+          "say": "I see your point, but the deadline worries me.",
+          "course": "AI会話と講師レッスン"
+        },
+        "C1": {
+          "can": "条件を整理して提案する",
+          "say": "If we cut one feature now, we protect the launch.",
+          "course": "AI会話と講師レッスン"
+        },
+        "C2": {
+          "can": "含みのある言い方を使い分ける",
+          "say": "It's not that I disagree. I'd just frame it differently.",
+          "course": "AI会話と講師レッスン"
+        }
       }
+    },
+    "lesson": {
+      "title": "練習のつまずきを、講師が引き継ぐ。",
+      "body": "AIとの会話で直された表現は、レッスンの前に講師へ渡せます。初回から、あなたに必要な話ができます。",
+      "phases": {
+        "before": {
+          "when": "レッスン前",
+          "title": "話したいことを渡す",
+          "body": "AI会話の記録から、テーマと単語と目標をまとめます。"
+        },
+        "during": {
+          "when": "25分または50分",
+          "title": "ビデオで1対1",
+          "body": "話しながら、チャットと共有ノートに表現を残せます。"
+        },
+        "after": {
+          "when": "レッスン後",
+          "title": "ノートで復習する",
+          "body": "レッスンのまとめを見返して、次の予約へつなげます。"
+        }
+      },
+      "mock": {
+        "example": "レッスン画面の例。映像と写真はイメージです。",
+        "tutor": "講師",
+        "you": "あなた",
+        "notes": "共有ノート",
+        "note1": "a little + 形容詞",
+        "note2": "take it back = 持ち帰る",
+        "note3": "次回：理由をつけて断る",
+        "speaking": "Can you say that another way?",
+        "tutorClip": "画面ごしに説明する講師",
+        "learnerPhoto": "画面に向かう学習者"
+      },
+      "cta": "講師レッスンについて"
+    },
+    "progress": {
+      "title": "話した日が、つながっていく。",
+      "body": "続けた日数と5つの力を記録します。どこが伸びて、どこで止まっているかを見て、次の練習を決められます。",
+      "example": "表示例",
+      "week": "今週の練習",
+      "weekSummary": "7日のうち5日",
+      "days": {
+        "mon": "月",
+        "tue": "火",
+        "wed": "水",
+        "thu": "木",
+        "fri": "金",
+        "sat": "土",
+        "sun": "日"
+      },
+      "practised": "練習した",
+      "rest": "休み",
+      "skillsTitle": "5つの力",
+      "skills": {
+        "grammar": "文法",
+        "vocabulary": "語彙",
+        "listening": "リスニング",
+        "pronunciation": "発音",
+        "fluency": "流暢さ"
+      }
+    },
+    "plans": {
+      "title": "無料で始めて、必要になったら広げる。",
+      "body": "登録はメールアドレスだけ。クレジットカードはいりません。",
+      "link": "料金の詳細を見る"
+    },
+    "faq": {
+      "title": "よくある質問",
+      "q1": "英語がほとんど話せなくても大丈夫ですか？",
+      "a1": "はい。A1のあいさつや自己紹介から始められます。AIはあなたのレベルに合わせて言葉を選びます。",
+      "q2": "無料プランでは何ができますか？",
+      "a2": "AIチャットを1日3回まで使えます。登録にクレジットカードはいりません。",
+      "q3": "AIの直し方は変えられますか？",
+      "a3": "はい。大きな間違いだけ直すか、細かいところまで全部直すかを設定で選べます。話し方の雰囲気も選べます。",
+      "q4": "予約したレッスンはキャンセルできますか？",
+      "a4": "できます。開始の24時間前までなら、レッスンのクレジットが戻ります。",
+      "q5": "TOEICの対策もできますか？",
+      "a5": "TOEIC対策コースがあります。レベルの目安はB1です。"
+    },
+    "closing": {
+      "title1": "最初のひと言は、",
+      "title2": "今日でいい。",
+      "cta": "無料で始める",
+      "note": "クレジットカードはいりません。"
     },
     "footer": {
-      "cta": "今すぐ始めよう",
-      "ctaDescription": "無料プランで今日から英語学習をスタート",
-      "copyright": "© 2026 Blue Connect Eikaiwa. All rights reserved."
+      "copyright": "© 2026 Blue Connect Eikaiwa",
+      "label": "フッター"
     },
-    "stats": {
-      "learners": "5,000+",
-      "learnersLabel": "アクティブな学習者",
-      "tutors": "50+",
-      "tutorsLabel": "経験豊富な講師",
-      "satisfaction": "98%",
-      "satisfactionLabel": "満足度"
-    },
-    "problem": {
-      "title": "こんな経験、ありませんか？",
-      "subtitle": "日本での英語学習には、こんな壁があります",
-      "cost": {
-        "title": "英会話スクールは高すぎる",
-        "description": "年間30万円、テキスト代も別。「もっと安く学べたら...」"
-      },
-      "schedule": {
-        "title": "忙しくてレッスンに通えない",
-        "description": "仕事、学校、部活。「空いた時間で練習できたら...」"
-      },
-      "confidence": {
-        "title": "間違えるのが恥ずかしい",
-        "description": "人前で英語を話すのが怖い。「誰にも笑われずに練習できたら...」"
-      }
-    },
-    "solution": {
-      "title": "Blue Connectがすべて解決します",
-      "cost": {
-        "title": "月¥2,980から、始められる",
-        "description": "無料プランもあり。従来のスクールの1/10の費用で、もっと質の高い学習を"
-      },
-      "schedule": {
-        "title": "朝5時でも深夜2時でも",
-        "description": "AIは24時間対応。講師レッスンも好きな時間に予約。通学時間ゼロ"
-      },
-      "confidence": {
-        "title": "AIは絶対に笑わない",
-        "description": "何度間違えても大丈夫。自信がついたら、講師との実践レッスンへ"
-      }
-    },
-    "testimonials": {
-      "1": {
-        "name": "田中 ゆき",
-        "role": "会社員・東京",
-        "quote": "職場で英語を話すのが恥ずかしかったのですが、Blue ConnectのAIと3ヶ月練習した後、初めて英語でプレゼンができました！"
-      },
-      "2": {
-        "name": "村田 健二",
-        "role": "大学生・大阪",
-        "quote": "AI練習とリアル講師レッスンの組み合わせが最高です。TOEICスコアが150点上がりました。"
-      },
-      "3": {
-        "name": "花田 さくら",
-        "role": "フリーランス・福岡",
-        "quote": "夜2時にインスピレーションが湧いた時も練習できるのが嬉しい。AIは間違いを絶対に笑わない。"
-      },
-      "title": "学習者の声",
-      "subtitle": "Blue Connectで英語力を伸ばした学習者の声をご紹介します"
-    },
-    "finalCta": {
-      "title": "あなたの英語の旅、今日から始めませんか？",
-      "subtitle": "5,000人以上が選んだ英語学習プラットフォーム。無料プランで今すぐ体験。",
-      "cta": "無料で始める — たった30秒",
-      "trustLine": "クレジットカード不要 ・ いつでもキャンセルOK"
-    },
-    "chatMockup": {
-      "badge": "24時間対応",
-      "header": "AI英会話チャット",
-      "userMessage": "ビジネスミーティングでの自己紹介はどうすればいいですか？",
-      "aiMessage": "いい質問ですね！自然な表現はこちらです：「Hello, I'm [名前] from [会社名]. It's a pleasure to meet you.」"
-    },
-    "transform": {
-      "title": "こんな経験、ありませんか？",
-      "subtitle": "日本での英語学習には、こんな壁があります"
-    },
-    "featureTabs": {
-      "ai": {
-        "bullets": {
-          "1": "24時間いつでも英会話練習",
-          "2": "リアルタイムの発音フィードバック",
-          "3": "実際の場面を想定したロールプレイ",
-          "4": "あなたのレベルに自動適応"
-        }
-      },
-      "courses": {
-        "bullets": {
-          "1": "CEFR準拠のA1〜C2レベル",
-          "2": "インタラクティブな演習とクイズ",
-          "3": "達成バッジで進捗を追跡",
-          "4": "自分のペースで学習"
-        }
-      },
-      "tutors": {
-        "bullets": {
-          "1": "認定講師とコミュニティ講師",
-          "2": "Daily.coによるビデオ通話",
-          "3": "スケジュールに合わせて予約",
-          "4": "パーソナライズされたフィードバック"
-        }
-      }
-    },
-    "footerNav": {
-      "tagline": "AIとリアル講師で英語を学ぼう",
-      "product": "プロダクト",
-      "productLinks": {
-        "features": "機能",
-        "pricing": "料金",
-        "courses": "コース",
-        "tutors": "講師"
-      },
-      "company": "会社情報",
-      "companyLinks": {
-        "about": "会社概要",
-        "blog": "ブログ",
-        "contact": "お問い合わせ"
-      },
-      "support": "サポート",
-      "supportLinks": {
-        "help": "ヘルプセンター",
-        "faq": "よくある質問",
-        "terms": "利用規約",
-        "privacy": "プライバシーポリシー"
-      },
-      "newsletter": "最新情報を受け取る",
-      "emailPlaceholder": "メールアドレス"
+    "clip": {
+      "play": "映像を再生",
+      "pause": "映像を止める"
     }
   },
   "pricing": {
     "title": "料金プラン",
-    "subtitle": "あなたに合ったプランを選びましょう",
+    "heroSubtitle": "まずは無料で。毎日話したくなったら、プランを選んでください。",
+    "trustLine": "無料プランにクレジットカードはいりません。",
     "recommended": "おすすめ",
     "cta": "無料で始める",
     "ctaPro": "Proを始める",
     "ctaPremium": "Premiumを始める",
     "monthly": "/月",
+    "extras": {
+      "title": "必要な分だけ、買い足せます。",
+      "body": "プランを変えずに、講師レッスンやAI音声を追加できます。",
+      "lesson": "認定講師レッスン",
+      "lessonUnit": "1回",
+      "voice": "AI音声セッション",
+      "voiceUnit": "10回分"
+    },
+    "faq": {
+      "title": "料金についての質問",
+      "q1": "AIチャットの「1回」は何を指しますか？",
+      "a1": "AIにメッセージを1通送ると1回です。最初に送ってから24時間で回数が戻ります。",
+      "q2": "講師レッスンはPremiumだけですか？",
+      "a2": "いいえ。どのプランでも、認定講師のレッスンを1回¥2,500で予約できます。Premiumには月4回分が含まれます。",
+      "q3": "予約をキャンセルするとどうなりますか？",
+      "a3": "開始の24時間前までにキャンセルすれば、レッスン1回分が戻ります。",
+      "q4": "使わなかったレッスンは翌月に使えますか？",
+      "a4": "Premiumに含まれるレッスンは、付与から33日間使えます。"
+    },
     "free": {
       "name": "Free",
-      "price": "¥0",
-      "features": {
-        "1": "AI英会話 1日5回まで",
-        "2": "無料コース3つ",
-        "3": "コミュニティフォーラム"
-      }
+      "price": "¥0"
     },
     "pro": {
       "name": "Pro",
-      "price": "¥2,980",
-      "features": {
-        "1": "AI英会話 無制限",
-        "2": "全コースアクセス",
-        "3": "月4回ライブレッスン",
-        "4": "進捗レポート",
-        "5": "優先サポート"
-      }
+      "price": "¥2,980"
     },
     "premium": {
       "name": "Premium",
-      "price": "¥6,980",
-      "features": {
-        "1": "Proの全機能",
-        "2": "月12回ライブレッスン",
-        "3": "認定講師の指名予約",
-        "4": "AI音声レッスン",
-        "5": "学習プラン作成",
-        "6": "1対1コーチング"
-      }
+      "price": "¥6,980"
     },
-    "heroSubtitle": "無料から始めて、準備ができたらアップグレード。いつでもキャンセルOK。",
-    "trustLine": "無料プランはクレジットカード不要",
-    "popular": "一番人気",
-    "faq": {
-      "title": "よくある質問",
-      "q1": "プランの変更はいつでもできますか？",
-      "a1": "はい！アップグレード、ダウングレード、キャンセルはいつでも可能です。変更は次の請求サイクルから適用されます。",
-      "q2": "返金ポリシーはありますか？",
-      "a2": "はい、すべての有料プランに14日間の返金保証があります。理由を問わず返金いたします。",
-      "q3": "どんな支払い方法がありますか？",
-      "a3": "主要なクレジットカード、デビットカード、コンビニ払いに対応しています。",
-      "q4": "契約前に講師レッスンを試せますか？",
-      "a4": "ProプランとPremiumプランにはライブ講師レッスンが含まれています。まずはProプランでお試しください！"
-    },
-    "ctaSection": {
-      "title": "今日から英語の旅を始めよう",
-      "subtitle": "5,000人以上の学習者と一緒に、本物の英語力を身につけましょう。",
-      "cta": "無料で始める"
+    "compare": {
+      "chat": "AIチャット",
+      "voice": "AI音声",
+      "lessons": "講師レッスン",
+      "none": "含まれません",
+      "unlimited": "無制限",
+      "chatFree": "1日3回",
+      "voicePro": "1日5回",
+      "lessonsPremium": "月4回"
     }
   },
   "auth": {
     "loginTitle": "ログイン",
-    "signupTitle": "新規登録",
+    "signupTitle": "無料で始める",
     "email": "メールアドレス",
     "password": "パスワード",
     "confirmPassword": "パスワード確認",
-    "forgotPassword": "パスワードをお忘れですか？",
     "noAccount": "アカウントをお持ちでないですか？",
     "hasAccount": "すでにアカウントをお持ちですか？",
     "continueWithGoogle": "Googleで続ける",
-    "continueWithLine": "LINEで続ける",
     "fullName": "お名前",
-    "signupSubtitle": "無料で英語学習を始めましょう",
     "namePlaceholder": "山田 太郎",
     "passwordHint": "8文字以上で入力してください",
     "checkEmail": "メールを確認して、確認リンクをクリックしてアカウントを有効化してください。",
-    "agreeToTerms": "登録すると、以下に同意したことになります：",
-    "termsLink": "利用規約",
-    "privacyLink": "プライバシーポリシー",
-    "and": "および"
+    "panelThink": "自己紹介、なんて言おう…",
+    "panelSay": "Hi, I'm Yuki. Nice to meet you.",
+    "panelLogin": "続きから話しましょう。",
+    "panelSignup": "最初のひと言を、一緒に。",
+    "loginSubtitle": "前回の続きから始めましょう。",
+    "badCredentials": "メールアドレスまたはパスワードが違います。",
+    "notConfirmed": "メールの確認がまだ終わっていません。届いた確認メールのリンクを開いてください。",
+    "alreadyRegistered": "このメールアドレスは登録済みです。ログインしてください。",
+    "tooMany": "試行回数が多すぎます。少し待ってから、もう一度お試しください。",
+    "failed": "うまくいきませんでした。時間をおいて、もう一度お試しください。",
+    "submitting": "送信中…",
+    "checkEmailTitle": "メールを確認してください"
   },
   "nav": {
     "home": "ホーム",
@@ -281,10 +330,31 @@
     "settings": "設定",
     "phrases": "フレーズ帳",
     "sidebarGroups": {
-      "learn": "学ぶ",
-      "connect": "つながる",
-      "track": "記録"
-    }
+      "practice": "練習",
+      "study": "学習",
+      "lessons": "レッスン",
+      "growth": "成長"
+    },
+    "assessment": "レベルチェック",
+    "myLessons": "予約したレッスン",
+    "findTutors": "講師を探す",
+    "practice": "練習",
+    "study": "学習",
+    "more": "メニュー",
+    "collapse": "メニューをたたむ",
+    "expand": "メニューを広げる",
+    "dashboardNav": "学習メニュー",
+    "account": "アカウント",
+    "search": "移動先を探す",
+    "searchHint": "ページ名を入力",
+    "searchEmpty": "見つかりませんでした。",
+    "plan": "プラン",
+    "upgrade": "プランを見る",
+    "skip": "本文へ移動",
+    "tutorHome": "講師ホーム",
+    "adminHome": "管理ホーム",
+    "organizations": "組織",
+    "learnerArea": "学習画面へ"
   },
   "dashboard": {
     "welcome": {
@@ -483,58 +553,31 @@
     }
   },
   "coursesPage": {
-    "title": "体系的な英語コース",
-    "subtitle": "初心者から上級者まで — CEFR準拠のカリキュラムで「Hello」から流暢な英語へ、一歩ずつ。",
-    "cta": "コースを見る",
-    "levels": {
-      "title": "すべてのレベルに対応",
-      "beginner": {
-        "level": "A1-A2",
-        "title": "初級",
-        "description": "基本の挨拶、自己紹介、簡単な会話。小学生・中学生にぴったり。"
-      },
-      "intermediate": {
-        "level": "B1-B2",
-        "title": "中級",
-        "description": "旅行英語、職場コミュニケーション、TOEIC対策。高校生・社会人向け。"
-      },
-      "advanced": {
-        "level": "C1-C2",
-        "title": "上級",
-        "description": "ビジネスプレゼン、ディベート、学術ライティング。ネイティブレベルを目指す方へ。"
-      }
+    "title": "会話につながる順番で学ぶ。",
+    "subtitle": "読んで、選んで、並べて、声に出す。レベルに合ったコースで、使える形を増やします。",
+    "cta": "無料で始める",
+    "list": {
+      "title": "いま学べるコース",
+      "empty": "公開中のコースはまだありません。",
+      "failed": "コースを読み込めませんでした。時間をおいて、もう一度開いてください。"
     },
-    "features": {
-      "interactive": {
-        "title": "インタラクティブな演習",
-        "description": "読むだけじゃない — クイズ、穴埋め、スピーキング練習で実践"
-      },
-      "progress": {
-        "title": "進捗を追跡",
-        "description": "ビジュアルな進捗バー、達成バッジ、週間レポートで成長が一目瞭然"
-      },
-      "pace": {
-        "title": "自分のペースで",
-        "description": "期限なし、プレッシャーなし。10分の空き時間でレッスンを完了"
-      },
-      "certificate": {
-        "title": "修了証を取得",
-        "description": "コース完了で修了証を取得。LinkedInや就職活動でアピール"
-      }
+    "try": {
+      "title": "一問、解いてみる。",
+      "body": "語を選んで、文を完成させてください。",
+      "prompt": "電車に乗り遅れたので、遅れます。",
+      "label": "並べ替えの例題",
+      "answer": "あなたの答え",
+      "words": "使う語",
+      "reset": "やり直す",
+      "correct": "正解です。",
+      "wrong": "もう少しです。語順を見直してみましょう。"
     },
-    "categories": {
-      "title": "コースカテゴリー",
-      "daily": "日常会話",
-      "business": "ビジネス英語",
-      "toeic": "TOEIC対策",
-      "eiken": "英検対策",
-      "travel": "旅行英語",
-      "kids": "キッズ英語"
-    },
-    "ctaSection": {
-      "title": "今日から体系的に学び始めよう",
-      "subtitle": "すべてのアカウントに無料コース3つ付き。クレジットカード不要。",
-      "cta": "無料で始める"
+    "kinds": {
+      "title": "問題の形が変わるから、同じ表現が身につく。",
+      "input": "わかるようになる",
+      "inputList": "選択問題、穴埋め、組み合わせ",
+      "output": "言えるようになる",
+      "outputList": "並べ替え、自由回答、録音、会話"
     }
   },
   "aiVoice": {
@@ -752,47 +795,533 @@
     "communityTutor": "コミュニティ"
   },
   "tutorsPage": {
-    "title": "経験豊富な講師から学ぼう",
-    "subtitle": "認定講師やネイティブ講師とのマンツーマンビデオレッスン。好きな時間に予約、どこでも学習。",
-    "cta": "講師を探す",
-    "features": {
-      "certified": {
-        "title": "認定講師 & ネイティブ講師",
-        "description": "すべての講師は教育資格またはネイティブレベルの語学力を確認済み"
+    "title": "ここからは、人と話す。",
+    "subtitle": "認定講師と1対1のビデオレッスン。会話、ビジネス、TOEIC、文法など、話したいことで講師を選べます。",
+    "cta": "登録して講師を探す",
+    "book": {
+      "title": "空いている時間を選ぶだけ。",
+      "body": "夜でも週末でも、講師が開けている枠から予約します。",
+      "label": "予約画面の例",
+      "pick": "時間を選んでください",
+      "length": "レッスンの長さ",
+      "min25": "25分",
+      "min50": "50分",
+      "summary": "予約内容",
+      "days": {
+        "thu": "木曜日",
+        "sat": "土曜日",
+        "sun": "日曜日"
       },
-      "flexible": {
-        "title": "柔軟なスケジュール",
-        "description": "朝でも夜でも週末でも、あなたの生活に合わせてレッスンを予約"
-      },
-      "video": {
-        "title": "高画質ビデオレッスン",
-        "description": "Daily.coによるクリアなビデオ通話、画面共有も可能"
-      },
-      "feedback": {
-        "title": "パーソナライズされたフィードバック",
-        "description": "毎回のレッスン後に、添削・アドバイス・進捗メモを受け取れます"
-      }
+      "note": "この画面では予約されません。"
     },
-    "howItWorks": {
-      "title": "レッスンの流れ",
-      "step1": "講師プロフィールを見て、あなたに合った講師を見つける",
-      "step2": "都合の良い時間にレッスンを予約",
-      "step3": "ビデオ通話に参加して学習開始",
-      "step4": "フィードバックを受けて上達を実感"
+    "price": {
+      "title": "認定講師のレッスン",
+      "amount": "¥2,500",
+      "unit": "1回",
+      "included": "Premiumプランには月4回分が含まれます。",
+      "cancel": "24時間前までのキャンセルなら、1回分が戻ります。",
+      "link": "プランを比べる"
     },
-    "pricing": {
-      "title": "レッスン料金",
-      "community": "コミュニティ講師",
-      "communityPrice": "¥1,500〜/レッスン",
-      "communityDesc": "英語を教えることが大好きな熱心なスピーカー",
-      "certified": "認定講師",
-      "certifiedPrice": "¥3,000〜/レッスン",
-      "certifiedDesc": "TEFL/TESOL資格を持つプロの教師"
-    },
-    "ctaSection": {
-      "title": "自信を持って英語を話す準備はできましたか？",
-      "subtitle": "初回レッスンはProプランとPremiumプランに含まれています。",
-      "cta": "無料で始める"
+    "flow": {
+      "title": "レッスンの前から、あとまで。"
     }
+  },
+  "notifications": {
+    "title": "通知",
+    "unread": "未読の通知が{count}件",
+    "open": "通知",
+    "empty": "新しい通知はありません。",
+    "markRead": "すべて既読にする",
+    "failed": "既読にできませんでした。もう一度お試しください。"
+  },
+  "home": {
+    "greeting": {
+      "morning": "{name}さん、おはようございます。",
+      "afternoon": "{name}さん、こんにちは。",
+      "evening": "{name}さん、こんばんは。"
+    },
+    "next": {
+      "label": "次の一歩",
+      "lessonTitle": "{tutor}先生とのレッスン",
+      "lessonSoon": "レッスンが始まります",
+      "join": "レッスンに入る",
+      "prepare": "準備する",
+      "tutorFallback": "講師",
+      "minutes": "{count}分",
+      "courseBody": "学習中のコースです。続きから進めましょう。",
+      "courseCta": "続きから学ぶ",
+      "chatTitle": "もう一度、AIと話す",
+      "chatBody": "前回の会話：{topic}",
+      "chatBodyPlain": "前回の会話から、少し間があきました。",
+      "chatCta": "会話を始める",
+      "firstTitle": "最初のひと言を話してみる",
+      "firstBody": "場面を選ぶと、AIがあなたのレベルで話しかけます。間違えても大丈夫です。",
+      "firstCta": "AIと話す"
+    },
+    "week": {
+      "title": "この7日間",
+      "summary": "{count}日 練習しました",
+      "streak": "{count}日連続",
+      "noStreak": "今日から始めましょう",
+      "today": "今日",
+      "practised": "練習した",
+      "rest": "練習なし",
+      "xpToday": "今日のXP",
+      "level": "レベル",
+      "toNext": "次のレベルまで {count} XP"
+    },
+    "missions": {
+      "title": "今日の3つ",
+      "claim": "+{xp} XPを受け取る",
+      "claimed": "受け取り済み",
+      "claimedToast": "+{xp} XPを受け取りました",
+      "failed": "受け取れませんでした。もう一度お試しください。"
+    },
+    "suggestions": "あなたにおすすめ",
+    "upcoming": "次のレッスン"
+  },
+  "chatPage": {
+    "title": "今日は、どんな場面を話しますか。",
+    "free": "自由に話す",
+    "freeBody": "話題を決めずに始めます。",
+    "custom": "自分で場面を決める",
+    "customPlaceholder": "例：上司に休みをお願いする",
+    "start": "始める",
+    "remaining": "今日はあと{count}回話せます",
+    "unlimited": "プランを見る",
+    "history": "これまでの会話",
+    "noHistory": "会話をすると、ここから続きを始められます。",
+    "messages": "{count}件",
+    "freeTalk": "自由会話",
+    "back": "場面を選びなおす",
+    "empty": "英語で、ひと言どうぞ。短くて大丈夫です。",
+    "placeholder": "英語で入力",
+    "message": "メッセージ",
+    "send": "送信",
+    "speak": "読み上げ",
+    "save": "フレーズ帳に保存",
+    "saved": "フレーズ帳に保存しました",
+    "saveFailed": "保存できませんでした。もう一度お試しください。",
+    "error": "送信できませんでした。少し待って、もう一度お試しください。",
+    "thinking": "返事を考えています",
+    "correction": "添削",
+    "handoffTitle": "今回の添削は{count}件でした",
+    "findTutor": "講師と練習する",
+    "seeCourses": "コースで復習する",
+    "types": {
+      "grammar": "文法",
+      "vocabulary": "語彙",
+      "pronunciation": "発音",
+      "usage": "表現"
+    }
+  },
+  "voicePage": {
+    "title": "声に出して、AIと話す",
+    "chat": "会話",
+    "roleplay": "ロールプレイ",
+    "pronunciation": "発音練習",
+    "lockedTitle": "声の練習は、Proプランから使えます",
+    "lockedBody": "英語で話すと、AIが声で返事をします。発音は単語ごとに点数で確認できます。",
+    "sample": "表示例",
+    "sampleNote": "色のついた単語が、次に直すところです。",
+    "plans": "プランを見る",
+    "tryChat": "文字で話す（無料）"
+  },
+  "phrasesPage": {
+    "title": "フレーズ帳",
+    "cards": "カードで復習",
+    "list": "一覧",
+    "empty": "まだフレーズがありません",
+    "emptyBody": "AIとの会話で気に入った表現を保存すると、ここで復習できます。",
+    "talk": "AIと話す",
+    "reveal": "意味を見る",
+    "noTranslation": "意味はまだ登録されていません",
+    "next": "次へ",
+    "prev": "前へ",
+    "reset": "最初から",
+    "position": "{total}枚中 {current}枚目",
+    "delete": "「{phrase}」を削除",
+    "deleted": "削除しました",
+    "failed": "削除できませんでした。もう一度お試しください。"
+  },
+  "coursesDash": {
+    "title": "コース",
+    "level": "あなたのレベルは{level}です。",
+    "forYou": "あなたのレベル",
+    "units": "{count}ユニット",
+    "preparing": "準備中",
+    "progress": "{percent}% 完了",
+    "found": "{count}件"
+  },
+  "tutorsDash": {
+    "title": "講師を探す",
+    "certified": "認定講師",
+    "community": "コミュニティ講師",
+    "rating": "{rating}（{count}回のレッスン）",
+    "new": "新しい講師",
+    "price": "25分 {price}",
+    "view": "空き時間を見る"
+  },
+  "lessonsPage": {
+    "title": "レッスン",
+    "find": "講師を探す",
+    "upcoming": "予定",
+    "past": "これまで",
+    "canceled": "キャンセル",
+    "emptyUpcoming": "予定しているレッスンはありません",
+    "emptyUpcomingBody": "講師の空き時間から、25分のレッスンを予約できます。",
+    "emptyPast": "受けたレッスンはまだありません",
+    "emptyCanceled": "キャンセルしたレッスンはありません",
+    "tutor": "講師",
+    "minutes": "{count}分",
+    "inDays": "あと{days}日{hours}時間",
+    "inHours": "あと{hours}時間{minutes}分",
+    "inMinutes": "あと{minutes}分",
+    "now": "まもなく始まります",
+    "join": "レッスンに入る",
+    "prepare": "準備する",
+    "cancel": "キャンセル",
+    "review": "感想を書く",
+    "notes": "ノートを見る",
+    "rebook": "もう一度予約する",
+    "reason": "理由：{reason}",
+    "refundFull": "クレジットを全額返却しました",
+    "refundHalf": "クレジットを50%返却しました",
+    "refundNone": "クレジットの返却はありません",
+    "stars": "5点中{count}点"
+  },
+  "progressPage": {
+    "title": "学習の記録",
+    "tabs": {
+      "overview": "概要",
+      "skills": "スキル",
+      "achievements": "実績",
+      "goals": "目標"
+    },
+    "mapTitle": "この90日で{count}日 練習しました",
+    "mapEmpty": "練習した日が、ここに色で残ります。",
+    "mapDay": "{date}：{xp} XP",
+    "less": "少ない",
+    "more": "多い",
+    "streak": "連続",
+    "longest": "最長の連続",
+    "days": "{count}日",
+    "xp": "合計XP",
+    "level": "英語レベル",
+    "check": "レベルを確認する",
+    "weekTitle": "この7日間と、その前の7日間",
+    "thisWeek": "この7日間",
+    "lastWeek": "前の7日間",
+    "rows": {
+      "days": "練習した日",
+      "ai": "AIとの会話",
+      "exercises": "練習問題",
+      "lessons": "レッスン"
+    },
+    "recent": "最近の練習",
+    "recentEmpty": "まだ記録がありません",
+    "recentEmptyBody": "最初の会話が、最初の記録になります。",
+    "talk": "AIと話す",
+    "types": {
+      "chat": "AI英会話",
+      "voice": "AI音声",
+      "exercise": "練習問題",
+      "lesson": "レッスン"
+    },
+    "score": "{score}点",
+    "skillsEmpty": "スキルの記録はまだありません",
+    "skillsEmptyBody": "コースの練習問題を解くと、得意なところと次に伸ばすところが見えてきます。",
+    "seeCourses": "コースを見る",
+    "skillsTitle": "正解率",
+    "skillsNext": "次に伸ばすなら、{skill}です。",
+    "achieved": "{total}個のうち{count}個を達成",
+    "achievedOn": "{date}に達成",
+    "allCategories": "すべて",
+    "categories": {
+      "consistency": "継続",
+      "ai_practice": "AI練習",
+      "pronunciation": "発音",
+      "courses": "コース",
+      "lessons": "レッスン",
+      "social": "フレーズ",
+      "xp": "XP",
+      "cefr": "英語レベル"
+    }
+  },
+  "goalsPage": {
+    "title": "目標",
+    "add": "目標を追加",
+    "new": "新しい目標",
+    "suggested": "おすすめ",
+    "suggest": {
+      "ai_chats": "今週、AIと{count}回話す",
+      "voice_sessions": "今週、声の練習を{count}回する",
+      "exercises": "今週、練習問題を{count}問解く",
+      "study_days": "{count}日続けて練習する",
+      "lessons": "今週、レッスンを{count}回受ける"
+    },
+    "custom": "自分で決める",
+    "name": "目標",
+    "namePlaceholder": "例：毎日10分、英語で話す",
+    "target": "回数",
+    "type": "種類",
+    "period": "期間",
+    "types": {
+      "study_days": "練習した日",
+      "exercises": "練習問題",
+      "voice_sessions": "声の練習",
+      "ai_chats": "AIとの会話",
+      "lessons": "レッスン"
+    },
+    "periods": {
+      "weekly": "1週間",
+      "monthly": "1か月"
+    },
+    "create": "目標を決める",
+    "empty": "今週の目標を、ひとつ決めてみませんか。",
+    "done": "達成した目標（{count}）",
+    "delete": "「{title}」を削除",
+    "failed": "保存できませんでした。もう一度お試しください。"
+  },
+  "pronunciationTab": {
+    "title": "発音",
+    "loading": "読み込んでいます",
+    "empty": "発音の記録はまだありません",
+    "emptyBody": "AI音声で練習すると、点数がここに残ります。",
+    "practice": "声の練習へ",
+    "average": "平均",
+    "best": "最高",
+    "sessions": "練習回数",
+    "weak": "次に練習したい音",
+    "times": "{count}回",
+    "trend": "点数の変化"
+  },
+  "assessmentPage": {
+    "title": "レベルチェック",
+    "current": "いまのレベル：{level}",
+    "target": "{level}に挑戦",
+    "position": "{total}問中 {current}問目",
+    "passed": "合格です。レベルが{level}になりました。",
+    "failed": "あと少しです。{level}で続けましょう。",
+    "score": "{total}問中 {count}問 正解",
+    "saveFailed": "レベルを保存できませんでした。もう一度お試しください。",
+    "progress": "学習の記録を見る"
+  },
+  "onboarding": {
+    "welcome": "はじめに、少しだけ教えてください。",
+    "quizNote": "5問で、いまのレベルを確認します。わからなくても大丈夫です。",
+    "goalsNote": "続けやすい形を決めましょう。あとから変えられます。",
+    "position": "{total}問中 {current}問目",
+    "minutesTitle": "1日にどのくらい練習しますか。",
+    "minutes": "{count}分",
+    "topicsTitle": "何について話したいですか。",
+    "topicsNote": "いくつでも選べます。",
+    "topics": {
+      "daily_conversation": "日常会話",
+      "business": "ビジネス英語",
+      "travel": "旅行英語",
+      "toeic": "TOEIC対策",
+      "eiken": "英検対策",
+      "academic": "アカデミック英語"
+    },
+    "personalityTitle": "AIの話し方を選んでください。",
+    "next": "次へ",
+    "back": "戻る",
+    "finish": "始める",
+    "saving": "保存しています",
+    "failed": "保存できませんでした。もう一度お試しください。",
+    "done": "準備ができました"
+  },
+  "courseDetail": {
+    "back": "コース一覧",
+    "start": "コースを始める",
+    "continue": "続きから学ぶ",
+    "review": "復習する",
+    "units": "ユニット",
+    "progress": "{total}ユニット中 {done}ユニット完了",
+    "empty": "このコースは準備中です",
+    "emptyBody": "ユニットができるまで、AIと同じテーマで話してみましょう。",
+    "talk": "AIと話す",
+    "completed": "完了",
+    "inProgress": "学習中",
+    "locked": "前のユニットを終えると始められます",
+    "score": "{score}点"
+  },
+  "tutorArea": {
+    "title": "今日のレッスン",
+    "none": "今日の予定はありません",
+    "noneBody": "予約が入ると、ここに表示されます。",
+    "learner": "学習者",
+    "minutes": "{count}分",
+    "total": "これまでのレッスン",
+    "rating": "平均評価",
+    "noRating": "まだありません",
+    "earnings": "報酬",
+    "paid": "支払い済み",
+    "pending": "支払い待ち",
+    "ready": "受け取りの設定は完了しています。レッスン料の70%を受け取れます。",
+    "setup": "報酬を受け取るには、Stripeで受け取り方法を設定してください。",
+    "start": "設定を始める",
+    "resume": "設定を続ける",
+    "setupFailed": "設定を開けませんでした。もう一度お試しください。"
+  },
+  "adminArea": {
+    "title": "管理ホーム",
+    "users": "登録ユーザー",
+    "tutors": "講師",
+    "lessons": "レッスン",
+    "courses": "コース"
+  },
+  "settingsPage": {
+    "title": "設定",
+    "tabs": {
+      "profile": "プロフィール",
+      "learning": "学習",
+      "subscription": "プラン",
+      "account": "アカウント"
+    },
+    "save": "保存する",
+    "saving": "保存しています",
+    "saved": "保存しました",
+    "failed": "保存できませんでした。もう一度お試しください。",
+    "error": "うまくいきませんでした。もう一度お試しください。",
+    "working": "処理しています",
+    "profile": "プロフィール",
+    "displayName": "表示名",
+    "fullName": "氏名",
+    "englishLevel": "英語レベル",
+    "timezone": "タイムゾーン",
+    "levels": {
+      "A1": "A1 入門",
+      "A2": "A2 初級",
+      "B1": "B1 中級",
+      "B2": "B2 中上級",
+      "C1": "C1 上級",
+      "C2": "C2 最上級"
+    },
+    "zones": {
+      "Asia/Tokyo": "東京",
+      "America/New_York": "ニューヨーク",
+      "America/Los_Angeles": "ロサンゼルス",
+      "America/Chicago": "シカゴ",
+      "Europe/London": "ロンドン",
+      "Europe/Paris": "パリ",
+      "Asia/Shanghai": "上海",
+      "Asia/Seoul": "ソウル",
+      "Australia/Sydney": "シドニー"
+    },
+    "photo": "プロフィール画像",
+    "photoUploading": "送信中",
+    "photoChange": "画像を選んで変更できます",
+    "photoTypes": "JPG、PNG、GIF（2MBまで）",
+    "photoSaved": "画像を変更しました",
+    "photoFailed": "画像を送れませんでした。もう一度お試しください。",
+    "learning": "学習の設定",
+    "dailyGoal": "1日の練習時間",
+    "minutes": "{count}分",
+    "topicsLabel": "話したい話題",
+    "topics": {
+      "travel": "旅行",
+      "business": "ビジネス",
+      "casual": "日常会話",
+      "academic": "学術",
+      "exam_prep": "試験対策",
+      "technology": "テクノロジー",
+      "culture": "文化",
+      "entertainment": "エンタメ",
+      "daily_conversation": "日常会話",
+      "toeic": "TOEIC",
+      "eiken": "英検"
+    },
+    "personality": "AIの話し方",
+    "personalities": {
+      "friendly": "やさしく",
+      "strict": "きっちり",
+      "balanced": "バランスよく"
+    },
+    "personalityNotes": {
+      "friendly": "励ましながら、楽しく進めます。",
+      "strict": "正確さを大切に、細かい間違いも伝えます。",
+      "balanced": "場面に合わせて使い分けます。"
+    },
+    "correction": "添削の細かさ",
+    "corrections": {
+      "gentle": "少なめ",
+      "moderate": "ふつう",
+      "thorough": "しっかり"
+    },
+    "correctionNotes": {
+      "gentle": "大きな間違いだけ伝えます。",
+      "moderate": "よくある間違いを伝えます。",
+      "thorough": "すべての間違いをくわしく伝えます。"
+    },
+    "currentPlan": "いまのプラン",
+    "status": {
+      "active": "有効",
+      "canceled": "解約済み",
+      "past_due": "お支払いの確認が必要です",
+      "trialing": "お試し中"
+    },
+    "free": "無料",
+    "perMonth": "{price} / 月",
+    "features": {
+      "free1": "AI英会話 1日3回",
+      "free2": "コースの一部",
+      "pro1": "AI英会話 回数制限なし",
+      "pro2": "AI音声 1日5回",
+      "pro3": "すべてのコース",
+      "premium1": "AI英会話とAI音声 回数制限なし",
+      "premium2": "認定講師のレッスン 月4回",
+      "premium3": "すべてのコース"
+    },
+    "choose": "{plan}にする",
+    "manage": "支払いと解約",
+    "credits": "追加で購入",
+    "creditsNote": "必要なときだけ買えます。",
+    "buy": "購入する",
+    "connected": "ログイン方法",
+    "loading": "読み込んでいます",
+    "linkedOn": "{date}に連携",
+    "linked": "連携済み",
+    "unlink": "連携を解除",
+    "needsEmail": "解除するには、メールアドレスでのログインが必要です。",
+    "notLinked": "未連携",
+    "link": "連携する",
+    "linking": "連携しています",
+    "comingSoon": "準備中",
+    "password": "パスワードの変更",
+    "newPassword": "新しいパスワード",
+    "confirmPassword": "新しいパスワード（確認）",
+    "mismatch": "パスワードが一致しません",
+    "tooShort": "8文字以上で入力してください",
+    "passwordSaved": "パスワードを変更しました",
+    "changePassword": "パスワードを変更する",
+    "export": "データの書き出し",
+    "exportNote": "学習データをすべてJSON形式でダウンロードできます。",
+    "exportButton": "データを書き出す",
+    "exported": "データを書き出しました",
+    "delete": "アカウントの削除",
+    "deleteNote": "削除すると、30日後にすべてのデータが消えます。元に戻すことはできません。",
+    "deleteButton": "アカウントを削除する",
+    "deleteTitle": "アカウントを削除しますか？",
+    "deleteConfirm": "元に戻すことはできません。確認のため「DELETE」と入力してください。",
+    "deleteRequested": "削除の申請を受け付けました"
+  },
+  "cancelLesson": {
+    "title": "レッスンをキャンセルしますか？",
+    "note": "開始までの時間で、戻るクレジットが決まります。",
+    "full": "クレジットは全額戻ります。",
+    "half": "クレジットは50%戻ります。",
+    "none": "開始まで2時間を切っているため、クレジットは戻りません。",
+    "reason": "理由（任意）",
+    "back": "戻る",
+    "confirm": "キャンセルする",
+    "working": "キャンセルしています",
+    "failed": "キャンセルできませんでした。もう一度お試しください。"
+  },
+  "levelUp": {
+    "title": "レベル{level}になりました",
+    "body": "これまでに{xp} XP。この調子で続けましょう。",
+    "close": "続ける"
   }
 }

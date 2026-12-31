@@ -1,23 +1,13 @@
+import { DashboardShell } from '@/components/layout/dashboard-shell'
 import { requireAdmin } from '@/lib/auth/guard'
-import { DashboardHeader } from '@/components/layout/dashboard-header'
-import { AdminSidebar } from '@/components/layout/admin-sidebar'
+import { getShellData } from '@/lib/shell-data'
 
-export default async function AdminLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  await requireAdmin()
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const user = await requireAdmin()
 
   return (
-    <div className="flex h-screen">
-      <AdminSidebar />
-      <div className="flex flex-1 flex-col overflow-hidden">
-        <DashboardHeader />
-        <main className="flex-1 overflow-y-auto p-6">
-          {children}
-        </main>
-      </div>
-    </div>
+    <DashboardShell area="admin" user={user} {...await getShellData(user.id)}>
+      {children}
+    </DashboardShell>
   )
 }

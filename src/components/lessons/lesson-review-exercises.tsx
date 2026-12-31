@@ -34,9 +34,9 @@ export function LessonReviewExercises({ lessonId }: LessonReviewExercisesProps) 
 
   if (isComplete) {
     return (
-      <Card className="border-green-200 bg-green-50/50">
+      <Card className="border-success/40 bg-success/10">
         <CardContent className="pt-6 text-center">
-          <CheckCircle className="mx-auto h-12 w-12 text-green-500 mb-3" />
+          <CheckCircle className="mx-auto h-12 w-12 text-success mb-3" />
           <p className="font-medium">復習完了！</p>
           <p className="text-sm text-muted-foreground mt-1">
             レッスンで学んだことを定着させました

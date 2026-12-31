@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -57,7 +57,7 @@ function RatingStars({ rating }: { rating: number }) {
           key={i}
           className={`size-4 ${
             i < rating
-              ? 'fill-yellow-400 text-yellow-400'
+              ? 'fill-primary text-primary'
               : 'text-muted-foreground/30'
           }`}
         />
@@ -326,8 +326,8 @@ export function LessonSummary({ lesson, notes, prep, showReview }: LessonSummary
 
       {reviewSubmitted && (
         <Card>
-          <CardContent className="flex items-center gap-2 p-6 text-sm text-green-600">
-            <Star className="h-4 w-4 fill-green-600" />
+          <CardContent className="flex items-center gap-2 p-6 text-sm text-success">
+            <Star className="h-4 w-4 fill-success" />
             レビューを送信しました。ありがとうございます！
           </CardContent>
         </Card>

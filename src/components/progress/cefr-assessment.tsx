@@ -1,11 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Progress } from '@/components/ui/progress'
-import { Award } from 'lucide-react'
+import { useLocale, useTranslations } from 'next-intl'
+import { QuestionCard } from '@/components/ui/question-card'
+import { buttonVariants } from '@/components/ui/button-variants'
+import { Link } from '@/i18n/navigation'
 import type { CEFRLevel } from '@/lib/types/database'
 
 interface CEFRAssessmentProps {
@@ -49,6 +48,8 @@ const ASSESSMENT_QUESTIONS: Record<CEFRLevel, Array<{
 }
 
 export function CEFRAssessment({ currentLevel, onComplete }: CEFRAssessmentProps) {
+  const t = useTranslations('assessmentPage')
+  const locale = useLocale()
   const levels: CEFRLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
   const nextLevelIndex = Math.min(levels.indexOf(currentLevel) + 1, levels.length - 1)
   const targetLevel = levels[nextLevelIndex]
@@ -76,50 +77,28 @@ export function CEFRAssessment({ currentLevel, onComplete }: CEFRAssessmentProps
   if (isComplete) {
     const passed = correctCount >= 2
     return (
-      <Card className="mx-auto max-w-lg text-center">
-        <CardContent className="pt-8 space-y-4">
-          {passed ? (
-            <>
-              <Award className="mx-auto h-16 w-16 text-yellow-500" />
-              <h2 className="text-2xl font-bold">合格！{targetLevel}に昇格！</h2>
-              <p className="text-muted-foreground">{correctCount}/{questions.length} 正解</p>
-            </>
-          ) : (
-            <>
-              <div className="mx-auto h-16 w-16 rounded-full bg-muted flex items-center justify-center">
-                <span className="text-2xl">📚</span>
-              </div>
-              <h2 className="text-2xl font-bold">もう少し！</h2>
-              <p className="text-muted-foreground">
-                {correctCount}/{questions.length} 正解 — {currentLevel}で引き続き頑張りましょう
-              </p>
-            </>
-          )}
-        </CardContent>
-      </Card>
+      <div role="status" className="rounded-[2rem] bg-ink p-6 text-ink-foreground md:p-10">
+        <h2 className="text-2xl leading-snug font-bold md:text-4xl md:leading-snug">
+          {passed ? t('passed', { level: targetLevel }) : t('failed', { level: currentLevel })}
+        </h2>
+        <p className="mt-3 text-lg text-ink-muted">{t('score', { count: correctCount, total: questions.length })}</p>
+        <Link href="/dashboard/progress" className={buttonVariants({ size: 'xl', className: 'mt-8 bg-ink-foreground text-ink hover:bg-ink-foreground/90' })}>
+          {t('progress')}
+        </Link>
+      </div>
     )
   }
 
+  const { question, question_ja, options } = questions[currentQ]
   return (
-    <Card className="mx-auto max-w-lg">
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-lg">{targetLevel} レベルアセスメント</CardTitle>
-          <Badge variant="outline">{currentQ + 1}/{questions.length}</Badge>
-        </div>
-        <Progress value={((currentQ) / questions.length) * 100} className="mt-2" />
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <p className="font-medium">{questions[currentQ].question}</p>
-        <p className="text-sm text-muted-foreground">{questions[currentQ].question_ja}</p>
-        <div className="space-y-2">
-          {questions[currentQ].options.map((opt, i) => (
-            <Button key={i} variant="outline" className="w-full justify-start text-left" onClick={() => handleAnswer(i)}>
-              {opt}
-            </Button>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
+    <QuestionCard
+      key={currentQ}
+      position={t('position', { current: currentQ + 1, total: questions.length })}
+      heading={t('target', { level: targetLevel })}
+      question={question}
+      note={locale === 'ja' ? question_ja : undefined}
+      options={options}
+      onAnswer={handleAnswer}
+    />
   )
 }

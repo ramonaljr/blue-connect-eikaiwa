@@ -1,8 +1,9 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
+import { missionRewardId } from '@/lib/mission-reward-id'
 
-interface DailyMission {
+export interface DailyMission {
   id: string
   type: string
   title: string
@@ -11,6 +12,7 @@ interface DailyMission {
   current: number
   xpReward: number
   completed: boolean
+  claimed: boolean
 }
 
 export async function getDailyMissions(): Promise<
@@ -35,7 +37,7 @@ export async function getDailyMissions(): Promise<
       .eq('user_id', user.id).gte('created_at', `${today}T00:00:00`),
   ])
 
-  const missions: DailyMission[] = [
+  const missions: Omit<DailyMission, 'claimed'>[] = [
     {
       id: `${today}-chat`,
       type: 'ai_chat',
@@ -68,7 +70,12 @@ export async function getDailyMissions(): Promise<
     },
   ]
 
-  return { data: missions }
+  const { data: rewards } = await supabase.from('xp_ledger').select('source_id')
+    .eq('user_id', user.id).eq('source', 'daily_mission')
+    .in('source_id', missions.map(m => missionRewardId(m.id)))
+  const claimedIds = new Set((rewards ?? []).map(r => r.source_id))
+
+  return { data: missions.map(m => ({ ...m, claimed: claimedIds.has(missionRewardId(m.id)) })) }
 }
 
 export async function claimMissionReward(
@@ -84,9 +91,10 @@ export async function claimMissionReward(
   const mission = result.data.find(m => m.id === missionId)
   if (!mission) return { error: 'Mission not found' }
   if (!mission.completed) return { error: 'Mission not yet completed' }
+  if (mission.claimed) return { error: 'Mission already claimed' }
 
   const { awardXP } = await import('./progress')
-  await awardXP(user.id, mission.xpReward, 'daily_mission', missionId)
+  await awardXP(user.id, mission.xpReward, 'daily_mission', missionRewardId(missionId))
 
   return { success: true }
 }

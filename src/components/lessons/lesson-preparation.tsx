@@ -115,7 +115,7 @@ export function LessonPreparation({ lessonId, initialPrep }: LessonPreparationPr
             </span>
           )}
           {saveStatus === 'saved' && (
-            <span className="ml-auto flex items-center gap-1 text-xs font-normal text-green-600">
+            <span className="ml-auto flex items-center gap-1 text-xs font-normal text-success">
               <Check className="h-3 w-3" />
               保存済み
             </span>

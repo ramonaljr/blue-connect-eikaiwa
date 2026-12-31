@@ -17,7 +17,7 @@ interface TestPrepModeProps {
 export function TestPrepMode({ courseName, exercises, locale }: TestPrepModeProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [scores, setScores] = useState<number[]>([])
-  const [startTime] = useState(Date.now())
+  const [startTime] = useState(() => Date.now())
   const [elapsed, setElapsed] = useState(0)
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export function TestPrepMode({ courseName, exercises, locale }: TestPrepModeProp
       : 0
     return (
       <div className="mx-auto max-w-lg space-y-6 py-12 text-center">
-        <CheckCircle className="mx-auto h-16 w-16 text-green-500" />
+        <CheckCircle className="mx-auto h-16 w-16 text-success" />
         <h1 className="text-2xl font-bold">テスト完了！</h1>
         <div className="grid grid-cols-3 gap-4">
           <Card><CardContent className="pt-6 text-center">

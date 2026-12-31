@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 import { updateAvatar } from '@/lib/actions/settings'
 import type { User } from '@/lib/types/database'
@@ -12,6 +13,7 @@ interface AvatarUploadProps {
 }
 
 export function AvatarUpload({ user }: AvatarUploadProps) {
+  const t = useTranslations('settingsPage')
   const [avatarUrl, setAvatarUrl] = useState(user.avatar_url)
   const [loading, setLoading] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -42,13 +44,13 @@ export function AvatarUpload({ user }: AvatarUploadProps) {
         // Revert preview on error
         setAvatarUrl(user.avatar_url)
       } else {
-        toast.success('プロフィール画像を更新しました')
+        toast.success(t('photoSaved'))
         if (result.url) {
           setAvatarUrl(result.url)
         }
       }
     } catch {
-      toast.error('画像のアップロードに失敗しました')
+      toast.error(t('photoFailed'))
       setAvatarUrl(user.avatar_url)
     } finally {
       setLoading(false)
@@ -62,7 +64,7 @@ export function AvatarUpload({ user }: AvatarUploadProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>プロフィール画像</CardTitle>
+        <CardTitle>{t('photo')}</CardTitle>
       </CardHeader>
       <CardContent className="flex items-center gap-6">
         <button
@@ -77,16 +79,16 @@ export function AvatarUpload({ user }: AvatarUploadProps) {
           </Avatar>
           {loading && (
             <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/50">
-              <span className="text-xs text-white">アップロード中...</span>
+              <span className="text-xs text-white">{t('photoUploading')}</span>
             </div>
           )}
         </button>
         <div className="space-y-1">
           <p className="text-sm text-muted-foreground">
-            クリックして画像を変更
+            {t('photoChange')}
           </p>
           <p className="text-xs text-muted-foreground">
-            JPG, PNG, GIF（最大2MB）
+            {t('photoTypes')}
           </p>
         </div>
         <input

@@ -1,10 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { MessageSquare, ArrowRight } from 'lucide-react'
+import { useFormatter, useTranslations } from 'next-intl'
 import { ScenarioPicker } from '@/components/ai/scenario-picker'
 import { ChatInterface } from '@/components/ai/chat-interface'
-import Link from 'next/link'
+import { PageHeading } from '@/components/layout/page-heading'
+import { Link } from '@/i18n/navigation'
 import type { ScenarioKey } from '@/lib/ai/system-prompts'
 
 interface Conversation {
@@ -22,113 +23,74 @@ interface AIChatPageContentProps {
   tier: string
 }
 
-type View = 'picker' | 'chat'
+type Session =
+  | { scenario: { key: ScenarioKey | null; customTopic?: string } }
+  | { conversation: Conversation }
 
 export function AIChatPageContent({ conversations, usageRemaining, tier }: AIChatPageContentProps) {
-  const [view, setView] = useState<View>('picker')
-  const [scenarioToLoad, setScenarioToLoad] = useState<{ key: ScenarioKey | null; customTopic?: string } | null>(null)
-  const [conversationToLoad, setConversationToLoad] = useState<{ id: string; messages: Array<{ role: 'user' | 'assistant'; content: string; timestamp: string }>; scenario?: string } | null>(null)
+  const t = useTranslations('chatPage')
+  const format = useFormatter()
+  const [session, setSession] = useState<Session | null>(null)
 
-  function handleSelectScenario(scenarioKey: ScenarioKey | null, customTopic?: string) {
-    setScenarioToLoad({ key: scenarioKey, customTopic })
-    setConversationToLoad(null)
-    setView('chat')
-  }
-
-  function handleLoadConversation(conv: Conversation) {
-    setConversationToLoad({
-      id: conv.id,
-      messages: conv.messages.map(m => ({ ...m, timestamp: m.timestamp ?? '' })),
-      scenario: conv.scenario ?? undefined,
-    })
-    setScenarioToLoad(null)
-    setView('chat')
-  }
-
-  function handleBack() {
-    setView('picker')
-    setScenarioToLoad(null)
-    setConversationToLoad(null)
-  }
-
-  if (view === 'chat') {
+  if (session) {
     return (
-      <div className="h-full">
-        <ChatInterface
-          onBack={handleBack}
-          initialScenario={scenarioToLoad}
-          initialConversation={conversationToLoad}
-        />
-      </div>
+      <ChatInterface
+        onBack={() => setSession(null)}
+        initialScenario={'scenario' in session ? session.scenario : null}
+        initialConversation={
+          'conversation' in session
+            ? {
+                id: session.conversation.id,
+                messages: session.conversation.messages.map((m) => ({ ...m, timestamp: m.timestamp ?? '' })),
+                scenario: session.conversation.scenario ?? undefined,
+              }
+            : null
+        }
+      />
     )
   }
 
   return (
-    <div className="flex h-full flex-col gap-4">
-      {/* Usage banner for free tier */}
-      {tier === 'free' && (
-        <div className="flex items-center justify-between rounded-lg border bg-muted/50 px-4 py-3 dark:bg-muted/80 dark:border-border">
-          <span className="text-sm">
-            本日の残り回数: <strong>{usageRemaining}</strong>/3
-          </span>
-          {usageRemaining <= 1 && (
-            <Link
-              href="/dashboard/settings/billing"
-              className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-            >
-              アップグレード
-              <ArrowRight className="h-3 w-3" />
+    <>
+      <PageHeading title={t('title')}>
+        {tier === 'free' && (
+          <p className="text-muted-foreground">
+            {t('remaining', { count: usageRemaining })}
+            <Link href="/dashboard/settings" className="ml-3 inline-block py-2 font-semibold text-primary underline-offset-4 hover:underline">
+              {t('unlimited')}
             </Link>
-          )}
-        </div>
-      )}
+          </p>
+        )}
+      </PageHeading>
 
-      {/* Main grid: scenario picker + conversation history */}
-      <div className="grid min-h-0 flex-1 gap-6 lg:grid-cols-3">
-        {/* Scenario picker (main area) */}
-        <div className="overflow-y-auto lg:col-span-2">
-          <ScenarioPicker onSelect={handleSelectScenario} />
-        </div>
+      <div className="grid gap-10 pb-8 lg:grid-cols-[1fr_18rem]">
+        <ScenarioPicker onSelect={(key, customTopic) => setSession({ scenario: { key, customTopic } })} />
 
-        {/* Conversation history sidebar */}
-        <div className="hidden min-h-0 flex-col lg:flex">
-          <div className="mb-3 flex items-center gap-2">
-            <MessageSquare className="h-4 w-4 text-muted-foreground" />
-            <h3 className="text-sm font-semibold">会話履歴</h3>
-          </div>
-
+        <section>
+          <h2 className="text-lg font-bold">{t('history')}</h2>
           {conversations.length === 0 ? (
-            <p className="text-sm text-muted-foreground">まだ会話がありません</p>
+            <p className="mt-2 text-muted-foreground">{t('noHistory')}</p>
           ) : (
-            <div className="flex-1 space-y-2 overflow-y-auto">
-              {conversations.map((conv) => (
-                <button
-                  key={conv.id}
-                  onClick={() => handleLoadConversation(conv)}
-                  className="w-full rounded-lg border p-3 text-left transition-colors hover:bg-muted/50 dark:bg-card dark:hover:bg-muted"
-                >
-                  <p className="text-sm font-medium truncate">
-                    {conv.scenario || '自由会話'}
-                  </p>
-                  <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
-                    <span>
-                      {new Date(conv.created_at).toLocaleDateString('ja-JP', {
-                        month: 'short',
-                        day: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
+            <ul className="mt-2 divide-y divide-border border-y border-border">
+              {conversations.map((conversation) => (
+                <li key={conversation.id}>
+                  <button
+                    type="button"
+                    onClick={() => setSession({ conversation })}
+                    className="block w-full py-3 text-left outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50"
+                  >
+                    <span className="block truncate font-semibold">{conversation.scenario || t('freeTalk')}</span>
+                    <span className="text-sm text-muted-foreground">
+                      {format.dateTime(new Date(conversation.created_at), { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                      <span className="ml-3">{t('messages', { count: conversation.messages?.length ?? 0 })}</span>
                     </span>
-                    <span>
-                      {conv.messages?.length ?? 0}件
-                    </span>
-                  </div>
-                </button>
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
-        </div>
+        </section>
       </div>
-    </div>
+    </>
   )
 }

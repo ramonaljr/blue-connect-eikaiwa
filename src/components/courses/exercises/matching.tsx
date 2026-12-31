@@ -22,12 +22,12 @@ interface MatchPair {
 }
 
 const MATCH_COLORS = [
-  'border-blue-500 bg-blue-50',
-  'border-green-500 bg-green-50',
-  'border-purple-500 bg-purple-50',
-  'border-orange-500 bg-orange-50',
-  'border-pink-500 bg-pink-50',
-  'border-teal-500 bg-teal-50',
+  'border-chart-1 bg-chart-1/15',
+  'border-chart-4 bg-chart-4/15',
+  'border-chart-3 bg-chart-3/15',
+  'border-chart-5 bg-chart-5/15',
+  'border-chart-2 bg-chart-2/15',
+  'border-foreground bg-foreground/15',
 ]
 
 function shuffleArray<T>(array: T[]): T[] {
@@ -190,7 +190,7 @@ export function Matching({ exercise, locale, testMode: _testMode, onComplete }: 
           {submitted && (
             results.size > 0 &&
             Array.from(results.values()).every(Boolean) ? (
-              <Badge className="bg-green-500">
+              <Badge className="bg-success text-background">
                 <CheckCircle className="mr-1 h-3 w-3" /> 正解
               </Badge>
             ) : submitted ? (
@@ -222,9 +222,9 @@ export function Matching({ exercise, locale, testMode: _testMode, onComplete }: 
                 'w-full rounded-lg border-2 p-3 text-left text-sm transition-colors '
 
               if (submitted && isCorrect === true) {
-                className += 'border-green-500 bg-green-50'
+                className += 'border-success bg-success/10'
               } else if (submitted && isCorrect === false) {
-                className += 'border-red-500 bg-red-50'
+                className += 'border-destructive bg-destructive/10'
               } else if (isSelected) {
                 className += 'border-primary bg-primary/10'
               } else if (isMatched && colorIndex >= 0) {
@@ -266,9 +266,9 @@ export function Matching({ exercise, locale, testMode: _testMode, onComplete }: 
                 'w-full rounded-lg border-2 p-3 text-left text-sm transition-colors '
 
               if (submitted && isCorrect === true) {
-                className += 'border-green-500 bg-green-50'
+                className += 'border-success bg-success/10'
               } else if (submitted && isCorrect === false) {
-                className += 'border-red-500 bg-red-50'
+                className += 'border-destructive bg-destructive/10'
               } else if (isMatched && colorIndex >= 0) {
                 className += MATCH_COLORS[colorIndex]
               } else if (selectedLeft !== null && !isMatched) {

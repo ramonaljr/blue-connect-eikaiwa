@@ -86,10 +86,10 @@ export function UnitContentRenderer({
             return (
               <Card
                 key={i}
-                className="border-blue-200 bg-blue-50/50 dark:border-blue-800 dark:bg-blue-950/20"
+                className="border-border bg-accent "
               >
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm text-blue-700 dark:text-blue-300">
+                  <CardTitle className="text-sm text-primary">
                     {block.title}
                   </CardTitle>
                 </CardHeader>

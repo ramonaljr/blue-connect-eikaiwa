@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import { useRouter } from '@/i18n/navigation'
 import { PlacementQuiz } from './placement-quiz'
 import { GoalSetting } from './goal-setting'
 import { completeOnboarding } from '@/lib/actions/onboarding'
@@ -9,6 +10,7 @@ import { toast } from 'sonner'
 import type { CEFRLevel, AIPersonality } from '@/lib/types/database'
 
 export function OnboardingWizard() {
+  const t = useTranslations('onboarding')
   const [step, setStep] = useState<'quiz' | 'goals'>('quiz')
   const [englishLevel, setEnglishLevel] = useState<CEFRLevel>('A1')
   const [isPending, startTransition] = useTransition()
@@ -30,37 +32,19 @@ export function OnboardingWizard() {
         ...data,
       })
       if (result.error) {
-        toast.error(result.error)
+        toast.error(t('failed'))
       } else {
-        toast.success('設定が完了しました！')
+        toast.success(t('done'))
         router.push('/dashboard/ai-chat')
       }
     })
   }
 
   return (
-    <div className="w-full max-w-lg space-y-6">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold">Blue Connect Eikaiwaへようこそ！</h1>
-        <p className="mt-2 text-muted-foreground">
-          {step === 'quiz'
-            ? 'まずは英語レベルを確認しましょう'
-            : '学習の目標を設定しましょう'}
-        </p>
-        <div className="mt-4 flex justify-center gap-2">
-          <div className={`h-2 w-16 rounded-full ${step === 'quiz' ? 'bg-blue-500' : 'bg-blue-200'}`} />
-          <div className={`h-2 w-16 rounded-full ${step === 'goals' ? 'bg-blue-500' : 'bg-blue-200'}`} />
-        </div>
-      </div>
-
-      {step === 'quiz' && <PlacementQuiz onComplete={handleQuizComplete} />}
-      {step === 'goals' && <GoalSetting onComplete={handleGoalsComplete} />}
-
-      {isPending && (
-        <div className="text-center text-sm text-muted-foreground">
-          保存中...
-        </div>
-      )}
+    <div className="mx-auto w-full max-w-2xl py-4 md:py-10">
+      <h1 className="text-2xl font-bold tracking-tight md:text-4xl">{t('welcome')}</h1>
+      <p className="mt-2 mb-8 text-base text-muted-foreground md:text-lg">{t(step === 'quiz' ? 'quizNote' : 'goalsNote')}</p>
+      {step === 'quiz' ? <PlacementQuiz onComplete={handleQuizComplete} /> : <GoalSetting pending={isPending} onComplete={handleGoalsComplete} />}
     </div>
   )
 }

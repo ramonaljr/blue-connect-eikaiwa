@@ -9,7 +9,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from '@/components/ui/select'
 import type { CEFRLevel } from '@/lib/types/database'
 
@@ -102,7 +101,7 @@ export function CourseFilters({ onFilterChange, initialFilters }: CourseFiltersP
           placeholder={t('searchCourses')}
           value={filters.search}
           onChange={(e) => handleSearchChange(e.target.value)}
-          className="pl-9"
+          className="h-11 pl-9 text-base"
         />
       </div>
 
@@ -113,8 +112,10 @@ export function CourseFilters({ onFilterChange, initialFilters }: CourseFiltersP
           {CEFR_LEVELS.map((level) => (
             <button
               key={level}
+              type="button"
+              aria-pressed={filters.levels.includes(level)}
               onClick={() => toggleLevel(level)}
-              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors ${
+              className={`inline-flex items-center rounded-full h-10 px-4 text-[0.9375rem] font-medium transition-colors ${
                 filters.levels.includes(level)
                   ? 'bg-primary text-primary-foreground'
                   : 'bg-muted text-muted-foreground hover:bg-muted/80'

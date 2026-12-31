@@ -256,10 +256,10 @@ export function ConversationExercise({
               <Badge
                 className={
                   evaluation.score >= 80
-                    ? 'bg-green-500'
+                    ? 'bg-success'
                     : evaluation.score >= 50
-                      ? 'bg-yellow-500'
-                      : 'bg-red-500'
+                      ? 'bg-primary'
+                      : 'bg-destructive'
                 }
               >
                 {evaluation.score >= 80 ? (
@@ -291,7 +291,7 @@ export function ConversationExercise({
                   variant={completed ? (isUsed ? 'default' : 'destructive') : 'secondary'}
                   className={cn(
                     'text-xs',
-                    completed && isUsed && 'bg-green-500'
+                    completed && isUsed && 'bg-success'
                   )}
                 >
                   {word}
@@ -373,7 +373,7 @@ export function ConversationExercise({
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
                     <span className="text-muted-foreground">使用した語彙:</span>
-                    <span className="ml-2 font-semibold text-green-600 dark:text-green-400">
+                    <span className="ml-2 font-semibold text-success">
                       {evaluation.used.length}/{targetVocabulary.length}
                     </span>
                   </div>

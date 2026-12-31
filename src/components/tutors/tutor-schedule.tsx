@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -210,7 +210,7 @@ export function TutorSchedule({
         {/* Legend */}
         <div className="mb-4 flex flex-wrap gap-4 text-xs text-muted-foreground">
           <span className="flex items-center gap-1">
-            <span className="inline-block h-3 w-3 rounded bg-green-100 border border-green-300" />
+            <span className="inline-block h-3 w-3 rounded bg-success/10 border border-success/40" />
             予約可能
           </span>
           <span className="flex items-center gap-1">
@@ -261,7 +261,7 @@ export function TutorSchedule({
                         <Link
                           key={dayIndex}
                           href={`/dashboard/tutors/${tutorId}?book=true&time=${encodeURIComponent(isoString)}&duration=${duration}`}
-                          className="flex h-7 items-center justify-center rounded bg-green-100 border border-green-300 text-xs text-green-700 hover:bg-green-200 transition-colors cursor-pointer"
+                          className="flex h-7 items-center justify-center rounded bg-success/10 border border-success/40 text-xs text-success hover:bg-success/10 transition-colors cursor-pointer"
                         >
                           {slot}
                         </Link>

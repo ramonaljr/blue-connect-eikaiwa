@@ -99,12 +99,12 @@ export function AssessmentResults({
         <CardHeader className="text-center">
           {passed ? (
             <div className="flex flex-col items-center gap-2">
-              <PartyPopper className="h-12 w-12 text-yellow-500" />
-              <Badge className="bg-green-500 text-lg px-4 py-1">合格!</Badge>
+              <PartyPopper className="h-12 w-12 text-primary" />
+              <Badge className="bg-success text-lg px-4 py-1">合格!</Badge>
             </div>
           ) : (
             <div className="flex flex-col items-center gap-2">
-              <XCircle className="h-12 w-12 text-red-500" />
+              <XCircle className="h-12 w-12 text-destructive" />
               <Badge variant="destructive" className="text-lg px-4 py-1">
                 不合格
               </Badge>
@@ -118,8 +118,8 @@ export function AssessmentResults({
               className={cn(
                 'text-6xl font-bold tabular-nums',
                 averageScore >= passingScore
-                  ? 'text-green-600 dark:text-green-400'
-                  : 'text-red-600 dark:text-red-400'
+                  ? 'text-success '
+                  : 'text-destructive '
               )}
             >
               {averageScore}%
@@ -145,8 +145,8 @@ export function AssessmentResults({
                     className={cn(
                       'font-medium tabular-nums',
                       average >= passingScore
-                        ? 'text-green-600 dark:text-green-400'
-                        : 'text-red-600 dark:text-red-400'
+                        ? 'text-success '
+                        : 'text-destructive '
                     )}
                   >
                     {average}%
@@ -156,7 +156,7 @@ export function AssessmentResults({
                   <div
                     className={cn(
                       'h-full rounded-full transition-all duration-500',
-                      average >= passingScore ? 'bg-green-500' : 'bg-red-500'
+                      average >= passingScore ? 'bg-success' : 'bg-destructive'
                     )}
                     style={{ width: `${Math.min(100, average)}%` }}
                   />
@@ -190,9 +190,9 @@ export function AssessmentResults({
                     >
                       <div className="flex items-center gap-2">
                         {isPass ? (
-                          <CheckCircle className="h-4 w-4 text-green-500" />
+                          <CheckCircle className="h-4 w-4 text-success" />
                         ) : (
-                          <XCircle className="h-4 w-4 text-red-500" />
+                          <XCircle className="h-4 w-4 text-destructive" />
                         )}
                         <span className="truncate max-w-[300px]">
                           {i + 1}. {ex.question_ja || ex.question}
@@ -202,8 +202,8 @@ export function AssessmentResults({
                         className={cn(
                           'font-medium tabular-nums',
                           isPass
-                            ? 'text-green-600 dark:text-green-400'
-                            : 'text-red-600 dark:text-red-400'
+                            ? 'text-success '
+                            : 'text-destructive '
                         )}
                       >
                         {score}%

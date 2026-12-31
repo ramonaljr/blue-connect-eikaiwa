@@ -151,7 +151,7 @@ export function FillBlank({ exercise, locale, testMode: _testMode, onComplete }:
           <Badge variant="outline">Fill in the Blank</Badge>
           {submitted &&
             (blankResults.every(Boolean) ? (
-              <Badge className="bg-green-500">
+              <Badge className="bg-success">
                 <CheckCircle className="mr-1 h-3 w-3" /> 正解!
               </Badge>
             ) : (
@@ -195,8 +195,8 @@ export function FillBlank({ exercise, locale, testMode: _testMode, onComplete }:
                       className={cn(
                         'inline-block rounded border px-2 py-0.5 text-sm font-medium min-w-[80px] text-center',
                         blankResults[i]
-                          ? 'border-green-500 bg-green-50 text-green-700 dark:bg-green-950/30 dark:text-green-400'
-                          : 'border-red-500 bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-400'
+                          ? 'border-success bg-success/10 text-success '
+                          : 'border-destructive bg-destructive/10 text-destructive '
                       )}
                     >
                       {answers[i] || '—'}
@@ -232,11 +232,11 @@ export function FillBlank({ exercise, locale, testMode: _testMode, onComplete }:
 
         {/* Show correct answers after submission if wrong */}
         {submitted && !blankResults.every(Boolean) && (
-          <div className="rounded-lg border border-green-200 bg-green-50 dark:bg-green-950/20 dark:border-green-800 p-3 text-sm">
-            <p className="font-medium text-green-700 dark:text-green-400 mb-1">
+          <div className="rounded-lg border border-success/40 bg-success/10 p-3 text-sm">
+            <p className="font-medium text-success mb-1">
               正しい答え:
             </p>
-            <p className="text-green-600 dark:text-green-300">
+            <p className="text-success">
               {correctAnswers.join(', ')}
             </p>
           </div>

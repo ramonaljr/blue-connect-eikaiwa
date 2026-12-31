@@ -1,25 +1,24 @@
 'use client'
 
+import { useLocale, useTranslations } from 'next-intl'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { Badge } from '@/components/ui/badge'
 import type { AICorrection } from '@/lib/types/database'
 
 export function InlineCorrection({ correction }: { correction: AICorrection }) {
+  const t = useTranslations('chatPage')
+  const locale = useLocale()
+  const type = `types.${correction.type}` as 'types.grammar'
+
   return (
     <Popover>
-      <PopoverTrigger className="underline decoration-wavy decoration-red-500 underline-offset-4 hover:bg-red-50 rounded px-0.5 transition-colors">
+      <PopoverTrigger className="rounded underline decoration-current decoration-wavy decoration-2 underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-current">
         {correction.original}
       </PopoverTrigger>
-      <PopoverContent className="w-72 space-y-2">
-        <div className="flex items-center gap-2">
-          <Badge variant="outline" className="text-xs">{correction.type}</Badge>
-        </div>
-        <div>
-          <p className="text-sm text-red-500 line-through">{correction.original}</p>
-          <p className="text-sm font-medium text-green-600">{correction.corrected}</p>
-        </div>
-        <p className="text-xs text-muted-foreground">{correction.explanation}</p>
-        <p className="text-xs text-muted-foreground">{correction.explanation_ja}</p>
+      <PopoverContent className="w-80 gap-2 rounded-2xl p-4 text-base">
+        <p className="text-sm text-muted-foreground">{t.has(type) ? t(type) : t('correction')}</p>
+        <p className="text-muted-foreground line-through">{correction.original}</p>
+        <p className="text-lg font-bold">{correction.corrected}</p>
+        <p>{(locale === 'ja' && correction.explanation_ja) || correction.explanation}</p>
       </PopoverContent>
     </Popover>
   )

@@ -1,13 +1,14 @@
 'use client'
 
 import { useRef, useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { ChatMessage } from './chat-message'
 import { TutorHandoffPanel } from './tutor-handoff-panel'
 import { useAIChat } from '@/hooks/use-ai-chat'
 import { savePhrase } from '@/lib/actions/phrases'
-import { Send, RotateCcw, X } from 'lucide-react'
+import { ArrowLeft, SendHorizontal } from 'lucide-react'
 import { toast } from 'sonner'
 
 interface ChatInterfaceProps {
@@ -17,6 +18,7 @@ interface ChatInterfaceProps {
 }
 
 export function ChatInterface({ onBack, initialScenario, initialConversation }: ChatInterfaceProps) {
+  const t = useTranslations('chatPage')
   const {
     messages,
     corrections,
@@ -30,8 +32,6 @@ export function ChatInterface({ onBack, initialScenario, initialConversation }: 
     loadConversation,
   } = useAIChat()
   const [input, setInput] = useState('')
-  const [dismissedScenario, setDismissedScenario] = useState<string | null>(null)
-  const showScenarioBanner = !!scenario && scenario !== dismissedScenario
   const scrollRef = useRef<HTMLDivElement>(null)
 
   // Initialize with scenario prop
@@ -65,7 +65,8 @@ export function ChatInterface({ onBack, initialScenario, initialConversation }: 
   }
 
   function handleKeyDown(e: React.KeyboardEvent) {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    // isComposing: Enter confirms a kanji conversion, it must not send.
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault()
       handleSend()
     }
@@ -87,78 +88,59 @@ export function ChatInterface({ onBack, initialScenario, initialConversation }: 
     })
 
     if (result.error) {
-      toast.error('保存に失敗しました', { description: result.error })
+      toast.error(t('saveFailed'))
     } else {
-      toast.success('フレーズを保存しました', {
+      toast.success(t('saved'), {
         description: phrase.length > 50 ? phrase.slice(0, 50) + '...' : phrase,
       })
     }
   }
 
+  const lastMessage = messages[messages.length - 1]
+  const waiting = isStreaming && !(lastMessage?.role === 'assistant' && lastMessage.content)
+
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b pb-4">
-        <div>
-          <h2 className="text-lg font-semibold">AI英会話チャット</h2>
-          <p className="text-sm text-muted-foreground">英語で話しかけてみましょう</p>
-        </div>
-        <Button variant="outline" size="sm" onClick={handleReset}>
-          <RotateCcw className="mr-2 h-4 w-4" />
-          新しい会話
+    <div className="mx-auto flex h-full max-w-3xl flex-col">
+      <div className="flex items-center gap-2 pb-3">
+        <Button variant="ghost" size="icon-lg" onClick={handleReset} aria-label={t('back')}>
+          <ArrowLeft className="size-5" />
         </Button>
+        <h1 className="truncate text-xl font-bold">{scenario || t('freeTalk')}</h1>
       </div>
 
-      {scenario && showScenarioBanner && (
-        <div className="mt-4 flex items-center justify-between rounded-lg bg-primary/5 border border-primary/20 px-4 py-2">
-          <span className="text-sm text-primary font-medium">🎭 {scenario}</span>
-          <Button variant="ghost" size="sm" onClick={() => setDismissedScenario(scenario)}>
-            <X className="h-4 w-4" />
-          </Button>
-        </div>
-      )}
-
-      <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto py-4">
-        {messages.length === 0 && (
-          <div className="flex h-full items-center justify-center text-muted-foreground">
-            <p>メッセージを入力して会話を始めましょう！</p>
-          </div>
+      <div ref={scrollRef} role="log" className="flex-1 space-y-5 overflow-y-auto py-4">
+        {messages.length === 0 && <p className="pt-10 text-center text-lg text-muted-foreground">{t('empty')}</p>}
+        {messages.map((message, i) =>
+          message.role === 'assistant' && !message.content ? null : (
+            <ChatMessage
+              key={i}
+              message={message}
+              corrections={corrections.get(i)}
+              onSavePhrase={message.role === 'assistant' ? handleSavePhrase : undefined}
+            />
+          )
         )}
-        {messages.map((message, i) => (
-          <ChatMessage
-            key={i}
-            message={message}
-            corrections={corrections.get(i)}
-            onSavePhrase={message.role === 'assistant' ? handleSavePhrase : undefined}
-          />
-        ))}
-        {error && (
-          <div className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
-            {error}
-          </div>
-        )}
+        {waiting && <p className="text-muted-foreground">{t('thinking')}</p>}
+        {error && <p role="alert" className="rounded-2xl bg-destructive/10 px-4 py-3 text-destructive">{t('error')}</p>}
       </div>
 
       {!isStreaming && messages.length > 4 && (
-        <TutorHandoffPanel
-          conversationId={conversationId}
-          correctionCount={corrections.size}
-        />
+        <TutorHandoffPanel conversationId={conversationId} correctionCount={corrections.size} />
       )}
 
-      <div className="border-t pt-4">
-        <div className="flex gap-2">
-          <Textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="Type your message in English..."
-            className="min-h-[44px] max-h-32 resize-none"
-            rows={1}
-          />
-          <Button onClick={handleSend} disabled={isStreaming || !input.trim()}>
-            <Send className="h-4 w-4" />
-          </Button>
-        </div>
+      <div className="flex items-end gap-2 pt-3">
+        <Textarea
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={handleKeyDown}
+          aria-label={t('message')}
+          placeholder={t('placeholder')}
+          className="max-h-32 min-h-12 resize-none rounded-2xl px-4 py-3 text-base"
+          rows={1}
+        />
+        <Button size="icon-lg" className="size-12 rounded-full" onClick={handleSend} disabled={isStreaming || !input.trim()} aria-label={t('send')}>
+          <SendHorizontal className="size-5" />
+        </Button>
       </div>
     </div>
   )

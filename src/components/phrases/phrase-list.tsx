@@ -1,49 +1,43 @@
 'use client'
 
 import { useTransition } from 'react'
-import { Button } from '@/components/ui/button'
+import { useTranslations } from 'next-intl'
 import { Trash2 } from 'lucide-react'
-import { deleteSavedPhrase } from '@/lib/actions/phrases'
 import { toast } from 'sonner'
+import { Button } from '@/components/ui/button'
+import { deleteSavedPhrase } from '@/lib/actions/phrases'
+import type { Phrase } from './phrases-page-content'
 
-interface PhraseListProps {
-  phrases: Array<{ id: string; phrase: string; translation: string; context: string; created_at: string }>
-  onDelete?: (id: string) => void
-}
-
-export function PhraseList({ phrases, onDelete }: PhraseListProps) {
+export function PhraseList({ phrases, onDelete }: { phrases: Phrase[]; onDelete: (id: string) => void }) {
+  const t = useTranslations('phrasesPage')
   const [isPending, startTransition] = useTransition()
 
-  const handleDelete = (id: string) => {
+  function handleDelete(id: string) {
     startTransition(async () => {
       const result = await deleteSavedPhrase(id)
       if ('error' in result) {
-        toast.error(result.error)
+        toast.error(t('failed'))
       } else {
-        toast.success('フレーズを削除しました')
-        onDelete?.(id)
+        toast.success(t('deleted'))
+        onDelete(id)
       }
     })
   }
 
-  if (phrases.length === 0) {
-    return <p className="text-center py-8 text-muted-foreground">保存されたフレーズがありません</p>
-  }
-
   return (
-    <div className="space-y-2">
-      {phrases.map(p => (
-        <div key={p.id} className="flex items-start justify-between rounded-lg border p-3">
-          <div className="space-y-1">
-            <p className="font-medium">{p.phrase}</p>
-            <p className="text-sm text-blue-600">{p.translation}</p>
-            {p.context && <p className="text-xs text-muted-foreground italic">&quot;{p.context}&quot;</p>}
+    <ul className="divide-y divide-border border-y border-border">
+      {phrases.map((p) => (
+        <li key={p.id} className="flex items-start gap-4 py-4">
+          <div className="min-w-0 flex-1 text-base">
+            <p lang="en" className="font-semibold">{p.phrase}</p>
+            {p.translation && <p>{p.translation}</p>}
+            {p.context && <p className="text-sm text-muted-foreground">{p.context}</p>}
           </div>
-          <Button variant="ghost" size="icon" onClick={() => handleDelete(p.id)} disabled={isPending}>
-            <Trash2 className="h-4 w-4 text-muted-foreground" />
+          <Button variant="ghost" size="icon-lg" onClick={() => handleDelete(p.id)} disabled={isPending} aria-label={t('delete', { phrase: p.phrase })}>
+            <Trash2 className="size-5 text-muted-foreground" />
           </Button>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }

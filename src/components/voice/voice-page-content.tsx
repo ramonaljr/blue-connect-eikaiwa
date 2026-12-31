@@ -4,7 +4,8 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { VoiceChat } from './voice-chat'
 import { ImmersiveRoleplay } from './immersive-roleplay'
 import { PronunciationPractice } from './pronunciation-practice'
-import { Mic, Theater, BookOpen } from 'lucide-react'
+import { useTranslations } from 'next-intl'
+import { PageHeading } from '@/components/layout/page-heading'
 
 interface VoicePageContentProps {
   user: {
@@ -18,42 +19,20 @@ interface VoicePageContentProps {
 }
 
 export function VoicePageContent({ user }: VoicePageContentProps) {
+  const t = useTranslations('voicePage')
+
   return (
-    <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-bold">AI音声練習</h1>
-        <p className="text-sm text-muted-foreground">
-          AIと英語で会話し、発音スコアをリアルタイムで確認できます
-        </p>
-      </div>
-
-      <Tabs defaultValue="voice_chat" className="space-y-4">
+    <div className="mx-auto max-w-6xl">
+      <PageHeading title={t('title')} />
+      <Tabs defaultValue="voice_chat" className="gap-6">
         <TabsList>
-          <TabsTrigger value="voice_chat">
-            <Mic className="mr-1.5 h-4 w-4" />
-            音声チャット
-          </TabsTrigger>
-          <TabsTrigger value="immersive">
-            <Theater className="mr-1.5 h-4 w-4" />
-            ロールプレイ
-          </TabsTrigger>
-          <TabsTrigger value="pronunciation">
-            <BookOpen className="mr-1.5 h-4 w-4" />
-            発音練習
-          </TabsTrigger>
+          <TabsTrigger value="voice_chat">{t('chat')}</TabsTrigger>
+          <TabsTrigger value="immersive">{t('roleplay')}</TabsTrigger>
+          <TabsTrigger value="pronunciation">{t('pronunciation')}</TabsTrigger>
         </TabsList>
-
-        <TabsContent value="voice_chat">
-          <VoiceChat user={user} />
-        </TabsContent>
-
-        <TabsContent value="immersive">
-          <ImmersiveRoleplay user={user} />
-        </TabsContent>
-
-        <TabsContent value="pronunciation">
-          <PronunciationPractice user={user} />
-        </TabsContent>
+        <TabsContent value="voice_chat"><VoiceChat user={user} /></TabsContent>
+        <TabsContent value="immersive"><ImmersiveRoleplay user={user} /></TabsContent>
+        <TabsContent value="pronunciation"><PronunciationPractice user={user} /></TabsContent>
       </Tabs>
     </div>
   )

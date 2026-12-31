@@ -1,146 +1,100 @@
 'use client'
 
 import { useState } from 'react'
-import { Link, usePathname } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
-import { motion } from 'framer-motion'
-import { cn } from '@/lib/utils'
-import {
-  LayoutDashboard, MessageSquare, Mic, BookOpen, BookMarked,
-  Calendar, Users, TrendingUp, Settings,
-  ChevronLeft, Flame,
-} from 'lucide-react'
+import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
+import { Link, usePathname } from '@/i18n/navigation'
+import { LogoMark, Logo } from '@/components/brand/logo'
 import { Button } from '@/components/ui/button'
+import type { SubscriptionTier } from '@/lib/types/database'
+import { cn } from '@/lib/utils'
+import { isActive, navAreas, type NavArea, type NavItem } from './nav-data'
 
-const navGroups = [
-  {
-    labelKey: 'learn',
-    items: [
-      { href: '/dashboard', icon: LayoutDashboard, labelKey: 'dashboard' },
-      { href: '/dashboard/ai-chat', icon: MessageSquare, labelKey: 'aiChat' },
-      { href: '/dashboard/ai-voice', icon: Mic, labelKey: 'aiVoice' },
-      { href: '/dashboard/courses', icon: BookOpen, labelKey: 'courses' },
-      { href: '/dashboard/phrases', icon: BookMarked, labelKey: 'phrases' },
-    ],
-  },
-  {
-    labelKey: 'connect',
-    items: [
-      { href: '/dashboard/lessons', icon: Calendar, labelKey: 'lessons' },
-      { href: '/dashboard/tutors', icon: Users, labelKey: 'tutors' },
-    ],
-  },
-  {
-    labelKey: 'track',
-    items: [
-      { href: '/dashboard/progress', icon: TrendingUp, labelKey: 'progress' },
-      { href: '/dashboard/settings', icon: Settings, labelKey: 'settings' },
-    ],
-  },
-]
+const planNames = { free: 'Free', pro: 'Pro', premium: 'Premium' }
 
-interface DashboardSidebarProps {
-  streakDays?: number
-}
-
-export function DashboardSidebar({ streakDays = 0 }: DashboardSidebarProps) {
-  const pathname = usePathname()
+export function NavLink({ item, compact = false, onNavigate }: { item: NavItem; compact?: boolean; onNavigate?: () => void }) {
   const t = useTranslations('nav')
-  const tg = useTranslations('nav.sidebarGroups')
-  const td = useTranslations('dashboard')
-  const tc = useTranslations('common')
-  const [collapsed, setCollapsed] = useState(false)
+  const active = isActive(usePathname(), item.href)
 
   return (
-    <aside
+    <Link
+      href={item.href}
+      onClick={onNavigate}
+      title={compact ? t(item.label) : undefined}
+      aria-label={compact ? t(item.label) : undefined}
+      aria-current={active ? 'page' : undefined}
       className={cn(
-        'hidden md:flex flex-col border-r bg-sidebar transition-all duration-300',
-        collapsed ? 'w-16' : 'w-64'
+        'flex h-10 items-center gap-3 rounded-xl px-3 font-medium text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground max-md:h-12 max-md:text-base',
+        compact && 'w-11 justify-center px-0'
       )}
     >
-      {/* Logo */}
-      <div className="flex h-16 items-center justify-between border-b px-4">
-        {!collapsed && (
-          <Link href="/dashboard" className="text-lg font-bold text-primary">
-            {tc('appName')}
-          </Link>
-        )}
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          onClick={() => setCollapsed(!collapsed)}
-          className={cn(collapsed && 'mx-auto')}
-        >
-          <ChevronLeft className={cn('size-4 transition-transform', collapsed && 'rotate-180')} />
-        </Button>
+      <item.icon className="size-5 shrink-0" aria-hidden="true" />
+      {!compact && t(item.label)}
+    </Link>
+  )
+}
+
+export function DashboardSidebar({ area, tier, defaultCollapsed = false }: { area: NavArea; tier: SubscriptionTier; defaultCollapsed?: boolean }) {
+  const t = useTranslations('nav')
+  const { top, groups, bottom } = navAreas[area]
+  const [collapsed, setCollapsed] = useState(defaultCollapsed)
+
+  function toggle() {
+    // A cookie, so the server draws the right width on the next visit.
+    document.cookie = `sidebar=${collapsed ? 'open' : 'collapsed'}; path=/; max-age=31536000; samesite=lax`
+    setCollapsed(!collapsed)
+  }
+
+  const Icon = collapsed ? PanelLeftOpen : PanelLeftClose
+  const toggleButton = (
+    <Button variant="ghost" size="icon" onClick={toggle} aria-expanded={!collapsed} aria-label={t(collapsed ? 'expand' : 'collapse')}>
+      <Icon className="size-5 text-muted-foreground" />
+    </Button>
+  )
+
+  return (
+    <aside className={cn('hidden shrink-0 flex-col border-r border-border bg-sidebar text-[0.9375rem] md:flex', collapsed ? 'w-[4.75rem] items-center' : 'w-60')}>
+      <div className={cn('flex h-16 items-center', collapsed ? 'justify-center' : 'w-full justify-between pr-2 pl-5')}>
+        <Link href={top[0].href} aria-label="Blue Connect" className="rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+          {collapsed ? <LogoMark className="h-6" /> : <Logo markClassName="h-6" />}
+        </Link>
+        {!collapsed && toggleButton}
       </div>
 
-      {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto p-2">
-        {navGroups.map((group, gi) => (
-          <div key={gi} className={cn(gi > 0 && 'mt-4')}>
-            {!collapsed && group.labelKey && (
-              <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground/60">
-                {tg(group.labelKey)}
-              </p>
-            )}
-            {collapsed && gi > 0 && (
-              <div className="mx-auto my-2 h-px w-8 bg-border" />
-            )}
-            <div className="space-y-0.5">
-              {group.items.map((link) => {
-                const isActive =
-                  pathname === link.href ||
-                  (link.href !== '/dashboard' && pathname.startsWith(link.href + '/'))
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    title={collapsed ? t(link.labelKey) : undefined}
-                    className={cn(
-                      'group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-all duration-200',
-                      collapsed && 'justify-center px-0',
-                      isActive
-                        ? 'bg-primary/10 font-medium text-primary'
-                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                    )}
-                  >
-                    {isActive && (
-                      <motion.div
-                        layoutId="sidebar-active"
-                        className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary"
-                        transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                      />
-                    )}
-                    <link.icon className="size-4 shrink-0" />
-                    {!collapsed && <span>{t(link.labelKey)}</span>}
-                  </Link>
-                )
-              })}
+      <nav aria-label={t('dashboardNav')} className="flex w-full flex-1 flex-col gap-5 overflow-y-auto px-3 py-3">
+        <div className={cn('flex flex-col gap-0.5', collapsed && 'items-center')}>
+          {top.map((item) => (
+            <NavLink key={item.href} item={item} compact={collapsed} />
+          ))}
+        </div>
+        {groups.map((group) => (
+          <div key={group.label} role="group" aria-label={t(`sidebarGroups.${group.label}`)}>
+            {!collapsed && <p className="mb-1 px-3 text-sm text-muted-foreground">{t(`sidebarGroups.${group.label}`)}</p>}
+            <div className={cn('flex flex-col gap-0.5', collapsed && 'items-center border-t border-border pt-4')}>
+              {group.items.map((item) => (
+                <NavLink key={item.href} item={item} compact={collapsed} />
+              ))}
             </div>
           </div>
         ))}
       </nav>
 
-      {/* Streak indicator */}
-      {!collapsed && (
-        <div className="border-t p-4">
-          <div className="flex items-center gap-2 rounded-lg bg-accent/10 px-3 py-2">
-            <Flame className="size-5 text-accent" />
-            <div>
-              <p className="text-sm font-semibold text-accent">{streakDays}</p>
-              <p className="text-xs text-muted-foreground">{td('streak')}</p>
-            </div>
+      <div className={cn('w-full border-t border-border p-3', collapsed && 'flex flex-col items-center gap-1')}>
+        <NavLink item={bottom} compact={collapsed} />
+        {collapsed && toggleButton}
+        {!collapsed && area === 'learner' && (
+          <div className="mt-1 flex items-center justify-between px-3 py-1 text-sm">
+            <span className="text-muted-foreground">
+              {t('plan')} <span className="ml-1 font-semibold text-foreground">{planNames[tier]}</span>
+            </span>
+            {tier !== 'premium' && (
+              <Link href="/dashboard/settings" className="rounded py-1.5 font-semibold text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">
+                {t('upgrade')}
+              </Link>
+            )}
           </div>
-        </div>
-      )}
-      {collapsed && (
-        <div className="border-t p-2">
-          <div className="flex items-center justify-center rounded-lg bg-accent/10 p-2" title={streakDays + " " + td('streak')}>
-            <Flame className="size-5 text-accent" />
-          </div>
-        </div>
-      )}
+        )}
+      </div>
     </aside>
   )
 }

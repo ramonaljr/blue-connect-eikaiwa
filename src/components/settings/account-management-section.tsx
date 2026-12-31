@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -19,10 +20,11 @@ import { updatePassword, exportUserData, requestAccountDeletion } from '@/lib/ac
 import type { User } from '@/lib/types/database'
 
 export function AccountManagementSection({ user: _user }: { user: User }) {
+  const t = useTranslations('settingsPage')
   return (
     <Card>
       <CardHeader>
-        <CardTitle>アカウント管理</CardTitle>
+        <CardTitle>{t('tabs.account')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         <PasswordChangeSection />
@@ -36,6 +38,7 @@ export function AccountManagementSection({ user: _user }: { user: User }) {
 }
 
 function PasswordChangeSection() {
+  const t = useTranslations('settingsPage')
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [loading, setLoading] = useState(false)
@@ -44,12 +47,12 @@ function PasswordChangeSection() {
     e.preventDefault()
 
     if (newPassword !== confirmPassword) {
-      toast.error('パスワードが一致しません')
+      toast.error(t('mismatch'))
       return
     }
 
     if (newPassword.length < 8) {
-      toast.error('パスワードは8文字以上である必要があります')
+      toast.error(t('tooShort'))
       return
     }
 
@@ -59,12 +62,12 @@ function PasswordChangeSection() {
       if (result.error) {
         toast.error(result.error)
       } else {
-        toast.success('パスワードを変更しました')
+        toast.success(t('passwordSaved'))
         setNewPassword('')
         setConfirmPassword('')
       }
     } catch {
-      toast.error('エラーが発生しました。もう一度お試しください。')
+      toast.error(t('error'))
     } finally {
       setLoading(false)
     }
@@ -72,11 +75,11 @@ function PasswordChangeSection() {
 
   return (
     <div className="space-y-4">
-      <h3 className="text-sm font-medium">パスワード変更</h3>
+      <h3 className="text-sm font-medium">{t('password')}</h3>
       <form onSubmit={handleSubmit} className="space-y-3 max-w-sm">
         <Input
           type="password"
-          placeholder="新しいパスワード"
+          placeholder={t('newPassword')}
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
           required
@@ -84,14 +87,14 @@ function PasswordChangeSection() {
         />
         <Input
           type="password"
-          placeholder="新しいパスワード（確認）"
+          placeholder={t('confirmPassword')}
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
           required
           minLength={8}
         />
         <Button type="submit" size="sm" disabled={loading || !newPassword || !confirmPassword}>
-          {loading ? '変更中...' : 'パスワードを変更'}
+          {loading ? t('saving') : t('changePassword')}
         </Button>
       </form>
     </div>
@@ -99,6 +102,7 @@ function PasswordChangeSection() {
 }
 
 function DataExportSection() {
+  const t = useTranslations('settingsPage')
   const [loading, setLoading] = useState(false)
 
   async function handleExport() {
@@ -123,9 +127,9 @@ function DataExportSection() {
       document.body.removeChild(a)
       URL.revokeObjectURL(url)
 
-      toast.success('データをエクスポートしました')
+      toast.success(t('exported'))
     } catch {
-      toast.error('エラーが発生しました。もう一度お試しください。')
+      toast.error(t('error'))
     } finally {
       setLoading(false)
     }
@@ -133,18 +137,19 @@ function DataExportSection() {
 
   return (
     <div className="space-y-3">
-      <h3 className="text-sm font-medium">データエクスポート</h3>
+      <h3 className="text-sm font-medium">{t('export')}</h3>
       <p className="text-sm text-muted-foreground">
-        すべての学習データをJSON形式でダウンロードできます
+        {t('exportNote')}
       </p>
       <Button variant="outline" size="sm" onClick={handleExport} disabled={loading}>
-        {loading ? 'エクスポート中...' : 'データをエクスポート'}
+        {loading ? t('working') : t('exportButton')}
       </Button>
     </div>
   )
 }
 
 function AccountDeletionSection() {
+  const t = useTranslations('settingsPage')
   const [open, setOpen] = useState(false)
   const [confirmText, setConfirmText] = useState('')
   const [loading, setLoading] = useState(false)
@@ -156,12 +161,12 @@ function AccountDeletionSection() {
       if (result.error) {
         toast.error(result.error)
       } else {
-        toast.success('アカウント削除リクエストを受け付けました')
+        toast.success(t('deleteRequested'))
         setOpen(false)
         setConfirmText('')
       }
     } catch {
-      toast.error('エラーが発生しました。もう一度お試しください。')
+      toast.error(t('error'))
     } finally {
       setLoading(false)
     }
@@ -169,9 +174,9 @@ function AccountDeletionSection() {
 
   return (
     <div className="space-y-3 rounded-lg border border-destructive/50 p-4">
-      <h3 className="text-sm font-medium text-destructive">アカウント削除</h3>
+      <h3 className="text-sm font-medium text-destructive">{t('delete')}</h3>
       <p className="text-sm text-muted-foreground">
-        アカウントを削除すると、30日後にすべてのデータが完全に削除されます。この操作は取り消せません。
+        {t('deleteNote')}
       </p>
       <Dialog open={open} onOpenChange={(nextOpen) => {
         setOpen(nextOpen)
@@ -180,13 +185,13 @@ function AccountDeletionSection() {
         <DialogTrigger render={
           <Button variant="destructive" size="sm" />
         }>
-          アカウントを削除
+          {t('deleteButton')}
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>アカウントを削除しますか？</DialogTitle>
+            <DialogTitle>{t('deleteTitle')}</DialogTitle>
             <DialogDescription>
-              この操作は取り消せません。確認のため「DELETE」と入力してください。
+              {t('deleteConfirm')}
             </DialogDescription>
           </DialogHeader>
           <Input
@@ -200,7 +205,7 @@ function AccountDeletionSection() {
               onClick={handleDelete}
               disabled={confirmText !== 'DELETE' || loading}
             >
-              {loading ? '処理中...' : '削除する'}
+              {loading ? t('working') : t('deleteButton')}
             </Button>
           </DialogFooter>
         </DialogContent>

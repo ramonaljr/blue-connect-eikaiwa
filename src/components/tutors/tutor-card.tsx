@@ -1,11 +1,10 @@
 'use client'
 
-import Link from 'next/link'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Link } from '@/i18n/navigation'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Badge } from '@/components/ui/badge'
-import { buttonVariants } from '@/components/ui/button'
-import { Star, Calendar } from 'lucide-react'
+import { buttonVariants } from '@/components/ui/button-variants'
+import { useTranslations } from 'next-intl'
+import { Star } from 'lucide-react'
 
 interface TutorCardProps {
   tutor: {
@@ -28,71 +27,43 @@ interface TutorCardProps {
 }
 
 export function TutorCard({ tutor, locale }: TutorCardProps) {
+  const t = useTranslations('tutorsDash')
+  const tf = useTranslations('filters')
   const bio = locale === 'ja' ? tutor.bio_ja || tutor.bio : tutor.bio
   const isCertified = tutor.user.role === 'certified_tutor'
+  const price = `¥${(isCertified ? 2500 : (tutor.hourly_rate ?? 0)).toLocaleString()}`
 
   return (
-    <Card className="h-full flex flex-col transition-shadow hover:shadow-md">
-      <Link href={`/dashboard/tutors/${tutor.user_id}`}>
-        <CardHeader className="flex flex-row items-center gap-4">
-          <div className="relative">
-            <Avatar className="h-12 w-12">
-              <AvatarImage src={tutor.user.avatar_url ?? undefined} />
-              <AvatarFallback>{tutor.user.display_name.charAt(0)}</AvatarFallback>
-            </Avatar>
-            {tutor.is_available && (
-              <span
-                className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-green-500"
-                title="オンライン"
-              />
-            )}
-          </div>
-          <div className="flex-1">
-            <div className="flex items-center gap-2">
-              <CardTitle className="text-base">{tutor.user.display_name}</CardTitle>
-              {isCertified && (
-                <Badge className="bg-blue-600 text-white">認定講師</Badge>
-              )}
-            </div>
-            <div className="flex items-center gap-1 text-sm text-muted-foreground">
-              <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
-              <span>{tutor.average_rating.toFixed(1)}</span>
-              <span>({tutor.total_lessons} レッスン)</span>
-            </div>
-          </div>
-        </CardHeader>
-      </Link>
-      <CardContent className="flex-1 flex flex-col">
-        <Link href={`/dashboard/tutors/${tutor.user_id}`} className="flex-1">
-          <p className="text-sm text-muted-foreground line-clamp-2">{bio}</p>
-          <div className="mt-3 flex flex-wrap gap-1">
-            {tutor.specialties.map((s: string) => (
-              <Badge key={s} variant="outline" className="text-xs">{s}</Badge>
-            ))}
-          </div>
-          <p className="mt-3 text-sm font-medium">
-            {isCertified ? '¥2,500 / 25分' : `¥${tutor.hourly_rate?.toLocaleString()} / 25分`}
-          </p>
-        </Link>
-
-        {/* Availability + Book button */}
-        <div className="mt-4 flex items-center justify-between border-t pt-3">
-          {tutor.is_available ? (
-            <span className="flex items-center gap-1.5 text-xs text-green-600">
-              <Calendar className="h-3 w-3" />
-              本日予約可能
+    <article className="grid gap-x-6 gap-y-4 py-6 sm:grid-cols-[4.5rem_1fr_auto] sm:items-center">
+      <Avatar className="size-16 sm:size-18">
+        <AvatarImage src={tutor.user.avatar_url ?? undefined} alt="" />
+        <AvatarFallback className="bg-accent text-2xl font-bold text-accent-foreground">{tutor.user.display_name.charAt(0)}</AvatarFallback>
+      </Avatar>
+      <div className="min-w-0">
+        <h2 className="text-xl font-bold">{tutor.user.display_name}</h2>
+        <p className="mt-0.5 flex flex-wrap items-center gap-x-4 text-[0.9375rem] text-muted-foreground">
+          <span>{t(isCertified ? 'certified' : 'community')}</span>
+          {tutor.total_lessons > 0 ? (
+            <span className="flex items-center gap-1">
+              <Star className="size-4 fill-primary text-primary" aria-hidden="true" />
+              {t('rating', { rating: tutor.average_rating.toFixed(1), count: tutor.total_lessons })}
             </span>
           ) : (
-            <span className="text-xs text-muted-foreground">スケジュールを確認</span>
+            <span>{t('new')}</span>
           )}
-          <Link
-            href={`/dashboard/tutors/${tutor.user_id}`}
-            className={buttonVariants({ size: 'sm', variant: 'default' })}
-          >
-            予約する
-          </Link>
-        </div>
-      </CardContent>
-    </Card>
+        </p>
+        <p className="mt-2 max-w-prose text-base">{bio}</p>
+        <p className="mt-2 flex flex-wrap gap-x-4 text-[0.9375rem] text-muted-foreground">
+          {tutor.specialties.map((name) => {
+            const key = name.toLowerCase() as 'business'
+            return <span key={name}>{tf.has(key) ? tf(key) : name}</span>
+          })}
+        </p>
+      </div>
+      <div className="flex items-center gap-4 sm:flex-col sm:items-end sm:gap-3">
+        <p className="font-semibold">{t('price', { price })}</p>
+        <Link href={`/dashboard/tutors/${tutor.user_id}`} className={buttonVariants({ size: 'lg' })}>{t('view')}</Link>
+      </div>
+    </article>
   )
 }

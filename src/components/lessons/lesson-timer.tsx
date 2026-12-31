@@ -33,12 +33,12 @@ export function LessonTimer({ startTime, durationMinutes }: LessonTimerProps) {
   let blinkClass = ''
 
   if (remaining <= 0) {
-    colorClass = 'text-red-500'
+    colorClass = 'text-destructive'
     blinkClass = 'animate-pulse'
   } else if (remaining <= 120) {
-    colorClass = 'text-red-500'
+    colorClass = 'text-destructive'
   } else if (remaining <= 300) {
-    colorClass = 'text-orange-500'
+    colorClass = 'text-primary'
   }
 
   return (

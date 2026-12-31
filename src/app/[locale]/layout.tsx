@@ -1,15 +1,15 @@
 import type { Metadata } from 'next'
-import { Noto_Sans_JP } from 'next/font/google'
+import { M_PLUS_2 } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
-import { SceneCanvasMount } from '@/components/three/scene-canvas-mount'
 import '@/app/globals.css'
 
-const notoSansJP = Noto_Sans_JP({
+// One variable family covers Japanese and English, so mixed sentences share a
+// baseline and weight.
+const mPlus2 = M_PLUS_2({
   subsets: ['latin'],
-  weight: ['400', '500', '700', '900'],
   variable: '--font-sans',
   display: 'swap',
 })
@@ -41,7 +41,7 @@ export default async function RootLayout({
   const messages = await getMessages()
 
   return (
-    <html lang={locale} className={notoSansJP.variable} suppressHydrationWarning>
+    <html lang={locale} className={mPlus2.variable} suppressHydrationWarning>
       <body className="min-h-screen font-sans antialiased">
         <script dangerouslySetInnerHTML={{ __html: `
           try {
@@ -51,7 +51,6 @@ export default async function RootLayout({
         ` }} />
         <NextIntlClientProvider messages={messages}>
           {children}
-          <SceneCanvasMount />
         </NextIntlClientProvider>
       </body>
     </html>

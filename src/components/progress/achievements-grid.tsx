@@ -1,67 +1,70 @@
 'use client'
 
-import { useState, useMemo } from 'react'
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { AchievementCard } from './achievement-card'
-import type { Achievement } from '@/lib/types/database'
+import { useState } from 'react'
+import { useFormatter, useLocale, useTranslations } from 'next-intl'
+import {
+  Bookmark, BookOpen, Flame, MessageSquare, Mic, Star, TrendingUp, Trophy, Video, Volume2, Zap, type LucideIcon,
+} from 'lucide-react'
+import type { ProgressData } from '@/lib/progress-data'
+import { cn } from '@/lib/utils'
 
-const CATEGORY_TABS = [
-  { value: 'all', label: 'すべて' },
-  { value: 'streak', label: '継続' },
-  { value: 'ai_chat', label: 'AI練習' },
-  { value: 'pronunciation', label: '発音' },
-  { value: 'course', label: 'コース' },
-  { value: 'lesson', label: 'レッスン' },
-  { value: 'xp', label: 'XP' },
-  { value: 'cefr', label: 'CEFR' },
-] as const
-
-export interface AchievementsGridProps {
-  achievements: Array<Achievement & { unlocked: boolean; unlocked_at?: string; progress?: number }>
+const icons: Record<string, LucideIcon> = {
+  flame: Flame, 'message-square': MessageSquare, mic: Mic, 'volume-2': Volume2, 'book-open': BookOpen, video: Video,
+  star: Star, bookmark: Bookmark, zap: Zap, 'trending-up': TrendingUp, trophy: Trophy,
 }
 
-export function AchievementsGrid({ achievements }: AchievementsGridProps) {
-  const [category, setCategory] = useState('all')
+export function AchievementsGrid({ achievements }: { achievements: ProgressData['achievements'] }) {
+  const t = useTranslations('progressPage')
+  const locale = useLocale()
+  const format = useFormatter()
+  const [category, setCategory] = useState<string | null>(null)
 
-  const filtered = useMemo(() => {
-    if (category === 'all') return achievements
-    return achievements.filter((a) => a.category === category)
-  }, [achievements, category])
-
-  const unlockedCount = achievements.filter((a) => a.unlocked).length
+  const categories = [...new Set(achievements.map((a) => a.category))]
+  const visible = achievements.filter((a) => !category || a.category === category)
 
   return (
-    <div className="space-y-4">
-      {/* Header with count */}
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-medium text-muted-foreground">
-          {unlockedCount} / {achievements.length} 達成
-        </p>
+    <section>
+      <h2 className="text-xl font-bold md:text-2xl">
+        {t('achieved', { count: achievements.filter((a) => a.unlockedAt).length, total: achievements.length })}
+      </h2>
+      <div className="mt-5 flex flex-wrap gap-2">
+        {[null, ...categories].map((value) => {
+          const key = `categories.${value}` as 'categories.xp'
+          return (
+            <button
+              key={value ?? 'all'}
+              type="button"
+              aria-pressed={category === value}
+              onClick={() => setCategory(value)}
+              className="h-10 rounded-full bg-secondary px-4 text-[0.9375rem] font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            >
+              {value === null ? t('allCategories') : t.has(key) ? t(key) : value}
+            </button>
+          )
+        })}
       </div>
-
-      {/* Category filter tabs */}
-      <Tabs value={category} onValueChange={setCategory}>
-        <TabsList className="flex h-auto flex-wrap gap-1">
-          {CATEGORY_TABS.map((tab) => (
-            <TabsTrigger key={tab.value} value={tab.value} className="text-xs px-3 py-1.5">
-              {tab.label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
-
-      {/* Grid */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((achievement) => (
-          <AchievementCard key={achievement.id} achievement={achievement} />
-        ))}
-      </div>
-
-      {filtered.length === 0 && (
-        <p className="py-8 text-center text-sm text-muted-foreground">
-          このカテゴリの実績はありません
-        </p>
-      )}
-    </div>
+      <ul className="mt-6 grid gap-x-10 md:grid-cols-2">
+        {visible.map((a) => {
+          const Icon = icons[a.icon] ?? Trophy
+          return (
+            <li key={a.id} className="flex items-center gap-4 border-b border-border py-4">
+              <span className={cn('flex size-12 shrink-0 items-center justify-center rounded-full', a.unlockedAt ? 'bg-primary text-primary-foreground' : 'border-2 border-dashed border-border text-muted-foreground')}>
+                <Icon className="size-6" aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-base font-bold">{locale === 'ja' ? a.title_ja : a.title}</span>
+                <span className="block text-[0.9375rem] text-muted-foreground">{locale === 'ja' ? a.description_ja : a.description}</span>
+                {a.unlockedAt && (
+                  <span className="text-sm font-semibold text-primary">
+                    {t('achievedOn', { date: format.dateTime(new Date(a.unlockedAt), { month: 'short', day: 'numeric' }) })}
+                  </span>
+                )}
+              </span>
+              <span className="text-sm text-muted-foreground tabular-nums">+{a.xp_reward} XP</span>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
   )
 }

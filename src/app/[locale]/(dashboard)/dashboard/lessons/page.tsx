@@ -18,10 +18,5 @@ export default async function LessonsPage() {
   const tutors = await fetchPublicProfiles(supabase, (lessonRows ?? []).map((l) => l.tutor_id))
   const lessons = (lessonRows ?? []).map((l) => ({ ...l, tutor: tutors.get(l.tutor_id) ?? null }))
 
-  return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">レッスン</h1>
-      <LessonsPageContent lessons={lessons} />
-    </div>
-  )
+  return <LessonsPageContent lessons={lessons} />
 }

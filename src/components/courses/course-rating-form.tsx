@@ -46,7 +46,7 @@ export function CourseRatingForm({ courseId }: CourseRatingFormProps) {
     return (
       <Card className="mx-auto max-w-lg">
         <CardContent className="py-8 text-center">
-          <Star className="mx-auto h-10 w-10 fill-yellow-400 text-yellow-400" />
+          <Star className="mx-auto h-10 w-10 fill-primary text-primary" />
           <p className="mt-3 text-lg font-medium">
             ありがとうございます!
           </p>
@@ -81,7 +81,7 @@ export function CourseRatingForm({ courseId }: CourseRatingFormProps) {
                 className={cn(
                   'h-8 w-8 transition-colors',
                   star <= displayRating
-                    ? 'fill-yellow-400 text-yellow-400'
+                    ? 'fill-primary text-primary'
                     : 'text-muted-foreground'
                 )}
               />

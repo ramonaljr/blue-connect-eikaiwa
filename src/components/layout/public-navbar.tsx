@@ -1,144 +1,99 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import Link from 'next/link'
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Menu, X } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { Menu } from 'lucide-react'
+import { Link, usePathname } from '@/i18n/navigation'
+import { Logo } from '@/components/brand/logo'
 import { Button, buttonVariants } from '@/components/ui/button'
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { LanguageToggle } from './language-toggle'
 import { ThemeToggle } from './theme-toggle'
 import { cn } from '@/lib/utils'
 
 const navLinks = [
-  { href: '/pricing', key: 'pricing' },
-  { href: '/tutors', key: 'tutors' },
   { href: '/courses', key: 'courses' },
+  { href: '/tutors', key: 'tutors' },
+  { href: '/pricing', key: 'pricing' },
 ] as const
 
 export function PublicNavbar() {
   const t = useTranslations('nav')
   const tc = useTranslations('common')
-  const [scrolled, setScrolled] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10)
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
 
   return (
-    <>
-      <header
-        className={cn(
-          'sticky top-0 z-50 w-full bg-background/95 backdrop-blur-md transition-all duration-300 supports-[backdrop-filter]:bg-background/60',
-          scrolled ? 'border-b shadow-sm' : 'border-b border-transparent'
-        )}
-      >
-        <div className="container flex h-16 items-center justify-between">
-          <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center gap-2 text-xl font-bold">
-              <span className="text-primary">Blue Connect</span>
-              <span className="text-muted-foreground text-sm font-normal">Eikaiwa</span>
-            </Link>
-            <nav className="hidden items-center gap-1 md:flex">
-              {navLinks.map(({ href, key }) => (
-                <Link
-                  key={key}
-                  href={href}
-                  className="group relative px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {t(key)}
-                  <span className="absolute inset-x-3 -bottom-px h-0.5 origin-left scale-x-0 rounded-full bg-primary transition-transform duration-300 group-hover:scale-x-100" />
-                </Link>
-              ))}
-            </nav>
-          </div>
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <LanguageToggle />
-            <Link href="/login" className={cn(buttonVariants({ variant: 'ghost' }), 'hidden md:inline-flex')}>
-              {tc('login')}
-            </Link>
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-5">
+        <Link href="/" aria-label={tc('appName')} className="mr-6 rounded-md py-2">
+          <Logo />
+        </Link>
+        <nav aria-label={tc('mainNavigation')} className="hidden items-center md:flex">
+          {navLinks.map(({ href, key }) => (
             <Link
-              href="/signup"
-              className={cn(
-                buttonVariants({ size: 'lg' }),
-                'hidden bg-accent text-accent-foreground hover:bg-accent/90 md:inline-flex'
-              )}
+              key={key}
+              href={href}
+              aria-current={pathname === href ? 'page' : undefined}
+              className="flex h-11 items-center rounded-lg px-3 text-[0.9375rem] font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-primary"
             >
-              {tc('signup')}
+              {t(key)}
             </Link>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="md:hidden"
-              onClick={() => setMobileOpen(true)}
-            >
-              <Menu className="size-5" />
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm md:hidden"
-              onClick={() => setMobileOpen(false)}
-            />
-            <motion.div
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 250 }}
-              className="fixed right-0 top-0 z-50 flex h-full w-72 flex-col bg-background p-6 shadow-xl md:hidden"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-lg font-bold text-primary">Blue Connect</span>
-                <Button variant="ghost" size="icon" onClick={() => setMobileOpen(false)}>
-                  <X className="size-5" />
+          ))}
+        </nav>
+        <div className="ml-auto flex items-center">
+          <span className="hidden sm:contents">
+            <ThemeToggle />
+          </span>
+          <LanguageToggle />
+          <Link href="/login" className={cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'hidden md:inline-flex')}>
+            {tc('login')}
+          </Link>
+          <Link href="/signup" className={cn(buttonVariants({ size: 'lg' }), 'ml-2 hidden rounded-full px-5 md:inline-flex')}>
+            {tc('startFree')}
+          </Link>
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger
+              render={
+                <Button variant="ghost" size="icon-lg" className="md:hidden" aria-label={tc('openMenu')}>
+                  <Menu className="size-5" />
                 </Button>
-              </div>
-              <nav className="mt-8 flex flex-col gap-1">
-                {navLinks.map(({ href, key }, i) => (
-                  <motion.div
+              }
+            />
+            <SheetContent side="right" className="w-[min(22rem,88vw)] gap-0 p-0">
+              <SheetHeader className="p-5">
+                <SheetTitle>
+                  <Logo />
+                </SheetTitle>
+              </SheetHeader>
+              <nav aria-label={tc('mainNavigation')} className="flex flex-col px-3">
+                {navLinks.map(({ href, key }) => (
+                  <Link
                     key={key}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.1 + i * 0.05 }}
+                    href={href}
+                    onClick={() => setOpen(false)}
+                    aria-current={pathname === href ? 'page' : undefined}
+                    className="flex h-14 items-center rounded-xl px-3 text-lg font-semibold aria-[current=page]:bg-accent"
                   >
-                    <Link
-                      href={href}
-                      onClick={() => setMobileOpen(false)}
-                      className="block rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                    >
-                      {t(key)}
-                    </Link>
-                  </motion.div>
+                    {t(key)}
+                  </Link>
                 ))}
               </nav>
-              <div className="mt-auto flex flex-col gap-2">
-                <Link href="/login" className={buttonVariants({ variant: 'outline', size: 'lg' })}>
+              <div className="mt-auto flex flex-col gap-2 p-5">
+                <div className="mb-1 sm:hidden">
+                  <ThemeToggle />
+                </div>
+                <Link href="/login" onClick={() => setOpen(false)} className={buttonVariants({ variant: 'outline', size: 'xl' })}>
                   {tc('login')}
                 </Link>
-                <Link
-                  href="/signup"
-                  className={cn(buttonVariants({ size: 'lg' }), 'bg-accent text-accent-foreground hover:bg-accent/90')}
-                >
-                  {tc('signup')}
+                <Link href="/signup" onClick={() => setOpen(false)} className={buttonVariants({ size: 'xl' })}>
+                  {tc('startFree')}
                 </Link>
               </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-    </>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
   )
 }

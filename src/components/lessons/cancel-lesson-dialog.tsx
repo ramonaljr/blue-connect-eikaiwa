@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useTransition, useMemo } from 'react'
-import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import { useRouter } from '@/i18n/navigation'
 import {
   Dialog,
   DialogContent,
@@ -27,6 +28,7 @@ export function CancelLessonDialog({
   open,
   onOpenChange,
 }: CancelLessonDialogProps) {
+  const t = useTranslations('cancelLesson')
   const [reason, setReason] = useState('')
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string | null>(null)
@@ -37,31 +39,14 @@ export function CancelLessonDialog({
     return (new Date(scheduledAt).getTime() - mountTime) / (1000 * 60 * 60)
   }, [scheduledAt, mountTime])
 
-  const refundPolicy = useMemo(() => {
-    if (hoursUntil >= 24) {
-      return {
-        text: '全額返金されます',
-        color: 'text-green-600 dark:text-green-400',
-      }
-    }
-    if (hoursUntil >= 2) {
-      return {
-        text: '50%返金されます',
-        color: 'text-yellow-600 dark:text-yellow-400',
-      }
-    }
-    return {
-      text: '返金はありません',
-      color: 'text-red-600 dark:text-red-400',
-    }
-  }, [hoursUntil])
+  const refund = hoursUntil >= 24 ? 'full' : hoursUntil >= 2 ? 'half' : 'none'
 
   function handleCancel() {
     setError(null)
     startTransition(async () => {
       const result = await cancelLesson(lessonId, reason || undefined)
       if (result.error) {
-        setError(result.error)
+        setError(t('failed'))
       } else {
         onOpenChange(false)
         setReason('')
@@ -74,29 +59,26 @@ export function CancelLessonDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>レッスンをキャンセルしますか？</DialogTitle>
+          <DialogTitle>{t('title')}</DialogTitle>
           <DialogDescription>
-            キャンセルポリシーに基づき返金額が決まります。
+            {t('note')}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 py-2">
-          <p className={`text-sm font-medium ${refundPolicy.color}`}>
-            {refundPolicy.text}
-          </p>
+          <p className={refund === 'none' ? 'font-semibold text-destructive' : 'font-semibold'}>{t(refund)}</p>
 
           <div>
             <label
               htmlFor="cancel-reason"
               className="mb-1.5 block text-sm font-medium"
             >
-              キャンセル理由（任意）
+              {t('reason')}
             </label>
             <Textarea
               id="cancel-reason"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              placeholder="理由を入力してください..."
               rows={3}
             />
           </div>
@@ -106,14 +88,14 @@ export function CancelLessonDialog({
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            戻る
+            {t('back')}
           </Button>
           <Button
             variant="destructive"
             onClick={handleCancel}
             disabled={isPending}
           >
-            {isPending ? 'キャンセル中...' : 'キャンセルする'}
+            {isPending ? t('working') : t('confirm')}
           </Button>
         </DialogFooter>
       </DialogContent>

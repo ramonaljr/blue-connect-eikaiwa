@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { CheckCircle2, Calendar, Clock, User } from 'lucide-react'
 
@@ -80,7 +80,7 @@ export function BookingConfirmation({
   return (
     <div className="mx-auto max-w-md rounded-xl border bg-background p-6 text-center shadow-sm">
       <div className="mb-4 flex justify-center">
-        <CheckCircle2 className="h-16 w-16 text-green-500" />
+        <CheckCircle2 className="h-16 w-16 text-success" />
       </div>
 
       <h2 className="mb-2 text-2xl font-bold">予約完了！</h2>

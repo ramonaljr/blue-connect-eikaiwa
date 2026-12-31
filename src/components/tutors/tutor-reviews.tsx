@@ -35,7 +35,7 @@ function StarDisplay({ rating, size = 'sm' }: { rating: number; size?: 'sm' | 'l
           key={i}
           className={`${sizeClass} ${
             i < Math.round(rating)
-              ? 'fill-yellow-400 text-yellow-400'
+              ? 'fill-primary text-primary'
               : 'text-muted-foreground/30'
           }`}
         />

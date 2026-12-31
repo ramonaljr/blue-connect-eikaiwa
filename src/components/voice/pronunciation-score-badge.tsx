@@ -13,10 +13,10 @@ export function PronunciationScoreBadge({
 }: PronunciationScoreBadgeProps) {
   const colorClass =
     score >= 80
-      ? 'bg-green-500 text-white'
+      ? 'bg-success text-background'
       : score >= 60
-        ? 'bg-yellow-500 text-white'
-        : 'bg-red-500 text-white'
+        ? 'bg-primary text-primary-foreground'
+        : 'bg-destructive text-white'
 
   return (
     <div className="inline-flex flex-col items-center gap-0.5">

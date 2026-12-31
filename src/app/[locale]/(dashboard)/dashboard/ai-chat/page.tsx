@@ -27,7 +27,7 @@ export default async function AIChatPage() {
   }
 
   return (
-    <div className="h-[calc(100vh-8rem)]">
+    <div className="mx-auto h-full max-w-6xl">
       <AIChatPageContent
         conversations={conversations ?? []}
         usageRemaining={usageRemaining}

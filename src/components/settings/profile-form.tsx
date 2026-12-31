@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 import { updateProfile } from '@/lib/actions/settings'
 import type { User, CEFRLevel } from '@/lib/types/database'
@@ -13,40 +14,43 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from '@/components/ui/select'
 
-const CEFR_LEVELS: { value: CEFRLevel; label: string }[] = [
-  { value: 'A1', label: 'A1 - 入門' },
-  { value: 'A2', label: 'A2 - 初級' },
-  { value: 'B1', label: 'B1 - 中級' },
-  { value: 'B2', label: 'B2 - 中上級' },
-  { value: 'C1', label: 'C1 - 上級' },
-  { value: 'C2', label: 'C2 - 最上級' },
-]
+const CEFR_LEVELS = [
+  'A1',
+  'A2',
+  'B1',
+  'B2',
+  'C1',
+  'C2',
+] as const
 
-const TIMEZONES: { value: string; label: string }[] = [
-  { value: 'Asia/Tokyo', label: '日本標準時 (JST)' },
-  { value: 'America/New_York', label: '東部標準時 (EST)' },
-  { value: 'America/Los_Angeles', label: '太平洋標準時 (PST)' },
-  { value: 'America/Chicago', label: '中部標準時 (CST)' },
-  { value: 'Europe/London', label: 'グリニッジ標準時 (GMT)' },
-  { value: 'Europe/Paris', label: '中央ヨーロッパ時間 (CET)' },
-  { value: 'Asia/Shanghai', label: '中国標準時 (CST)' },
-  { value: 'Asia/Seoul', label: '韓国標準時 (KST)' },
-  { value: 'Australia/Sydney', label: 'オーストラリア東部時間 (AEST)' },
-]
+const TIMEZONES = [
+  'Asia/Tokyo',
+  'America/New_York',
+  'America/Los_Angeles',
+  'America/Chicago',
+  'Europe/London',
+  'Europe/Paris',
+  'Asia/Shanghai',
+  'Asia/Seoul',
+  'Australia/Sydney',
+] as const
 
 interface ProfileFormProps {
   user: User
 }
 
 export function ProfileForm({ user }: ProfileFormProps) {
+  const t = useTranslations('settingsPage')
   const [displayName, setDisplayName] = useState(user.display_name)
   const [fullName, setFullName] = useState(user.full_name)
   const [englishLevel, setEnglishLevel] = useState<CEFRLevel>(user.english_level)
   const [timezone, setTimezone] = useState(user.timezone)
   const [loading, setLoading] = useState(false)
+
+  // Accounts can hold a zone that isn't in the short list.
+  const zoneLabel = (zone: string) => (TIMEZONES.some((z) => z === zone) ? t(`zones.${zone as (typeof TIMEZONES)[number]}`) : zone)
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -61,12 +65,12 @@ export function ProfileForm({ user }: ProfileFormProps) {
       })
 
       if (result.error) {
-        toast.error(result.error)
+        toast.error(t('failed'))
       } else {
-        toast.success('プロフィールを更新しました')
+        toast.success(t('saved'))
       }
     } catch {
-      toast.error('プロフィールの更新に失敗しました')
+      toast.error(t('failed'))
     } finally {
       setLoading(false)
     }
@@ -75,67 +79,61 @@ export function ProfileForm({ user }: ProfileFormProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>プロフィール情報</CardTitle>
+        <CardTitle>{t('profile')}</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="display_name">表示名</Label>
+            <Label htmlFor="display_name">{t('displayName')}</Label>
             <Input
               id="display_name"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              placeholder="表示名を入力"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="full_name">氏名</Label>
+            <Label htmlFor="full_name">{t('fullName')}</Label>
             <Input
               id="full_name"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              placeholder="氏名を入力"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="english_level">英語レベル</Label>
+            <Label htmlFor="english_level">{t('englishLevel')}</Label>
             <Select
               value={englishLevel}
               onValueChange={(value) => setEnglishLevel(value as CEFRLevel)}
             >
               <SelectTrigger id="english_level">
-                <SelectValue placeholder="レベルを選択" />
+                <span>{t(`levels.${englishLevel}`)}</span>
               </SelectTrigger>
               <SelectContent>
                 {CEFR_LEVELS.map((level) => (
-                  <SelectItem key={level.value} value={level.value}>
-                    {level.label}
-                  </SelectItem>
+                  <SelectItem key={level} value={level}>{t(`levels.${level}`)}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="timezone">タイムゾーン</Label>
+            <Label htmlFor="timezone">{t('timezone')}</Label>
             <Select value={timezone} onValueChange={(value) => value && setTimezone(value)}>
               <SelectTrigger id="timezone">
-                <SelectValue placeholder="タイムゾーンを選択" />
+                <span>{zoneLabel(timezone)}</span>
               </SelectTrigger>
               <SelectContent>
-                {TIMEZONES.map((tz) => (
-                  <SelectItem key={tz.value} value={tz.value}>
-                    {tz.label}
-                  </SelectItem>
+                {TIMEZONES.map((zone) => (
+                  <SelectItem key={zone} value={zone}>{t(`zones.${zone}`)}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </div>
 
-          <Button type="submit" disabled={loading}>
-            {loading ? '保存中...' : '保存'}
+          <Button type="submit" size="xl" disabled={loading}>
+            {loading ? t('saving') : t('save')}
           </Button>
         </form>
       </CardContent>

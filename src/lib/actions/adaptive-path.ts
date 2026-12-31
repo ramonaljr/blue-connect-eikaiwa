@@ -2,10 +2,11 @@
 
 import { createClient } from '@/lib/supabase/server'
 
-interface LearningRecommendation {
+export interface LearningRecommendation {
   type: 'course' | 'ai_chat' | 'ai_voice' | 'tutor' | 'exercise'
   title: string
   title_ja: string
+  reason: string
   reason_ja: string
   href: string
   priority: number
@@ -45,6 +46,7 @@ export async function getAdaptivePath(): Promise<
   inProgressCourses.forEach(c => {
     recommendations.push({
       type: 'course', title: c.title, title_ja: c.title_ja,
+      reason: 'Carry on with this course',
       reason_ja: '学習中のコースを続けましょう',
       href: `/dashboard/courses/${c.id}`, priority: 1,
     })
@@ -57,6 +59,7 @@ export async function getAdaptivePath(): Promise<
   availableCourses.slice(0, 2).forEach(c => {
     recommendations.push({
       type: 'course', title: c.title, title_ja: c.title_ja,
+      reason: `Matches your level (${c.level})`,
       reason_ja: `あなたのレベル (${c.level}) に合ったコースです`,
       href: `/dashboard/courses/${c.id}`, priority: 2,
     })
@@ -69,6 +72,7 @@ export async function getAdaptivePath(): Promise<
   if (avgScore !== null && avgScore < 70) {
     recommendations.push({
       type: 'exercise', title: 'Practice Exercises', title_ja: '練習問題で復習',
+      reason: `Your recent score is ${avgScore}%. A review will help it stick`,
       reason_ja: `最近のスコアが${avgScore}%です。復習で定着させましょう`,
       href: '/dashboard/courses', priority: 2,
     })
@@ -79,6 +83,7 @@ export async function getAdaptivePath(): Promise<
   if (recentChatCount < 3) {
     recommendations.push({
       type: 'ai_chat', title: 'AI Conversation', title_ja: 'AI英会話で実践練習',
+      reason: 'Build your speaking through conversation',
       reason_ja: '会話練習でスピーキング力を鍛えましょう',
       href: '/dashboard/ai-chat', priority: 3,
     })
@@ -96,7 +101,8 @@ export async function getAdaptivePath(): Promise<
       recommendations.push({
         type: weakest.name === 'pronunciation' ? 'ai_voice' : 'ai_chat',
         title: `Focus on ${weakest.name}`, title_ja: `${weakest.label}を強化しましょう`,
-        reason_ja: `${weakest.label}のスコアが${weakest.score}%です`,
+        reason: `Your ${weakest.name} score is ${weakest.score}%`,
+      reason_ja: `${weakest.label}のスコアが${weakest.score}%です`,
         href: weakest.name === 'pronunciation' ? '/dashboard/ai-voice' : '/dashboard/ai-chat',
         priority: 2,
       })

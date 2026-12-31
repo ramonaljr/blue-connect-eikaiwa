@@ -40,7 +40,7 @@ export function TutorProfileHeader({ tutor, isCertified, locale }: TutorProfileH
         key={i}
         className={`h-4 w-4 ${
           i < Math.round(rating)
-            ? 'fill-yellow-400 text-yellow-400'
+            ? 'fill-primary text-primary'
             : 'text-muted-foreground/30'
         }`}
       />
@@ -60,7 +60,7 @@ export function TutorProfileHeader({ tutor, isCertified, locale }: TutorProfileH
           </Avatar>
           {tutor.is_available && (
             <span
-              className="absolute bottom-1 right-1 h-4 w-4 rounded-full border-2 border-white bg-green-500"
+              className="absolute bottom-1 right-1 h-4 w-4 rounded-full border-2 border-white bg-success"
               title="オンライン"
             />
           )}
@@ -71,13 +71,13 @@ export function TutorProfileHeader({ tutor, isCertified, locale }: TutorProfileH
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-bold">{tutor.user.display_name}</h1>
             {isCertified && (
-              <Badge className="bg-blue-600 text-white">
+              <Badge className="bg-primary text-primary-foreground">
                 <ShieldCheck className="mr-1 h-3 w-3" />
                 認定講師
               </Badge>
             )}
             {tutor.is_available && (
-              <Badge variant="secondary" className="bg-green-100 text-green-700">
+              <Badge variant="secondary" className="bg-success/10 text-success">
                 予約可能
               </Badge>
             )}

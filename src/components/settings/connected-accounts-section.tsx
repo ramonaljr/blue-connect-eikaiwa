@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -38,6 +39,7 @@ function LineIcon({ className }: { className?: string }) {
 }
 
 export function ConnectedAccountsSection({ user: _user }: { user: User }) {
+  const t = useTranslations('settingsPage')
   const [providers, setProviders] = useState<ConnectedProvider[]>([])
   const [loading, setLoading] = useState(true)
   const [connecting, setConnecting] = useState<string | null>(null)
@@ -77,11 +79,11 @@ export function ConnectedAccountsSection({ user: _user }: { user: User }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>アカウント連携</CardTitle>
+        <CardTitle>{t('connected')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {loading ? (
-          <p className="text-sm text-muted-foreground py-4 text-center">読み込み中...</p>
+          <p className="text-sm text-muted-foreground py-4 text-center">{t('loading')}</p>
         ) : (
           PROVIDERS.map(({ key, name, icon: Icon }) => {
             const connected = isConnected(key)
@@ -99,7 +101,7 @@ export function ConnectedAccountsSection({ user: _user }: { user: User }) {
                     <p className="font-medium text-sm">{name}</p>
                     {connected && connectedDate && (
                       <p className="text-xs text-muted-foreground">
-                        {connectedDate} に連携
+                        {t('linkedOn', { date: connectedDate })}
                       </p>
                     )}
                   </div>
@@ -107,28 +109,28 @@ export function ConnectedAccountsSection({ user: _user }: { user: User }) {
                 <div className="flex items-center gap-3">
                   {connected ? (
                     <>
-                      <Badge className="bg-green-100 text-green-700 hover:bg-green-100" variant="secondary">
-                        接続済み
+                      <Badge className="bg-success/10 text-success hover:bg-success/10" variant="secondary">
+                        {t('linked')}
                       </Badge>
                       <div className="relative group">
                         <Button variant="outline" size="sm" disabled>
-                          連携解除
+                          {t('unlink')}
                         </Button>
                         <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block whitespace-nowrap rounded bg-popover px-2 py-1 text-xs text-popover-foreground shadow-md border">
-                          メール認証が必要です
+                          {t('needsEmail')}
                         </span>
                       </div>
                     </>
                   ) : (
                     <>
-                      <Badge variant="secondary">未接続</Badge>
+                      <Badge variant="secondary">{t('notLinked')}</Badge>
                       {isLine ? (
                         <div className="relative group">
                           <Button variant="outline" size="sm" disabled>
-                            連携する
+                            {t('link')}
                           </Button>
                           <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block whitespace-nowrap rounded bg-popover px-2 py-1 text-xs text-popover-foreground shadow-md border">
-                            近日公開
+                            {t('comingSoon')}
                           </span>
                         </div>
                       ) : (
@@ -138,7 +140,7 @@ export function ConnectedAccountsSection({ user: _user }: { user: User }) {
                           onClick={() => handleConnect(key)}
                           disabled={connecting !== null}
                         >
-                          {connecting === key ? '接続中...' : '連携する'}
+                          {connecting === key ? t('linking') : t('link')}
                         </Button>
                       )}
                     </>

@@ -181,12 +181,12 @@ export function PreJoinScreen({
             {duration}分
           </div>
           {prepNotes && (
-            <div className="mt-3 rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-800 dark:bg-blue-950">
-              <div className="mb-1 flex items-center gap-2 text-sm font-medium text-blue-700 dark:text-blue-300">
+            <div className="mt-3 rounded-lg border border-border bg-accent p-3">
+              <div className="mb-1 flex items-center gap-2 text-sm font-medium text-primary">
                 <BookOpen className="h-4 w-4" />
                 準備メモ
               </div>
-              <p className="text-sm text-blue-600 dark:text-blue-400">
+              <p className="text-sm text-primary">
                 {prepNotes}
               </p>
             </div>
@@ -222,7 +222,7 @@ export function PreJoinScreen({
                 <Mic className="h-4 w-4 text-muted-foreground" />
                 <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
                   <div
-                    className="h-full rounded-full bg-green-500 transition-all duration-75"
+                    className="h-full rounded-full bg-success transition-all duration-75"
                     style={{ width: `${micLevel * 100}%` }}
                   />
                 </div>

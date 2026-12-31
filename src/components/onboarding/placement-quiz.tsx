@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { useLocale, useTranslations } from 'next-intl'
+import { QuestionCard } from '@/components/ui/question-card'
 import type { CEFRLevel } from '@/lib/types/database'
 
 interface PlacementQuizProps {
@@ -63,6 +63,8 @@ const QUESTIONS = [
 ]
 
 export function PlacementQuiz({ onComplete }: PlacementQuizProps) {
+  const t = useTranslations('onboarding')
+  const locale = useLocale()
   const [currentQ, setCurrentQ] = useState(0)
   const [answers, setAnswers] = useState<number[]>([])
 
@@ -82,28 +84,13 @@ export function PlacementQuiz({ onComplete }: PlacementQuizProps) {
   const q = QUESTIONS[currentQ]
 
   return (
-    <Card className="mx-auto max-w-lg">
-      <CardHeader>
-        <CardTitle className="text-lg">
-          質問 {currentQ + 1} / {QUESTIONS.length}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <p className="font-medium">{q.question}</p>
-        <p className="text-sm text-muted-foreground">{q.question_ja}</p>
-        <div className="space-y-2">
-          {q.options.map((option, i) => (
-            <Button
-              key={i}
-              variant="outline"
-              className="w-full justify-start text-left"
-              onClick={() => handleAnswer(i)}
-            >
-              {option}
-            </Button>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
+    <QuestionCard
+      key={currentQ}
+      position={t('position', { current: currentQ + 1, total: QUESTIONS.length })}
+      question={q.question}
+      note={locale === 'ja' ? q.question_ja : undefined}
+      options={q.options}
+      onAnswer={handleAnswer}
+    />
   )
 }

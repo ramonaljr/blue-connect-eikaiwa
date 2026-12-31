@@ -11,6 +11,8 @@ export function useLevelUp(currentLevel: number) {
     if (storedLevel) {
       const prev = parseInt(storedLevel, 10)
       if (currentLevel > prev) {
+        // Session storage is only readable after mount, so this can't be initial state.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setPreviousLevel(prev)
         setShowLevelUp(true)
       }

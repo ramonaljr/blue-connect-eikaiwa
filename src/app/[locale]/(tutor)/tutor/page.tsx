@@ -3,8 +3,9 @@ import { requireTutor } from '@/lib/auth/guard'
 import { fetchPublicProfiles } from '@/lib/public-profiles'
 import { getTutorEarnings } from '@/lib/actions/payouts'
 import { TutorPayoutsCard } from '@/components/tutors/tutor-payouts-card'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Calendar, BookOpen, Star, Clock } from 'lucide-react'
+import { getFormatter, getTranslations } from 'next-intl/server'
+import { EmptyState } from '@/components/layout/empty-state'
+import { PageHeading } from '@/components/layout/page-heading'
 
 async function getTutorStats(userId: string) {
   const supabase = await createClient()
@@ -44,88 +45,45 @@ async function getTutorStats(userId: string) {
   }
 }
 
-const statCards = [
-  { key: 'todayLessonsCount' as const, label: '本日のレッスン', icon: Calendar, color: 'text-blue-600' },
-  { key: 'totalLessons' as const, label: '総レッスン数', icon: BookOpen, color: 'text-green-600' },
-  { key: 'averageRating' as const, label: '平均評価', icon: Star, color: 'text-yellow-600' },
-]
-
 export default async function TutorDashboardPage() {
   const user = await requireTutor()
-  const [stats, earnings] = await Promise.all([getTutorStats(user.id), getTutorEarnings()])
+  const [stats, earnings, t, format] = await Promise.all([
+    getTutorStats(user.id), getTutorEarnings(), getTranslations('tutorArea'), getFormatter(),
+  ])
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">講師ダッシュボード</h1>
-        <p className="text-muted-foreground">レッスンとスケジュールの概要</p>
-      </div>
-
-      <TutorPayoutsCard
-        paidTotal={earnings.paidTotal}
-        pendingTotal={earnings.pendingTotal}
-        payoutsEnabled={earnings.payoutsEnabled}
-        onboardingStarted={earnings.onboardingStarted}
-      />
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {statCards.map((card) => (
-          <Card key={card.key}>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                {card.label}
-              </CardTitle>
-              <card.icon className={`h-5 w-5 ${card.color}`} />
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold">
-                {card.key === 'averageRating'
-                  ? stats[card.key].toFixed(1)
-                  : stats[card.key].toLocaleString()}
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-
-      {stats.todayLessons.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Clock className="h-5 w-5 text-blue-600" />
-              本日のスケジュール
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              {stats.todayLessons.map((lesson) => {
-                const time = new Date(lesson.scheduled_at).toLocaleTimeString('ja-JP', {
-                  hour: '2-digit',
-                  minute: '2-digit',
-                })
-                const learnerName =
-                  (lesson.learner as unknown as { display_name: string } | null)?.display_name ?? '不明'
-                return (
-                  <div
-                    key={lesson.id}
-                    className="flex items-center justify-between rounded-lg border p-3"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="text-sm font-medium">{time}</span>
-                      <span className="text-sm text-muted-foreground">
-                        {learnerName}
-                      </span>
-                    </div>
-                    <span className="text-xs text-muted-foreground">
-                      {lesson.duration_minutes}分
-                    </span>
-                  </div>
-                )
-              })}
+    <div className="mx-auto max-w-6xl">
+      <PageHeading title={t('title')} />
+      <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-start">
+        {stats.todayLessons.length === 0 ? (
+          <EmptyState title={t('none')} body={t('noneBody')} />
+        ) : (
+          <ul className="divide-y divide-border border-y border-border">
+            {stats.todayLessons.map((lesson) => (
+              <li key={lesson.id} className="flex items-baseline gap-6 py-5">
+                <time dateTime={lesson.scheduled_at} className="text-2xl font-bold tabular-nums">
+                  {format.dateTime(new Date(lesson.scheduled_at), { timeZone: user.timezone || 'Asia/Tokyo', hour: '2-digit', minute: '2-digit' })}
+                </time>
+                <span className="flex-1 text-lg font-medium">{lesson.learner?.display_name ?? t('learner')}</span>
+                <span className="text-muted-foreground">{t('minutes', { count: lesson.duration_minutes })}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="space-y-6">
+          <TutorPayoutsCard {...earnings} />
+          <dl className="divide-y divide-border border-y border-border text-base">
+            <div className="flex items-baseline justify-between py-3">
+              <dt className="text-muted-foreground">{t('total')}</dt>
+              <dd className="text-xl font-bold tabular-nums">{stats.totalLessons}</dd>
             </div>
-          </CardContent>
-        </Card>
-      )}
+            <div className="flex items-baseline justify-between py-3">
+              <dt className="text-muted-foreground">{t('rating')}</dt>
+              <dd className="text-xl font-bold tabular-nums">{stats.totalLessons > 0 ? stats.averageRating.toFixed(1) : t('noRating')}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
     </div>
   )
 }

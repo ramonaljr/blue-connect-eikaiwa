@@ -33,15 +33,15 @@ interface GradeResult {
 }
 
 function getScoreColor(score: number) {
-  if (score >= 70) return 'text-green-600 dark:text-green-400'
-  if (score >= 50) return 'text-yellow-600 dark:text-yellow-400'
-  return 'text-red-600 dark:text-red-400'
+  if (score >= 70) return 'text-success '
+  if (score >= 50) return 'text-primary '
+  return 'text-destructive '
 }
 
 function getScoreBg(score: number) {
-  if (score >= 70) return 'bg-green-50 border-green-200 dark:bg-green-950/20 dark:border-green-800'
-  if (score >= 50) return 'bg-yellow-50 border-yellow-200 dark:bg-yellow-950/20 dark:border-yellow-800'
-  return 'bg-red-50 border-red-200 dark:bg-red-950/20 dark:border-red-800'
+  if (score >= 70) return 'bg-success/10 border-success/40 '
+  if (score >= 50) return 'bg-accent border-border '
+  return 'bg-destructive/10 border-destructive/40 '
 }
 
 function getErrorBadgeVariant(type: string) {
@@ -60,7 +60,7 @@ function getErrorBadgeVariant(type: string) {
 function renderStars(score: number) {
   const stars = Math.round(score / 20)
   return Array.from({ length: 5 }, (_, i) => (
-    <span key={i} className={i < stars ? 'text-yellow-500' : 'text-muted-foreground/30'}>
+    <span key={i} className={i < stars ? 'text-primary' : 'text-muted-foreground/30'}>
       ★
     </span>
   ))
@@ -159,7 +159,7 @@ export function FreeResponse({ exercise, locale, testMode: _testMode, onComplete
           </Badge>
           {result && (
             result.score >= 70 ? (
-              <Badge className="bg-green-500">
+              <Badge className="bg-success">
                 <CheckCircle className="mr-1 h-3 w-3" /> 合格
               </Badge>
             ) : (
@@ -221,10 +221,10 @@ export function FreeResponse({ exercise, locale, testMode: _testMode, onComplete
             <div className="rounded-lg border p-4 space-y-2">
               <p className="text-sm font-medium text-muted-foreground">修正版:</p>
               <div className="space-y-1">
-                <p className="text-sm line-through text-red-500 dark:text-red-400">
+                <p className="text-sm line-through text-destructive">
                   {answer}
                 </p>
-                <p className="text-sm text-green-600 dark:text-green-400">
+                <p className="text-sm text-success">
                   {result.corrected}
                 </p>
               </div>
@@ -241,11 +241,11 @@ export function FreeResponse({ exercise, locale, testMode: _testMode, onComplete
                         {error.type}
                       </Badge>
                       <span>
-                        <span className="line-through text-red-500 dark:text-red-400">
+                        <span className="line-through text-destructive">
                           {error.original}
                         </span>
                         {' → '}
-                        <span className="text-green-600 dark:text-green-400 font-medium">
+                        <span className="text-success font-medium">
                           {error.corrected}
                         </span>
                       </span>
@@ -263,8 +263,8 @@ export function FreeResponse({ exercise, locale, testMode: _testMode, onComplete
 
             {/* Praise */}
             {result.praise && (
-              <div className="rounded-lg border border-yellow-200 bg-yellow-50 dark:bg-yellow-950/20 dark:border-yellow-800 p-4 text-sm">
-                <p className="font-medium text-yellow-700 dark:text-yellow-400">
+              <div className="rounded-lg border border-border bg-accent p-4 text-sm">
+                <p className="font-medium text-primary">
                   {result.praise}
                 </p>
               </div>

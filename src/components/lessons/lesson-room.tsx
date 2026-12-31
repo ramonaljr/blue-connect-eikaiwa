@@ -137,7 +137,7 @@ export function LessonRoom({
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={toggleRecording}>
               <Circle
-                className={`mr-1.5 h-3 w-3 ${recording ? 'fill-red-500 text-red-500' : ''}`}
+                className={`mr-1.5 h-3 w-3 ${recording ? 'fill-destructive text-destructive' : ''}`}
               />
               {recording ? '録画停止' : '録画開始'}
             </Button>

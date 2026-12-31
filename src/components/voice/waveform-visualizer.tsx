@@ -24,7 +24,7 @@ export function WaveformVisualizer({
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           className={cn(
             'absolute h-56 w-56 rounded-full',
-            isRecording ? 'bg-blue-500/10' : 'bg-green-500/10'
+            isRecording ? 'bg-primary/10' : 'bg-success/10'
           )}
         />
       )}
@@ -41,7 +41,7 @@ export function WaveformVisualizer({
           }}
           className={cn(
             'absolute h-52 w-52 rounded-full',
-            isRecording ? 'bg-blue-500/15' : 'bg-green-500/15'
+            isRecording ? 'bg-primary/15' : 'bg-success/15'
           )}
         />
       )}
@@ -59,9 +59,9 @@ export function WaveformVisualizer({
         className={cn(
           'flex h-48 w-48 items-center justify-center rounded-full border-2 transition-colors duration-300',
           isRecording
-            ? 'border-blue-500 bg-blue-500/20'
+            ? 'border-primary bg-primary/20'
             : isAISpeaking
-              ? 'border-green-500 bg-green-500/20'
+              ? 'border-success bg-success/20'
               : 'border-muted-foreground/20 bg-muted'
         )}
       >
@@ -69,14 +69,14 @@ export function WaveformVisualizer({
           <Volume2
             className={cn(
               'h-12 w-12 transition-colors duration-300',
-              'text-green-500'
+              'text-success'
             )}
           />
         ) : (
           <Mic
             className={cn(
               'h-12 w-12 transition-colors duration-300',
-              isRecording ? 'text-blue-500' : 'text-muted-foreground'
+              isRecording ? 'text-primary' : 'text-muted-foreground'
             )}
           />
         )}
