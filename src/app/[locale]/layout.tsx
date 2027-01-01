@@ -39,6 +39,10 @@ export default async function RootLayout({
   }
 
   const messages = await getMessages()
+  // The public pages render on the server, so the browser only needs the parts
+  // of their copy that interactive pieces read.
+  const { common, nav, speak, clip, auth, contactPage } = messages.site
+  const clientMessages = { ...messages, site: { common, nav, speak, clip, auth, contactPage } }
 
   return (
     <html lang={locale} className={mPlus2.variable} suppressHydrationWarning>
@@ -49,7 +53,7 @@ export default async function RootLayout({
             if (theme === 'dark') document.documentElement.classList.add('dark');
           } catch(e) {}
         ` }} />
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages}>
           {children}
         </NextIntlClientProvider>
       </body>

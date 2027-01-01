@@ -28,7 +28,7 @@ export function LoginForm() {
 
   return (
     <>
-      <h1 className="text-3xl font-bold tracking-tight">{t('loginTitle')}</h1>
+      <h1 className="type-h2">{t('loginTitle')}</h1>
       <p className="mt-2 text-muted-foreground">{t('loginSubtitle')}</p>
 
       <form action={(formData) => run(() => signIn(formData))} className="mt-8 flex flex-col gap-5">
@@ -37,13 +37,13 @@ export function LoginForm() {
         )}
         <div className="flex flex-col gap-2">
           <Label htmlFor="email">{t('email')}</Label>
-          <Input id="email" name="email" type="email" autoComplete="email" required className="h-12 px-4 md:text-base" />
+          <Input id="email" name="email" type="email" autoComplete="email" required className="h-12 rounded-[12px] bg-white px-4 md:text-base" />
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor="password">{t('password')}</Label>
-          <Input id="password" name="password" type="password" autoComplete="current-password" required className="h-12 px-4 md:text-base" />
+          <Input id="password" name="password" type="password" autoComplete="current-password" required className="h-12 rounded-[12px] bg-white px-4 md:text-base" />
         </div>
-        <Button type="submit" size="xl" className="w-full" disabled={loading}>
+        <Button type="submit" size="xl" className="h-13 w-full rounded-full font-bold" disabled={loading}>
           {loading ? t('submitting') : tc('login')}
         </Button>
       </form>

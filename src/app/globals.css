@@ -33,6 +33,8 @@
   --color-ink-foreground: var(--ink-foreground);
   --color-ink-muted: var(--ink-muted);
   --color-ink-line: var(--ink-line);
+  --color-deep: var(--deep);
+  --color-tape: var(--tape);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -75,6 +77,8 @@
   --ink-foreground: oklch(0.965 0.012 254);
   --ink-muted: oklch(0.775 0.04 260);
   --ink-line: oklch(0.72 0.15 256);
+  --deep: oklch(0.235 0.085 268);
+  --tape: oklch(0.915 0.185 103);
   /* Reserved for things that are live or due now. */
   --live: oklch(0.585 0.19 37);
   --live-foreground: oklch(0.99 0.01 60);

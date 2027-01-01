@@ -1,0 +1,195 @@
+/* The public website. Everything is scoped to .site so the dashboard, which
+   shares the same colour tokens, keeps its own look. The site is light only. */
+.site {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #141826;
+  --card: #ffffff;
+  --card-foreground: #141826;
+  --primary: #2457e6;
+  --primary-foreground: #ffffff;
+  --secondary: #edf2fb;
+  --secondary-foreground: #141826;
+  --muted: #f8fafd;
+  --muted-foreground: #596177;
+  --accent: #ccdcff;
+  --accent-foreground: #141826;
+  --ink: #141826;
+  --ink-foreground: #ffffff;
+  --ink-muted: rgb(255 255 255 / 0.8);
+  --ink-line: rgb(255 255 255 / 0.2);
+  --deep: #0e1c47;
+  --tape: #feeb3f;
+  --border: #dfe6f2;
+  --input: #cfd8e8;
+  --ring: #2457e6;
+  --destructive: #c62f2f;
+  --success: #2f7d12;
+
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist), var(--font-sans), sans-serif;
+  font-size: 1rem;
+  line-height: 1.52;
+  overflow-x: clip;
+}
+.site:lang(ja) {
+  line-height: 1.75;
+  word-break: auto-phrase;
+}
+
+.site-wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 75rem;
+  padding-inline: 1.25rem;
+}
+.site-section {
+  padding-block: 3.5rem;
+}
+
+.type-display,
+.type-h2,
+.type-h3,
+.type-card,
+.type-lead {
+  text-wrap: balance;
+}
+.type-display {
+  font-size: 2.875rem;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+}
+.type-h2 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.type-h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.type-lead {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.type-card {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.28;
+}
+.type-tag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.site :is(.type-display, .type-h2):lang(ja) {
+  letter-spacing: -0.035em;
+  line-height: 1.24;
+}
+.site .type-display:lang(ja) {
+  font-size: 2.5rem;
+}
+.site .type-h2:lang(ja) {
+  font-size: 2rem;
+}
+.site :is(.type-h3, .type-lead, .type-card):lang(ja) {
+  line-height: 1.45;
+}
+.site .type-tag:lang(ja) {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+@media (min-width: 810px) {
+  .site-wrap {
+    padding-inline: 2rem;
+  }
+  .site-section {
+    padding-block: 4rem;
+  }
+  .type-display {
+    font-size: 3.75rem;
+  }
+  .site .type-display:lang(ja) {
+    font-size: 3.25rem;
+  }
+  .type-h2 {
+    font-size: 2.625rem;
+  }
+  .site .type-h2:lang(ja) {
+    font-size: 2.375rem;
+  }
+  .type-h3 {
+    font-size: 1.5rem;
+  }
+  .type-card {
+    font-size: 1.25rem;
+  }
+}
+@media (min-width: 1200px) {
+  .site-wrap {
+    padding-inline: 2.5rem;
+  }
+  .site-section {
+    padding-block: 6rem;
+  }
+  .type-display {
+    font-size: 4.5rem;
+    line-height: 0.98;
+  }
+  .site .type-display:lang(ja) {
+    font-size: 4rem;
+    line-height: 1.18;
+  }
+  .type-h2 {
+    font-size: 3.25rem;
+    line-height: 1.06;
+  }
+  .site .type-h2:lang(ja) {
+    font-size: 2.875rem;
+  }
+}
+
+/* Hero backdrop: brand blue under a dark-to-light wash and fine paper grain. */
+.site-hero-bg {
+  background:
+    linear-gradient(rgb(6 12 38 / 0.78) 0%, rgb(178 190 220 / 0.1) 57%, rgb(156 205 255 / 0.5) 100%),
+    var(--primary);
+}
+.site-grain {
+  background-size: 180px;
+  mix-blend-mode: multiply;
+  opacity: 0.32;
+}
+
+.site-hero-in {
+  animation: site-fade 1.1s ease-out both;
+}
+@keyframes site-fade {
+  from { opacity: 0; }
+}
+.site-spin {
+  animation: spin 1.4s linear infinite;
+}
+
+/* Hidden scrollbar for the swipeable rows; arrows and keys still work. */
+.site-rail {
+  scrollbar-width: none;
+}
+.site-rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-hero-in,
+  .site-spin {
+    animation: none;
+  }
+}

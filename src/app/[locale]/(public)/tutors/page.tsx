@@ -1,53 +1,62 @@
-import { useTranslations } from 'next-intl'
-import { Link } from '@/i18n/navigation'
-import { buttonVariants } from '@/components/ui/button-variants'
-import { BookingDemo } from '@/components/landing/booking-demo'
-import { ClosingCta } from '@/components/landing/closing-cta'
-import { FooterNav } from '@/components/landing/footer-nav'
-import { LessonFlow } from '@/components/landing/lesson-flow'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
+import tutor from '@/assets/site/tutor.webp'
+import { BookingDemo } from '@/components/site/booking-demo'
+import { Faq } from '@/components/site/faq'
+import { FinalCta } from '@/components/site/final-cta'
+import { LessonSteps } from '@/components/site/lesson-steps'
+import { PageHero } from '@/components/site/page-hero'
+import { PillLink } from '@/components/site/pill'
+import { SectionHead } from '@/components/site/section'
+import { Eyebrow } from '@/components/site/tape'
+import { siteMetadata } from '@/lib/site-metadata'
 
-const heading = 'text-3xl leading-tight font-bold tracking-tight md:text-5xl md:leading-[1.15]'
+type Props = { params: Promise<{ locale: string }> }
 
-export default function TutorsPage() {
-  const t = useTranslations('tutorsPage')
+export async function generateMetadata({ params }: Props) {
+  return siteMetadata((await params).locale, 'tutors')
+}
 
+export default async function TutorsPage({ params }: Props) {
+  setRequestLocale((await params).locale)
+  const t = await getTranslations('tutorsPage')
+  const ts = await getTranslations('site')
   return (
-    <main>
-      <section className="mx-auto max-w-6xl px-5 pt-12 pb-20 md:pt-20 md:pb-28">
-        <h1 className="max-w-4xl text-4xl leading-tight font-extrabold tracking-tight md:text-7xl md:leading-[1.1]">{t('title')}</h1>
-        <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
-          <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">{t('subtitle')}</p>
-          <Link href="/signup" className={buttonVariants({ size: 'xl', className: 'shrink-0 self-start md:self-auto' })}>{t('cta')}</Link>
+    <>
+      <PageHero eyebrow={ts('tutorsPage.eyebrow')} title={t('title')} body={t('subtitle')} photo={tutor} alt={ts('tutorsPage.photo')} position="object-[50%_30%]" doodles={['conversation', 'star']}>
+        <PillLink href="/signup">{t('cta')}</PillLink>
+      </PageHero>
+      <section className="site-section bg-muted">
+        <div className="site-wrap flex flex-col gap-10">
+          <SectionHead eyebrow={ts('tutorsPage.bookEyebrow')} title={t('book.title')} body={t('book.body')} />
+          <BookingDemo />
         </div>
-        <h2 className="mt-16 text-2xl font-bold md:mt-24 md:text-3xl">{t('book.title')}</h2>
-        <p className="mt-2 mb-8 text-lg text-muted-foreground">{t('book.body')}</p>
-        <BookingDemo />
       </section>
-
-      <section className="border-y border-border bg-card">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-[1.2fr_1fr] md:items-end md:py-24">
-          <div>
-            <h2 className="text-xl font-bold">{t('price.title')}</h2>
-            <p className="mt-3 text-6xl font-bold tracking-tight tabular-nums md:text-8xl">
+      <LessonSteps />
+      <section className="site-section bg-deep text-white">
+        <div className="site-wrap grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-end">
+          <div className="flex flex-col gap-4">
+            <Eyebrow>{ts('tutorsPage.priceEyebrow')}</Eyebrow>
+            <h2 className="type-card">{t('price.title')}</h2>
+            <p className="text-6xl leading-none font-extrabold tracking-[-0.04em] tabular-nums md:text-8xl">
               {t('price.amount')}
-              <span className="ml-3 text-xl font-medium tracking-normal">{t('price.unit')}</span>
+              <span className="ml-3 text-xl font-semibold tracking-normal">{t('price.unit')}</span>
             </p>
           </div>
-          <div className="text-lg leading-relaxed">
+          <div className="flex flex-col items-start gap-3">
             <p>{t('price.included')}</p>
-            <p className="mt-2 text-muted-foreground">{t('price.cancel')}</p>
-            <Link href="/pricing" className={buttonVariants({ variant: 'outline', size: 'xl', className: 'mt-6' })}>{t('price.link')}</Link>
+            <p className="text-ink-muted">{t('price.cancel')}</p>
+            <PillLink href="/pricing" tone="light" className="mt-3">{t('price.link')}</PillLink>
           </div>
         </div>
       </section>
-
-      <section className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-        <h2 className={`${heading} mb-12 md:mb-16`}>{t('flow.title')}</h2>
-        <LessonFlow />
-      </section>
-
-      <ClosingCta />
-      <FooterNav />
-    </main>
+      <Faq
+        name="tutor-faq"
+        eyebrow={ts('detail.faq.eyebrow')}
+        title={ts('detail.faq.title')}
+        body={ts('detail.faq.body')}
+        items={(['1', '2', '3'] as const).map((n) => ({ q: ts(`program.tutor.faq.${n}.q`), a: ts(`program.tutor.faq.${n}.a`) }))}
+      />
+      <FinalCta />
+    </>
   )
 }

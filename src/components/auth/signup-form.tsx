@@ -15,6 +15,7 @@ export function SignupForm() {
   const t = useTranslations('auth')
   const tc = useTranslations('common')
   const tp = useTranslations('pricing')
+  const ts = useTranslations('site.auth')
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -41,16 +42,16 @@ export function SignupForm() {
   if (success) {
     return (
       <div role="status">
-        <h1 className="text-3xl font-bold tracking-tight">{t('checkEmailTitle')}</h1>
+        <h1 className="type-h2">{t('checkEmailTitle')}</h1>
         <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{t('checkEmail')}</p>
-        <Link href="/login" className={buttonVariants({ variant: 'outline', size: 'xl', className: 'mt-8 w-full' })}>{tc('login')}</Link>
+        <Link href="/login" className={buttonVariants({ variant: 'outline', size: 'xl', className: 'mt-8 h-13 w-full rounded-full' })}>{tc('login')}</Link>
       </div>
     )
   }
 
   return (
     <>
-      <h1 className="text-3xl font-bold tracking-tight">{t('signupTitle')}</h1>
+      <h1 className="type-h2">{t('signupTitle')}</h1>
       <p className="mt-2 text-muted-foreground">{tp('trustLine')}</p>
 
       <form action={handleSubmit} className="mt-8 flex flex-col gap-5">
@@ -59,20 +60,26 @@ export function SignupForm() {
         )}
         <div className="flex flex-col gap-2">
           <Label htmlFor="fullName">{t('fullName')}</Label>
-          <Input id="fullName" name="fullName" autoComplete="name" placeholder={t('namePlaceholder')} required className="h-12 px-4 md:text-base" />
+          <Input id="fullName" name="fullName" autoComplete="name" placeholder={t('namePlaceholder')} required className="h-12 rounded-[12px] bg-white px-4 md:text-base" />
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor="email">{t('email')}</Label>
-          <Input id="email" name="email" type="email" autoComplete="email" required className="h-12 px-4 md:text-base" />
+          <Input id="email" name="email" type="email" autoComplete="email" required className="h-12 rounded-[12px] bg-white px-4 md:text-base" />
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor="password">{t('password')}</Label>
-          <Input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required aria-describedby="password-hint" className="h-12 px-4 md:text-base" />
+          <Input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required aria-describedby="password-hint" className="h-12 rounded-[12px] bg-white px-4 md:text-base" />
           <p id="password-hint" className="text-sm text-muted-foreground">{t('passwordHint')}</p>
         </div>
-        <Button type="submit" size="xl" className="w-full" disabled={loading}>
+        <Button type="submit" size="xl" className="h-13 w-full rounded-full font-bold" disabled={loading}>
           {loading ? t('submitting') : tc('signup')}
         </Button>
+        <p className="text-sm text-muted-foreground">
+          {ts.rich('agree', {
+            terms: (chunks) => <Link href="/terms" className="font-semibold text-primary underline underline-offset-4">{chunks}</Link>,
+            privacy: (chunks) => <Link href="/privacy" className="font-semibold text-primary underline underline-offset-4">{chunks}</Link>,
+          })}
+        </p>
       </form>
 
       <p className="my-5 text-center text-sm text-muted-foreground">{tc('or')}</p>

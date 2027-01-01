@@ -21,225 +21,6 @@
     "useLight": "Use light mode",
     "useDark": "Use dark mode"
   },
-  "landing": {
-    "hero": {
-      "title1": "Say what you",
-      "title2": "meant to say.",
-      "lead": "Practise with AI first, where mistakes cost nothing. Then take it to a real conversation with a tutor. English that starts at your level.",
-      "cta": "Start free",
-      "secondaryCta": "See pricing"
-    },
-    "bridge": {
-      "pick": "Choose a moment",
-      "think": "In your head",
-      "say": "In English",
-      "scenes": {
-        "meeting": {
-          "label": "In a meeting",
-          "think": "少し持ち帰って、考えさせてください。",
-          "say": "Let me take this back and think it over.",
-          "photo": "A person thinking while talking with colleagues"
-        },
-        "travel": {
-          "label": "On a trip",
-          "think": "少し早めに、チェックインできますか？",
-          "say": "Could I check in a little early?",
-          "photo": "A person talking at a hotel front desk"
-        },
-        "smallTalk": {
-          "label": "Making small talk",
-          "think": "それ、もっと聞きたい！",
-          "say": "I'd love to hear more about that.",
-          "photo": "Two people chatting outdoors"
-        }
-      }
-    },
-    "gap": {
-      "title": "You know it. It just won't come out.",
-      "body": "You've studied the words and the grammar. Conversations still stall because you rarely get to practise saying things on the spot.",
-      "ask": "How was your weekend?",
-      "silence": "5 seconds of silence",
-      "thoughts": {
-        "1": "楽しかった… fun? funny?",
-        "2": "家族で温泉に行って…",
-        "3": "How do you say 温泉?"
-      },
-      "answer": "It was… good.",
-      "meant": "What you wanted to say:",
-      "full": "I went to a hot spring with my family. It was so relaxing.",
-      "example": "Example conversation"
-    },
-    "practice": {
-      "title": "Make a mistake. Keep talking.",
-      "body": "The AI plays the other person and speaks at your level. When something sounds off, it fixes it on the spot and explains why in Japanese.",
-      "scenariosTitle": "Situations you can practise",
-      "scenarios": "Restaurant, job interview, airport, meeting, small talk, doctor, shopping, hotel and phone calls. Or bring your own topic.",
-      "panelTitle": "Meeting practice",
-      "example": "Example",
-      "ask": "Do you think we can finish the report by Friday?",
-      "choose": "Which would you say?",
-      "a": "I think it is difficult a little.",
-      "b": "Sorry, I think we need more time.",
-      "fixLabel": "Better",
-      "fixBefore": "difficult a little",
-      "fixAfter": "a little difficult",
-      "fixWhy": "“A little” goes before the adjective.",
-      "okLabel": "That sounds natural",
-      "okWhy": "With nothing to fix, the conversation simply carries on.",
-      "reply": "I see. How much more time do you need?",
-      "again": "Try the other reply"
-    },
-    "voice": {
-      "title": "Hear which sounds trip you up.",
-      "body": "When you practise out loud, each sound gets its own score. Over time you see the ones Japanese speakers find hardest, and which are yours.",
-      "plan": "AI voice is included in Pro and Premium.",
-      "pick": "Choose a highlighted sound for a tip.",
-      "example": "Example. Stock footage.",
-      "score": "Score",
-      "sounds": {
-        "r": {
-          "tip": "Pull the tongue back slightly and let the tip touch nothing."
-        },
-        "l": {
-          "tip": "Keep the tip of the tongue behind your top front teeth as you voice it."
-        },
-        "th": {
-          "tip": "Rest the tip of the tongue lightly between your teeth and let air through."
-        }
-      },
-      "clip": "A person speaking into a headset"
-    },
-    "levels": {
-      "title": "From where you are to the next sentence.",
-      "body": "CEFR levels A1 to C2. Choose one to see a sentence worth being able to say there.",
-      "group": "Choose a level",
-      "courseLabel": "How you study",
-      "items": {
-        "A1": {
-          "can": "Introduce yourself briefly",
-          "say": "My name is Yuki. I live in Osaka.",
-          "course": "English Foundations course"
-        },
-        "A2": {
-          "can": "Ask for what you need in a shop or station",
-          "say": "Can I change my order, please?",
-          "course": "Daily Conversation course"
-        },
-        "B1": {
-          "can": "Explain and give a reason",
-          "say": "I missed the train, so I'll be ten minutes late.",
-          "course": "TOEIC Preparation course"
-        },
-        "B2": {
-          "can": "Acknowledge a view, then give yours",
-          "say": "I see your point, but the deadline worries me.",
-          "course": "AI practice and tutor lessons"
-        },
-        "C1": {
-          "can": "Weigh conditions and make a proposal",
-          "say": "If we cut one feature now, we protect the launch.",
-          "course": "AI practice and tutor lessons"
-        },
-        "C2": {
-          "can": "Choose wording for what it implies",
-          "say": "It's not that I disagree. I'd just frame it differently.",
-          "course": "AI practice and tutor lessons"
-        }
-      }
-    },
-    "lesson": {
-      "title": "Your tutor picks up where you got stuck.",
-      "body": "Pass the corrections from your AI practice to your tutor before the lesson, so the first one is already about what you need.",
-      "phases": {
-        "before": {
-          "when": "Before",
-          "title": "Hand over what to work on",
-          "body": "Your AI practice becomes a topic, a word list and a goal."
-        },
-        "during": {
-          "when": "25 or 50 minutes",
-          "title": "One to one, on video",
-          "body": "Keep useful phrases in the chat and shared notes while you talk."
-        },
-        "after": {
-          "when": "After",
-          "title": "Review your notes",
-          "body": "Go back over the lesson summary, then book the next one."
-        }
-      },
-      "mock": {
-        "example": "Example lesson screen with stock footage",
-        "tutor": "Tutor",
-        "you": "You",
-        "notes": "Shared notes",
-        "note1": "a little + adjective",
-        "note2": "take it back = 持ち帰る",
-        "note3": "Next: decline with a reason",
-        "speaking": "Can you say that another way?",
-        "tutorClip": "A tutor explaining something on a video call",
-        "learnerPhoto": "A learner at a laptop"
-      },
-      "cta": "About tutor lessons"
-    },
-    "progress": {
-      "title": "The days you speak start to connect.",
-      "body": "See your streak and five skills in one place. Notice what's growing and what has stalled, then choose your next practice.",
-      "example": "Example",
-      "week": "This week",
-      "weekSummary": "5 of 7 days",
-      "days": {
-        "mon": "Mon",
-        "tue": "Tue",
-        "wed": "Wed",
-        "thu": "Thu",
-        "fri": "Fri",
-        "sat": "Sat",
-        "sun": "Sun"
-      },
-      "practised": "Practised",
-      "rest": "Rest",
-      "skillsTitle": "Five skills",
-      "skills": {
-        "grammar": "Grammar",
-        "vocabulary": "Vocabulary",
-        "listening": "Listening",
-        "pronunciation": "Pronunciation",
-        "fluency": "Fluency"
-      }
-    },
-    "plans": {
-      "title": "Start free. Add more when you need it.",
-      "body": "Sign up with just an email address. No credit card.",
-      "link": "See full pricing"
-    },
-    "faq": {
-      "title": "Questions people ask",
-      "q1": "Can I join if I barely speak any English?",
-      "a1": "Yes. You can start at A1 with greetings and introductions. The AI chooses its words to match your level.",
-      "q2": "What does the free plan include?",
-      "a2": "Up to three AI chats a day. You don't need a credit card to sign up.",
-      "q3": "Can I change how the AI corrects me?",
-      "a3": "Yes. In settings, choose whether it fixes only big mistakes or every detail. You can choose its personality too.",
-      "q4": "Can I cancel a booked lesson?",
-      "a4": "Yes. Cancel at least 24 hours before it starts and your lesson credit comes back.",
-      "q5": "Can I prepare for TOEIC?",
-      "a5": "There is a TOEIC Preparation course, pitched at around B1."
-    },
-    "closing": {
-      "title1": "Your first sentence",
-      "title2": "can be today.",
-      "cta": "Start free",
-      "note": "No credit card needed."
-    },
-    "footer": {
-      "copyright": "© 2026 Blue Connect Eikaiwa",
-      "label": "Footer"
-    },
-    "clip": {
-      "play": "Play video",
-      "pause": "Pause video"
-    }
-  },
   "pricing": {
     "title": "Pricing",
     "heroSubtitle": "Begin for free. Choose a plan once you want to talk every day.",
@@ -563,34 +344,6 @@
       "saveFailed": "Failed to save phrase"
     }
   },
-  "coursesPage": {
-    "title": "Learn it in the order you'll use it.",
-    "subtitle": "Read it, choose it, build it, say it. Courses at your level turn what you know into what you can use.",
-    "cta": "Start free",
-    "list": {
-      "title": "Courses you can take now",
-      "empty": "No courses are published yet.",
-      "failed": "We couldn't load the courses. Please try again in a little while."
-    },
-    "try": {
-      "title": "Try one question.",
-      "body": "Choose the words in order to finish the sentence.",
-      "prompt": "電車に乗り遅れたので、遅れます。",
-      "label": "Example word-order exercise",
-      "answer": "Your answer",
-      "words": "Words to use",
-      "reset": "Start again",
-      "correct": "That's right.",
-      "wrong": "Almost. Take another look at the order."
-    },
-    "kinds": {
-      "title": "Meet the same phrase in different ways, and it stays.",
-      "input": "Understand it",
-      "inputList": "Multiple choice, fill in the blank, matching",
-      "output": "Say it yourself",
-      "outputList": "Word order, free response, recording, conversation"
-    }
-  },
   "aiVoice": {
     "title": "AI Voice Practice",
     "upgradeRequired": "AI Voice is available on Pro plan and above",
@@ -832,9 +585,6 @@
       "included": "Premium includes four a month.",
       "cancel": "Cancel at least 24 hours ahead and you get the lesson back.",
       "link": "Compare plans"
-    },
-    "flow": {
-      "title": "Before the lesson, and after it."
     }
   },
   "notifications": {
@@ -1328,5 +1078,1411 @@
     "title": "You reached level {level}",
     "body": "{xp} XP so far. Keep going.",
     "close": "Carry on"
+  },
+  "site": {
+    "meta": {
+      "home": {
+        "title": "AI practice and online English lessons | Blue Connect Eikaiwa",
+        "description": "Practise with AI first, where mistakes cost nothing. Then take it to a one-to-one video lesson with a tutor. Free to start."
+      },
+      "courses": {
+        "title": "Courses and ways to learn",
+        "description": "English Foundations, Daily Conversation and TOEIC Preparation, plus AI chat, AI voice and tutor lessons."
+      },
+      "tutors": {
+        "title": "Tutor lessons",
+        "description": "One-to-one video lessons with certified tutors. 25 or 50 minutes, booked from open times."
+      },
+      "pricing": {
+        "title": "Pricing",
+        "description": "Start on the free plan and move to Pro or Premium when you need more. Tutor lessons are ¥2,500 each."
+      },
+      "about": {
+        "title": "About Blue Connect",
+        "description": "Turning English you know into English you use. How Blue Connect Eikaiwa works, and why."
+      },
+      "blog": {
+        "title": "Blog",
+        "description": "Conversation, work, travel, pronunciation and TOEIC. English tips you can use today."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Ask about how to learn, pricing or lessons."
+      },
+      "privacy": {
+        "title": "Privacy Policy",
+        "description": "What Blue Connect Eikaiwa stores and how it is used."
+      },
+      "terms": {
+        "title": "Terms of Use",
+        "description": "The rules for using Blue Connect Eikaiwa."
+      }
+    },
+    "common": {
+      "start": "Start free",
+      "pricing": "See pricing",
+      "previous": "Previous",
+      "next": "Next",
+      "menu": "Menu",
+      "close": "Close",
+      "login": "Log in",
+      "contact": "Ask a question",
+      "example": "Example"
+    },
+    "nav": {
+      "home": "Home",
+      "courses": "Courses",
+      "tutors": "Tutors",
+      "pricing": "Pricing",
+      "about": "About",
+      "blog": "Blog",
+      "contact": "Contact",
+      "clock": "Japan time"
+    },
+    "speak": {
+      "play": "Listen to “{text}”",
+      "stop": "Stop reading",
+      "failed": "This browser can't play the voice."
+    },
+    "hero": {
+      "eyebrow": "Your English, in your everyday life",
+      "title": "Say what you",
+      "highlight": "meant to say.",
+      "body": "Practise with AI first, where mistakes cost nothing. Then take it to a one-to-one lesson with a tutor. Start from the level you're at, even if that's zero.",
+      "courses": "Find a course",
+      "cardTitle": "Today's line",
+      "cardLine1": "I'd love to hear more about that.",
+      "cardLine2": "それ、もっと聞きたい！",
+      "online": "100% online",
+      "note": "Learn\nSpeak\nConnect",
+      "photo": "A student laughing with a notebook in their arms",
+      "city": "Tokyo Skytree against a blue sky"
+    },
+    "marquee": [
+      "Practise with AI",
+      "Talk with a tutor",
+      "100% online",
+      "Start at your level",
+      "Blue Connect Eikaiwa"
+    ],
+    "pain": {
+      "eyebrow": "Common challenges",
+      "title": "Does this sound like you?",
+      "body": "Most people learning English get stuck in the same few places.",
+      "pause": "I… um…",
+      "photo": "A person deep in thought over some papers",
+      "cards": {
+        "zero": {
+          "title": "You don't know where to begin",
+          "body": "You've forgotten most of your school English and can't find the first step."
+        },
+        "freeze": {
+          "title": "You understand, but can't speak",
+          "body": "You follow most of it. Answering on the spot is the hard part."
+        },
+        "mistakes": {
+          "title": "You're afraid of mistakes",
+          "body": "You worry it will sound strange, so you stay quiet."
+        },
+        "score": {
+          "title": "You study, but your score won't move",
+          "body": "You keep working through the book without seeing what's missing."
+        },
+        "travel": {
+          "title": "You get stuck when you travel",
+          "body": "You're not sure you could manage without a translation app."
+        },
+        "age": {
+          "title": "It feels too late to start",
+          "body": "A classroom full of younger people puts you off."
+        },
+        "work": {
+          "title": "At work, half of it goes unsaid",
+          "body": "Meetings and chats end before you've made your point."
+        }
+      },
+      "quote1": "You don't need to be good at English before you start.",
+      "quote2": "We begin from the level you have now."
+    },
+    "outcomes": {
+      "eyebrow": "What you'll improve",
+      "title": "Turn each of those into something you can say.",
+      "body": "Conversation, work, travel, exams. You practise inside the situation, so the words are there when you need them.",
+      "label": "What you'll improve",
+      "cards": {
+        "translate": {
+          "title": "Answer without translating first",
+          "body": "Lead with a short reply instead of building the whole sentence in your head.",
+          "photo": "Two people laughing and talking at a table"
+        },
+        "listen": {
+          "title": "Keep up with natural English",
+          "body": "Replay the AI's voice as often as you like and go back to the part you missed.",
+          "photo": "A person listening with headphones"
+        },
+        "pronounce": {
+          "title": "Be understood more easily",
+          "body": "When you speak, your pronunciation is scored word by word, so you know what to fix.",
+          "photo": "A person talking into a headset"
+        },
+        "next": {
+          "title": "Know what to say next",
+          "body": "Save phrases you like to your phrase book and bring them back when you need them.",
+          "photo": "Two people chatting outdoors"
+        },
+        "longer": {
+          "title": "Keep a conversation going",
+          "body": "Ask back, add a reason, open up the topic. Practise the links, one situation at a time.",
+          "photo": "Two people deep in conversation at a café"
+        },
+        "travel": {
+          "title": "Speak first when you travel",
+          "body": "Airport, hotel, restaurant. Try the usual exchanges before you leave.",
+          "photo": "Travellers looking at a map together"
+        },
+        "work": {
+          "title": "Give your opinion at work",
+          "body": "Agree, ask for time, say no. Repeat the lines that meetings call for.",
+          "photo": "Two colleagues talking in an office"
+        },
+        "phone": {
+          "title": "Stay calm on the phone",
+          "body": "When you can't see the other person, it helps to have rehearsed with AI first.",
+          "photo": "A person smiling while on a phone call"
+        }
+      }
+    },
+    "about": {
+      "eyebrow": "About Blue Connect",
+      "title": "AI and people, teaching as one.",
+      "lead": "You need time to try things alone, and time to talk with someone. Blue Connect joins the two into one path.",
+      "clip": "A tutor explaining something on a video call",
+      "clipNote": "Stock footage.",
+      "facts": {
+        "levels": {
+          "value": "A1–C2",
+          "label": "Every CEFR level"
+        },
+        "hours": {
+          "value": "24 hours",
+          "label": "AI practice, any time"
+        },
+        "minutes": {
+          "value": "25 min +",
+          "label": "One-to-one tutor lessons"
+        }
+      },
+      "quote": "Take what tripped you up into the next practice, and you never start again from zero.",
+      "body": "Corrections from your AI conversations can go to your tutor before the lesson, so your tutor can open with what you need.",
+      "listTitle": "What's inside",
+      "list": {
+        "ai": {
+          "label": "AI conversation",
+          "value": "In text or out loud"
+        },
+        "tutor": {
+          "label": "Tutor lessons",
+          "value": "One to one, on video"
+        },
+        "course": {
+          "label": "Courses",
+          "value": "Foundations, daily, TOEIC"
+        },
+        "explain": {
+          "label": "Explanations",
+          "value": "Clear, in Japanese"
+        }
+      },
+      "cta": "More about us"
+    },
+    "programs": {
+      "eyebrow": "Ways to learn",
+      "title": "Six ways to start, chosen by goal.",
+      "body": "Learn the pattern in a course, try it with AI, then talk with a tutor. Use one, or put them together.",
+      "info": "At a glance",
+      "all": "View all courses",
+      "view": "View details",
+      "facts": {
+        "level": "Level",
+        "format": "Format",
+        "start": "Good starting point",
+        "time": "Time"
+      },
+      "items": {
+        "foundations": {
+          "tag": "Course",
+          "title": "English Foundations",
+          "summary": "Greetings, introductions and basic sentences. If it's been years, rebuild from here.",
+          "level": "A1",
+          "format": "Read, choose, build, say",
+          "start": "Little or no English",
+          "time": "At your own pace",
+          "price": "Included in the free plan",
+          "photo": "A student smiling while taking notes in class"
+        },
+        "daily": {
+          "tag": "Course",
+          "title": "Daily Conversation",
+          "summary": "Ordering, directions, making plans. More ways to handle everyday moments.",
+          "level": "A2",
+          "format": "Read, choose, build, say",
+          "start": "You can make short sentences",
+          "time": "At your own pace",
+          "price": "Included in the free plan",
+          "photo": "A person ordering at a café counter"
+        },
+        "toeic": {
+          "tag": "Course",
+          "title": "TOEIC Preparation",
+          "summary": "Don't stop at the answer key. Take what appears in the questions and say it out loud.",
+          "level": "B1",
+          "format": "Read, choose, build, say",
+          "start": "You can give a reason",
+          "time": "At your own pace",
+          "price": "Included in the free plan",
+          "photo": "A student using a laptop in a library"
+        },
+        "chat": {
+          "tag": "AI conversation",
+          "title": "AI Chat",
+          "summary": "Pick a situation and the AI plays the other person, fixing odd phrasing with a note in Japanese.",
+          "level": "A1 to C2",
+          "format": "Text conversation",
+          "start": "Anyone",
+          "time": "Any time, day or night",
+          "price": "Free, 3 messages a day",
+          "photo": "A person standing with a laptop in their arms"
+        },
+        "voice": {
+          "tag": "AI conversation",
+          "title": "AI Voice",
+          "summary": "Speak out loud and the AI answers out loud. Pronunciation is scored word by word.",
+          "level": "A1 to C2",
+          "format": "Spoken conversation",
+          "start": "Anyone",
+          "time": "Any time, day or night",
+          "price": "From Pro, ¥2,980/mo",
+          "photo": "A person in a headset waving at a screen"
+        },
+        "tutor": {
+          "tag": "One to one",
+          "title": "Tutor Lessons",
+          "summary": "Talk with a certified tutor on video, starting from what tripped you up with AI.",
+          "level": "A1 to C2",
+          "format": "One to one, on video",
+          "start": "Ready to talk to a person",
+          "time": "25 or 50 minutes",
+          "price": "¥2,500 a lesson",
+          "photo": "A person waving at a laptop screen"
+        }
+      }
+    },
+    "steps": {
+      "eyebrow": "Online lessons",
+      "title": "What does an online lesson look like?",
+      "body": "From preparation to review, it runs as one flow.",
+      "items": {
+        "book": {
+          "title": "Book a time that's open",
+          "body": "Choose a slot from your tutor's calendar. The lesson opens in your browser.",
+          "photo": "A person waving on a phone video call"
+        },
+        "hand": {
+          "title": "Hand over what tripped you up",
+          "body": "Send corrections from your AI practice, with a topic and a word list.",
+          "photo": "A person writing in a notebook"
+        },
+        "learn": {
+          "title": "Learn a new way to say it",
+          "body": "Go over expressions that suit your level with your tutor.",
+          "photo": "A learner following a tutor on screen"
+        },
+        "talk": {
+          "title": "Spend most of it talking",
+          "body": "You don't just listen to explanations. You use the new pattern straight away.",
+          "photo": "A person waving at a laptop"
+        },
+        "fix": {
+          "title": "Fix it on the spot",
+          "body": "Keep the useful parts in the chat and shared notes.",
+          "photo": "A person taking notes at a desk"
+        },
+        "review": {
+          "title": "Review your notes",
+          "body": "Read the lesson summary again, then book the next one.",
+          "photo": "A hand writing in an English notebook"
+        }
+      }
+    },
+    "roadmap": {
+      "eyebrow": "Learning path",
+      "title": "Know where you are, and what comes next.",
+      "body": "Levels follow the CEFR. See what the next one lets you do, and work toward it.",
+      "can": "What you can do",
+      "levels": {
+        "a1": {
+          "code": "A1",
+          "title": "Beginner",
+          "body": "Basic words, short sentences and greetings.",
+          "can": "Introduce yourself briefly."
+        },
+        "a2": {
+          "code": "A2",
+          "title": "Elementary",
+          "body": "Common questions and answers, simple listening.",
+          "can": "Ask for what you need in a shop or station."
+        },
+        "b1": {
+          "code": "B1",
+          "title": "Intermediate",
+          "body": "Longer talks, reasons and practical words.",
+          "can": "Talk about familiar things without preparing."
+        },
+        "b2": {
+          "code": "B2",
+          "title": "Upper Intermediate",
+          "body": "Work, discussion and natural phrasing.",
+          "can": "Acknowledge a view, then give yours."
+        },
+        "c1": {
+          "code": "C1+",
+          "title": "Advanced",
+          "body": "Precision, nuance and complex topics.",
+          "can": "Weigh conditions and make a proposal."
+        }
+      },
+      "note": "The TOEIC Preparation course suits learners from around B1.",
+      "testTitle": "Find your level before you start.",
+      "testBody": "A short level check comes right after you sign up. It sets how the AI speaks to you and which materials you see.",
+      "testFact1": "Only five questions",
+      "testFact2": "Free, no card needed",
+      "testCta": "Check my level"
+    },
+    "timetable": {
+      "eyebrow": "Times and prices",
+      "title": "When you can use it, and how much",
+      "body": "AI and courses are there whenever you like. Tutor lessons are booked from open slots.",
+      "note": "Booking times are shown in Japan time.",
+      "cols": {
+        "what": "What",
+        "amount": "How much",
+        "when": "Hours",
+        "length": "Length",
+        "price": "Price",
+        "plan": "Plan"
+      },
+      "groups": {
+        "ai": "AI conversation",
+        "course": "Courses",
+        "tutor": "Tutor lessons"
+      },
+      "rows": {
+        "chatFree": {
+          "what": "AI chat",
+          "amount": "3 messages a day",
+          "when": "24 hours",
+          "length": "Up to you",
+          "price": "¥0",
+          "plan": "Free"
+        },
+        "chatPro": {
+          "what": "AI chat",
+          "amount": "Unlimited",
+          "when": "24 hours",
+          "length": "Up to you",
+          "price": "¥2,980/mo",
+          "plan": "Pro"
+        },
+        "voicePro": {
+          "what": "AI voice",
+          "amount": "5 a day",
+          "when": "24 hours",
+          "length": "Up to you",
+          "price": "¥2,980/mo",
+          "plan": "Pro"
+        },
+        "voicePremium": {
+          "what": "AI voice",
+          "amount": "Unlimited",
+          "when": "24 hours",
+          "length": "Up to you",
+          "price": "¥6,980/mo",
+          "plan": "Premium"
+        },
+        "foundations": {
+          "what": "Foundations (A1)",
+          "amount": "No limit",
+          "when": "24 hours",
+          "length": "Up to you",
+          "price": "¥0",
+          "plan": "Free"
+        },
+        "daily": {
+          "what": "Daily Conversation (A2)",
+          "amount": "No limit",
+          "when": "24 hours",
+          "length": "Up to you",
+          "price": "¥0",
+          "plan": "Free"
+        },
+        "toeic": {
+          "what": "TOEIC (B1)",
+          "amount": "No limit",
+          "when": "24 hours",
+          "length": "Up to you",
+          "price": "¥0",
+          "plan": "Free"
+        },
+        "single": {
+          "what": "One at a time",
+          "amount": "1 lesson",
+          "when": "Tutor's open slots",
+          "length": "25 or 50 min",
+          "price": "¥2,500",
+          "plan": "Any plan"
+        },
+        "monthly": {
+          "what": "Included each month",
+          "amount": "4 a month",
+          "when": "Tutor's open slots",
+          "length": "25 or 50 min",
+          "price": "¥6,980/mo",
+          "plan": "Premium"
+        }
+      },
+      "privateTitle": "If your plans change",
+      "privateBody": "Cancel at least 24 hours before the start and you get the lesson back.",
+      "privateFact1": "Up to 24 hours before",
+      "privateFact2": "Lesson returned",
+      "cta": "See full pricing"
+    },
+    "start": {
+      "eyebrow": "How to get started",
+      "title": "Starting is simple.",
+      "step": "Step {n}",
+      "items": {
+        "1": "Sign up with your email",
+        "2": "Take the five-question level check",
+        "3": "Pick a situation to practise",
+        "4": "Say your first line"
+      }
+    },
+    "voices": {
+      "eyebrow": "Lines and fixes",
+      "title": "Different moments. Something to say in each.",
+      "sceneTitle": "What would you say here?",
+      "sceneBody": "Press the speaker to hear the line.",
+      "fixTitle": "How the AI corrects you",
+      "fixBody": "Examples of phrasing that often trips up Japanese speakers.",
+      "before": "Before",
+      "after": "Better",
+      "scenes": {
+        "meeting": {
+          "label": "In a meeting",
+          "en": "Let me take this back and think it over.",
+          "ja": "持ち帰って、考えさせてください。"
+        },
+        "hotel": {
+          "label": "At a hotel",
+          "en": "Could I check in a little early?",
+          "ja": "少し早めにチェックインできますか？"
+        },
+        "small": {
+          "label": "Making small talk",
+          "en": "I'd love to hear more about that.",
+          "ja": "それ、もっと聞きたいです。"
+        },
+        "phone": {
+          "label": "On the phone",
+          "en": "Sorry, could you say that one more time?",
+          "ja": "すみません、もう一度お願いできますか？"
+        },
+        "cafe": {
+          "label": "At a café",
+          "en": "Can I get this to go, please?",
+          "ja": "これ、持ち帰りでお願いします。"
+        },
+        "interview": {
+          "label": "In an interview",
+          "en": "What I enjoy most is solving problems with other people.",
+          "ja": "人と一緒に課題を解くことが好きです。"
+        },
+        "station": {
+          "label": "At a station",
+          "en": "Does this train stop at Ueno?",
+          "ja": "この電車は上野に止まりますか？"
+        },
+        "decline": {
+          "label": "Saying no",
+          "en": "I'd love to, but I already have plans.",
+          "ja": "行きたいけど、もう予定があって。"
+        }
+      },
+      "fixes": {
+        "little": {
+          "title": "“A little” goes before the adjective.",
+          "before": "It is difficult a little.",
+          "after": "It's a little difficult.",
+          "why": "Japanese word order pulls you this way. In English, the word for how much comes first.",
+          "where": "Meeting practice"
+        },
+        "discuss": {
+          "title": "“Discuss” doesn't need “about”.",
+          "before": "Let's discuss about the plan.",
+          "after": "Let's discuss the plan.",
+          "why": "“Discuss” already means “talk about”, so the topic comes straight after it.",
+          "where": "Talking at work"
+        },
+        "there": {
+          "title": "No “to” before “there”.",
+          "before": "I went to there last year.",
+          "after": "I went there last year.",
+          "why": "“There” already includes the idea of “to”. The same goes for “here” and “home”.",
+          "where": "Talking about travel"
+        },
+        "boring": {
+          "title": "Your own feeling is “bored”.",
+          "before": "I'm boring today.",
+          "after": "I'm bored today.",
+          "why": "“Boring” describes something that makes people bored. For how you feel, use the -ed form.",
+          "where": "Chatting with a friend"
+        },
+        "teach": {
+          "title": "Ask someone to “tell” you their details.",
+          "before": "Please teach me your email.",
+          "after": "Could you tell me your email?",
+          "why": "“Teach” is for skills and knowledge. For a piece of information, use “tell”.",
+          "where": "Phone practice"
+        }
+      }
+    },
+    "phrases": {
+      "eyebrow": "Have a listen",
+      "title": "Short lines you can use today.",
+      "body": "Press play and your browser reads the line aloud. Then say it back.",
+      "practice": "Practise with AI",
+      "learn": "See courses",
+      "items": {
+        "hotel": {
+          "en": "Could I leave my bags here?",
+          "ja": "荷物を預けられますか？",
+          "where": "Hotel",
+          "photo": "A guest talking at a hotel front desk"
+        },
+        "office": {
+          "en": "Can I jump in for a second?",
+          "ja": "ちょっといいですか？",
+          "where": "Meeting",
+          "photo": "Colleagues talking on a break"
+        },
+        "call": {
+          "en": "I'll call you right back.",
+          "ja": "すぐに折り返します。",
+          "where": "Phone",
+          "photo": "A person smiling with a phone receiver"
+        },
+        "station": {
+          "en": "Which platform is it?",
+          "ja": "何番線ですか？",
+          "where": "Station",
+          "photo": "A train at a station platform"
+        },
+        "izakaya": {
+          "en": "What do you recommend?",
+          "ja": "おすすめは何ですか？",
+          "where": "Restaurant",
+          "photo": "An izakaya with lanterns at night"
+        }
+      }
+    },
+    "blog": {
+      "eyebrow": "From the blog",
+      "title": "English you can use today.",
+      "body": "Tips for conversation, work, travel, exams and everyday English.",
+      "all": "View all articles"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions before you start?",
+      "body": "Good to know before you sign up or pick a course.",
+      "items": {
+        "1": {
+          "q": "Can I start if I barely speak any English?",
+          "a": "Yes. You can start at A1 with greetings and introductions. The AI chooses its words to match your level."
+        },
+        "2": {
+          "q": "How do I know where to begin?",
+          "a": "After sign-up, a short level check suggests your next step. If you're still unsure, open AI chat and pick any one situation."
+        },
+        "3": {
+          "q": "Is everything online?",
+          "a": "Yes. AI practice, courses and video lessons with tutors all run in your browser."
+        },
+        "4": {
+          "q": "What does the free plan include?",
+          "a": "Up to three AI chat messages a day, plus the published courses. You don't need a credit card."
+        },
+        "5": {
+          "q": "When should I use AI, and when a tutor?",
+          "a": "AI suits repeating things without worrying about mistakes. A tutor suits talking while reading someone's reactions. You can pass your AI practice on to a tutor."
+        },
+        "6": {
+          "q": "Can I change how the AI corrects me?",
+          "a": "Yes. In settings, choose whether it fixes only big mistakes or every detail."
+        },
+        "7": {
+          "q": "Can I prepare for TOEIC?",
+          "a": "There is a TOEIC Preparation course, pitched at around B1."
+        },
+        "8": {
+          "q": "Can I cancel a booked lesson?",
+          "a": "Yes. Cancel at least 24 hours before it starts and you get the lesson back."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "Let's talk",
+      "title": "Your first line can be today.",
+      "body": "All you need is an email address. After the level check you can talk with AI right away.",
+      "photo": "A person smiling in a headset",
+      "toolbar": "Example call screen"
+    },
+    "footer": {
+      "tagline": "Practise with AI, then talk with a tutor. Online English as one path.",
+      "signupNote": "Start today, without a credit card.",
+      "signupLine": "Free plan ¥0",
+      "label": "Footer",
+      "copyright": "© 2027 Blue Connect Eikaiwa",
+      "photos": "Photos are for illustration",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Use",
+      "links": {
+        "chat": "AI Chat",
+        "voice": "AI Voice",
+        "tutor": "Tutor Lessons",
+        "daily": "Daily Conversation",
+        "toeic": "TOEIC Preparation"
+      }
+    },
+    "blogPage": {
+      "title": "Short reads for English you can use today.",
+      "body": "Conversation, work, travel, pronunciation and exams. Read one, try one.",
+      "featured": "Start with this one",
+      "read": "Read article",
+      "all": "All",
+      "filter": "Choose a topic",
+      "minutes": "{count} min",
+      "empty": "No articles on this topic yet.",
+      "back": "Back to the blog",
+      "by": "Blue Connect Eikaiwa",
+      "byBody": "Online English that joins practice with AI and one-to-one lessons with a tutor.",
+      "tryTitle": "Try this",
+      "related": "More articles",
+      "promptTitle": "Read it, then say it.",
+      "promptBody": "Try the phrases from this article in AI chat. Free, three messages a day.",
+      "categories": {
+        "speaking": "Speaking",
+        "work": "Work",
+        "travel": "Travel",
+        "pronunciation": "Pronunciation",
+        "exam": "Exams",
+        "habit": "Habits"
+      }
+    },
+    "coursesPage": {
+      "eyebrow": "Courses and ways to learn",
+      "title": "Choose where to begin.",
+      "body": "Conversation, TOEIC, pronunciation or one-to-one with a tutor. Pick by your level and what you want to do.",
+      "photo": "A learner taking an online lesson on a laptop",
+      "line": "Compare level, format, time and price. Everything is online.",
+      "soon": "Materials in preparation",
+      "more": "More courses"
+    },
+    "detail": {
+      "start": "Start free",
+      "soonTitle": "The materials for this course are in preparation.",
+      "soonBody": "Until they are published, you can practise the same situations in AI chat.",
+      "soonLink": "See AI chat",
+      "stages": {
+        "eyebrow": "How it builds",
+        "title": "One step on top of another.",
+        "body": "From start to finish, this is the order."
+      },
+      "levelLine": "A five-question level check after signup gives you an idea of where you are now.",
+      "levelCta": "Check my level free",
+      "panel": {
+        "eyebrow": "The details",
+        "title": "What you practise, and how",
+        "who": "For learners who",
+        "need": "Where to start from",
+        "work": "You will work on",
+        "after": "What it leads to",
+        "info": "Time and price",
+        "topics": "What it covers"
+      },
+      "plan": {
+        "eyebrow": "A sample session",
+        "title": "What you can do in 25 minutes.",
+        "body": "One way to combine a course, AI and review. Split the time however you like.",
+        "items": {
+          "1": {
+            "title": "Look back",
+            "body": "Say yesterday's phrases out loud from your phrasebook.",
+            "min": "3 min"
+          },
+          "2": {
+            "title": "Learn one thing",
+            "body": "Choose just one new pattern and read the examples.",
+            "min": "7 min"
+          },
+          "3": {
+            "title": "Use it with AI",
+            "body": "Work it into a conversation and keep going.",
+            "min": "10 min"
+          },
+          "4": {
+            "title": "Check your corrections",
+            "body": "Save the ones that matter and take them into next time.",
+            "min": "5 min"
+          }
+        }
+      },
+      "faq": {
+        "eyebrow": "Questions",
+        "title": "Before you start",
+        "body": "What people usually want to know about this one."
+      },
+      "related": "Goes well with"
+    },
+    "why": {
+      "eyebrow": "What you get",
+      "title": "Why it is easy to keep going.",
+      "items": {
+        "1": {
+          "title": "You know where to start",
+          "body": "Your level check leads straight to what to do next."
+        },
+        "2": {
+          "title": "You talk to a person",
+          "body": "One tutor, one learner, and nobody else listening."
+        },
+        "3": {
+          "title": "There is an order",
+          "body": "Courses are split by level, so the next step is in view."
+        },
+        "4": {
+          "title": "Your pronunciation counts too",
+          "body": "AI voice scores your pronunciation word by word."
+        },
+        "5": {
+          "title": "You fix it right away",
+          "body": "Unnatural phrases are corrected with an explanation in Japanese."
+        },
+        "6": {
+          "title": "It adds up",
+          "body": "Keep corrected phrases in your phrasebook and hand them to your tutor."
+        }
+      }
+    },
+    "program": {
+      "foundations": {
+        "stages": {
+          "1": {
+            "title": "Introduce yourself",
+            "body": "Give your name, home town and job in short sentences."
+          },
+          "2": {
+            "title": "Ask",
+            "body": "Ask where, when and how much."
+          },
+          "3": {
+            "title": "Keep it going",
+            "body": "Add one more line and pass the conversation back."
+          }
+        },
+        "who": "Studied English at school but have forgotten most of it.",
+        "need": "Little or no English needed. Around A1.",
+        "work": {
+          "1": "Greetings and introductions",
+          "2": "The verb “be” and everyday verbs",
+          "3": "Numbers, times and days",
+          "4": "Short questions and how to answer them"
+        },
+        "after": "Tell someone about yourself in short sentences.",
+        "topics": {
+          "1": {
+            "title": "Nice to meet you",
+            "body": "Say your name and ask for theirs."
+          },
+          "2": {
+            "title": "About me",
+            "body": "Where you live, what you do, what you like."
+          },
+          "3": {
+            "title": "Every day",
+            "body": "Talk through your day in the present tense."
+          },
+          "4": {
+            "title": "What is this?",
+            "body": "Ask about things and places."
+          },
+          "5": {
+            "title": "Asking for something",
+            "body": "Make a request with “Can I …?”"
+          }
+        },
+        "faq": {
+          "1": {
+            "q": "Can I keep up if I have forgotten the grammar?",
+            "a": "Yes. It starts with basic sentence patterns, and explanations are available in Japanese."
+          },
+          "2": {
+            "q": "How much should I do?",
+            "a": "There is no set amount. Short and regular is easier to remember than long and rare."
+          },
+          "3": {
+            "q": "What comes next?",
+            "a": "Move on to Daily Conversation (A2), or try the same situations in AI chat."
+          }
+        }
+      },
+      "daily": {
+        "stages": {
+          "1": {
+            "title": "Get things done",
+            "body": "Order, book and ask the way."
+          },
+          "2": {
+            "title": "Make plans",
+            "body": "Invite, decline and change the time."
+          },
+          "3": {
+            "title": "Chat",
+            "body": "Open up a talk about weekends and hobbies."
+          }
+        },
+        "who": "Can say hello but run out of words after that.",
+        "need": "You can build short sentences. Around A2.",
+        "work": {
+          "1": "Shops, stations and hotels",
+          "2": "Talking about the past and the future",
+          "3": "Inviting, and declining politely",
+          "4": "Asking again and showing you are listening"
+        },
+        "after": "Keep a conversation on familiar topics going for several turns.",
+        "topics": {
+          "1": {
+            "title": "Ordering at a cafe",
+            "body": "Give a size and ask for changes."
+          },
+          "2": {
+            "title": "Asking the way",
+            "body": "Repeat what you caught to check it."
+          },
+          "3": {
+            "title": "The weekend",
+            "body": "Say what you did and how it was."
+          },
+          "4": {
+            "title": "Yes and no",
+            "body": "Answer with one short reason."
+          },
+          "5": {
+            "title": "When something is wrong",
+            "body": "Explain the problem and ask for help."
+          }
+        },
+        "faq": {
+          "1": {
+            "q": "Is it useful for travel?",
+            "a": "Yes. Ordering, directions and explaining problems all carry over to a trip."
+          },
+          "2": {
+            "q": "Do I get someone to talk to?",
+            "a": "The course is self-paced material. For speaking, combine it with AI chat or a tutor lesson."
+          },
+          "3": {
+            "q": "Can I start at A1?",
+            "a": "It goes more smoothly if you finish English Foundations first."
+          }
+        }
+      },
+      "toeic": {
+        "stages": {
+          "1": {
+            "title": "Spot the pattern",
+            "body": "Get to know common sentence patterns and words."
+          },
+          "2": {
+            "title": "Choose for a reason",
+            "body": "Be able to say why an answer is right."
+          },
+          "3": {
+            "title": "Say it",
+            "body": "Turn the sentence into one about you."
+          }
+        },
+        "who": "Want a score, and English you can use at work.",
+        "need": "You can give reasons when you speak. Around B1.",
+        "work": {
+          "1": "Parts of speech and verb forms",
+          "2": "Vocabulary for business",
+          "3": "Reading emails and notices",
+          "4": "Reading the questions aloud"
+        },
+        "after": "Read a short work text and say the main point in your own words.",
+        "topics": {
+          "1": {
+            "title": "Office notices",
+            "body": "Work out who is being asked to do what."
+          },
+          "2": {
+            "title": "Changes of plan",
+            "body": "Use words such as postpone and reschedule."
+          },
+          "3": {
+            "title": "Choosing the form",
+            "body": "Decide the form from what is around the gap."
+          },
+          "4": {
+            "title": "Calls and announcements",
+            "body": "Listen for the purpose and what happens next."
+          },
+          "5": {
+            "title": "Adding a reason",
+            "body": "Take the sentence and add because."
+          }
+        },
+        "faq": {
+          "1": {
+            "q": "Do you guarantee a score?",
+            "a": "No. Results depend on your current level and the time you put in."
+          },
+          "2": {
+            "q": "Does it use official questions?",
+            "a": "No. Official practice tests are not included, and we suggest using them alongside."
+          },
+          "3": {
+            "q": "Are you connected with TOEIC?",
+            "a": "No. TOEIC is a trademark of ETS, and this course is not endorsed by ETS."
+          }
+        }
+      },
+      "chat": {
+        "stages": {
+          "1": {
+            "title": "Choose a situation",
+            "body": "A hotel, a meeting, small talk and more."
+          },
+          "2": {
+            "title": "Write to talk",
+            "body": "AI plays the other person and replies."
+          },
+          "3": {
+            "title": "Fix and keep",
+            "body": "Save corrected phrases to your phrasebook."
+          }
+        },
+        "who": "Would rather make mistakes where nobody is watching.",
+        "need": "Anyone can start. It works from A1 to C2.",
+        "work": {
+          "1": "Replies for each situation",
+          "2": "Turning a phrase into natural English",
+          "3": "Lines that keep a conversation going",
+          "4": "Building your own set of phrases"
+        },
+        "after": "Get a reply out before you have translated it all in your head.",
+        "topics": {
+          "1": {
+            "title": "Travel",
+            "body": "Check-in, immigration and directions."
+          },
+          "2": {
+            "title": "Work",
+            "body": "Meetings, introductions and scheduling."
+          },
+          "3": {
+            "title": "Daily life",
+            "body": "Shopping, cafes and plans with friends."
+          },
+          "4": {
+            "title": "Free talk",
+            "body": "Whatever is on your mind today."
+          },
+          "5": {
+            "title": "How strict to be",
+            "body": "Only the big mistakes, or the small ones too."
+          }
+        },
+        "faq": {
+          "1": {
+            "q": "How much is free?",
+            "a": "Three messages a day. The count resets 24 hours after your first one. From Pro, it is unlimited."
+          },
+          "2": {
+            "q": "Will it explain in Japanese?",
+            "a": "Yes. You can read the reason for each correction in Japanese."
+          },
+          "3": {
+            "q": "Is the AI always right?",
+            "a": "It can be wrong. If you are not sure, check with a tutor."
+          }
+        }
+      },
+      "voice": {
+        "stages": {
+          "1": {
+            "title": "Speak",
+            "body": "Talk into your microphone at your own speed."
+          },
+          "2": {
+            "title": "Listen",
+            "body": "AI answers out loud in English."
+          },
+          "3": {
+            "title": "See your sounds",
+            "body": "Scores for each word show which sounds to fix."
+          }
+        },
+        "who": "Can write it, but freeze when it is time to speak.",
+        "need": "Anyone can start. It works from A1 to C2.",
+        "work": {
+          "1": "Answering out loud, faster",
+          "2": "Pronunciation, word by word",
+          "3": "Listening",
+          "4": "Getting ready for calls and online meetings"
+        },
+        "after": "Stay calm even when you cannot see who you are talking to.",
+        "topics": {
+          "1": {
+            "title": "Voice conversation",
+            "body": "You talk, and AI talks back."
+          },
+          "2": {
+            "title": "See it in writing",
+            "body": "What you said also appears as text."
+          },
+          "3": {
+            "title": "Pronunciation scores",
+            "body": "Check your accuracy word by word."
+          },
+          "4": {
+            "title": "Difficult sounds",
+            "body": "Practise sounds such as R, L and th."
+          },
+          "5": {
+            "title": "Once more",
+            "body": "Repeat the same sentence and compare."
+          }
+        },
+        "faq": {
+          "1": {
+            "q": "Is it on the free plan?",
+            "a": "AI voice is on Pro and Premium. You can also buy ten sessions for ¥980."
+          },
+          "2": {
+            "q": "How many a day on Pro?",
+            "a": "Five a day. Premium is unlimited."
+          },
+          "3": {
+            "q": "What do I need?",
+            "a": "A computer or phone with a microphone, and a browser. A quiet place helps it hear you."
+          }
+        }
+      },
+      "tutor": {
+        "stages": {
+          "1": {
+            "title": "Choose",
+            "body": "Find a tutor by topic and time."
+          },
+          "2": {
+            "title": "Talk",
+            "body": "One to one on video, for 25 or 50 minutes."
+          },
+          "3": {
+            "title": "Keep",
+            "body": "Read your notes and take them into next time."
+          }
+        },
+        "who": "Are used to practising with AI and ready for a person.",
+        "need": "Open from A1. You can check your level before you book.",
+        "work": {
+          "1": "Talking with a real person",
+          "2": "What tripped you up with AI",
+          "3": "Preparing for work, interviews or exams",
+          "4": "Pronunciation and natural phrasing"
+        },
+        "after": "Keep a conversation going while you read the other person.",
+        "topics": {
+          "1": {
+            "title": "Before you book",
+            "body": "See a tutor's strengths and open times."
+          },
+          "2": {
+            "title": "Send your notes",
+            "body": "Share your topic and the phrases that were corrected."
+          },
+          "3": {
+            "title": "During the lesson",
+            "body": "Use the chat and shared notes."
+          },
+          "4": {
+            "title": "Afterwards",
+            "body": "Read back through the summary."
+          },
+          "5": {
+            "title": "Next time",
+            "body": "The same tutor or someone new."
+          }
+        },
+        "faq": {
+          "1": {
+            "q": "What does it cost?",
+            "a": "A lesson with a certified tutor is ¥2,500. Premium includes four a month."
+          },
+          "2": {
+            "q": "Can I cancel?",
+            "a": "Yes. Up to 24 hours before the start, you get the lesson back."
+          },
+          "3": {
+            "q": "Which time zone are bookings in?",
+            "a": "Times are shown in Japan time."
+          }
+        }
+      }
+    },
+    "aboutPage": {
+      "eyebrow": "Hello",
+      "title": "From English you practise to English you share.",
+      "photo": "A smiling person waving in front of a laptop",
+      "cta": "See ways to learn",
+      "facts": {
+        "eyebrow": "What is here",
+        "title": "Repeat it with AI, try it with a person. Both are in one place.",
+        "head": "Blue Connect in numbers",
+        "items": {
+          "1": {
+            "label": "Open",
+            "value": "24 hours",
+            "body": "AI chat and voice are there in the morning and in the middle of the night."
+          },
+          "2": {
+            "label": "Levels",
+            "value": "A1–C2",
+            "body": "AI practice and tutor lessons cover every CEFR level."
+          },
+          "3": {
+            "label": "Lessons",
+            "value": "From 25 min",
+            "body": "25 minutes for a quick try, 50 for a longer talk."
+          }
+        }
+      },
+      "beliefs": {
+        "head": "What we care about",
+        "items": {
+          "1": {
+            "tag": "Speak first",
+            "title": "Mistakes are fine",
+            "body": "With AI, you can start again as often as you like."
+          },
+          "2": {
+            "tag": "Clear reasons",
+            "title": "Explained in Japanese",
+            "body": "You see why, not just what."
+          },
+          "3": {
+            "tag": "Join it up",
+            "title": "Take it with you",
+            "body": "Your practice goes with you to your lesson."
+          }
+        },
+        "note": "The people in our photos are models, not Blue Connect tutors or learners."
+      },
+      "story": {
+        "eyebrow": "The idea",
+        "title": "You know it, but it won’t come out.",
+        "photo": "Friends talking together",
+        "p1": "You learned the words and the grammar. You understand it on the page. Then someone speaks to you and nothing comes out. This is where many people stop.",
+        "p2": "What is missing is not knowledge but practice. Yet mistakes feel bigger in front of a person. So begin with AI, as many times as you like.",
+        "p3": "Once the words start to come, talk to a tutor. Hand over what tripped you up, and begin right there.",
+        "quote": "Don’t wait to be perfect. Get closer by talking."
+      },
+      "how": {
+        "eyebrow": "How it works",
+        "title": "Five parts, joined together.",
+        "body": "Start anywhere. Each part leads into the next.",
+        "centerTitle": "One loop",
+        "centerBody": "Try, fix, talk.",
+        "items": {
+          "1": {
+            "title": "Start where you are",
+            "body": "Five questions give you an idea of where to begin."
+          },
+          "2": {
+            "title": "Use it a lot",
+            "body": "Talk with AI in writing or out loud."
+          },
+          "3": {
+            "title": "On topics you need",
+            "body": "Travel, work, small talk. You choose."
+          },
+          "4": {
+            "title": "Know the reason",
+            "body": "Corrections come with a reason in Japanese."
+          },
+          "5": {
+            "title": "See what is next",
+            "body": "Your progress and next step stay in view."
+          }
+        }
+      },
+      "who": {
+        "eyebrow": "Who it is for",
+        "title": "Different goals, same first step.",
+        "body": "From complete beginners to people who use English every day at work. Practise the situations you need.",
+        "cardTitle": "You can start with the English you have.",
+        "cardBody": "No preparation needed. The free plan does not ask for a credit card.",
+        "items": {
+          "1": {
+            "title": "Coming back to English",
+            "body": "Bring it back bit by bit with everyday talk."
+          },
+          "2": {
+            "title": "For work",
+            "body": "Meetings, emails, interviews and introductions."
+          },
+          "3": {
+            "title": "Travellers",
+            "body": "Airports, hotels, restaurants and when things go wrong."
+          },
+          "4": {
+            "title": "For pronunciation",
+            "body": "Find the sounds to fix with word-by-word scores."
+          },
+          "5": {
+            "title": "Exam takers",
+            "body": "Turn TOEIC study into speaking too."
+          },
+          "6": {
+            "title": "Complete beginners",
+            "body": "Greetings and introductions, explained in Japanese."
+          }
+        }
+      },
+      "gallery": {
+        "eyebrow": "Beyond the lesson",
+        "title": "The places you use English are part of your day.",
+        "body": "A visitor asks you the way. A meeting with colleagues abroad. A little shop on a trip. That is where a line you practised comes in.",
+        "items": {
+          "1": {
+            "photo": "Mount Fuji behind a pagoda",
+            "caption": "A line to show someone the view."
+          },
+          "2": {
+            "photo": "A street in Asakusa",
+            "caption": "When someone asks you the way."
+          },
+          "3": {
+            "photo": "A street lit with neon signs",
+            "caption": "When you invite someone to dinner."
+          },
+          "4": {
+            "photo": "An old village street",
+            "caption": "A short chat while you travel."
+          }
+        },
+        "last": "What happens today is something to practise tomorrow."
+      }
+    },
+    "contactPage": {
+      "title": "Contact us",
+      "body": "Ask about how to learn, pricing or lessons, before you start or along the way.",
+      "card": {
+        "title": "Blue Connect Eikaiwa",
+        "line1": "AI practice and tutor lessons",
+        "line2": "Everything online",
+        "photo": "A person wearing a headset",
+        "label": "Not sure? Try this first",
+        "s1": "Take the free level check",
+        "s1b": "Five questions, right after signup.",
+        "s2": "Choose a way to learn",
+        "s2b": "You will see what to do next. If anything is unclear, send us a message.",
+        "cta": "Check my level"
+      },
+      "faqLine": "Prices and booking rules are also listed here.",
+      "faqLink": "See pricing and questions",
+      "form": {
+        "title": "Send a message",
+        "body": "Tell us as much as you can.",
+        "name": "Your name",
+        "email": "Email",
+        "topic": "What is it about?",
+        "level": "Your English level, if you know it",
+        "message": "Message",
+        "messageHint": "Write what you would like to ask.",
+        "required": "Required",
+        "topics": {
+          "start": "Getting started",
+          "courses": "Courses",
+          "ai": "AI practice",
+          "tutor": "Tutor lessons",
+          "billing": "Pricing and payment",
+          "privacy": "Personal data",
+          "other": "Something else"
+        },
+        "unknown": "Not sure yet",
+        "submit": "Send message",
+        "sending": "Sending…",
+        "note": "We use what you send only to reply to you.",
+        "sentTitle": "Your message has been sent.",
+        "sentBody": "We will read it and reply to the email address you gave.",
+        "closed": "Our contact form is being set up, so messages can’t be sent yet.",
+        "errors": {
+          "name": "Please enter your name.",
+          "email": "Please check your email address.",
+          "message": "Please write at least 10 characters.",
+          "limit": "Too many messages in a short time. Please try again later.",
+          "failed": "We couldn’t send your message. Please try again in a little while."
+        }
+      }
+    },
+    "tutorsPage": {
+      "eyebrow": "Tutor lessons",
+      "photo": "A tutor waving on a video call",
+      "bookEyebrow": "How booking works",
+      "priceEyebrow": "Price"
+    },
+    "pricingPage": {
+      "eyebrow": "Pricing",
+      "extrasEyebrow": "Add-ons",
+      "faqEyebrow": "Questions",
+      "faqBody": "What to know before you choose a plan."
+    },
+    "auth": {
+      "photo": "A smiling student holding a notebook",
+      "agree": "By signing up, you agree to the <terms>Terms of Use</terms> and <privacy>Privacy Policy</privacy>."
+    },
+    "notFound": {
+      "title": "This page isn’t here.",
+      "body": "It may have moved, or the link might be wrong.",
+      "home": "Back to home",
+      "courses": "See courses",
+      "ask": "Where did the page go?",
+      "answer": "Let’s get you back on track.",
+      "photo": "A laptop on a desk"
+    },
+    "legal": {
+      "updated": "Last updated: January 2027",
+      "draft": "The operator’s name, address and contact details are being prepared. They will appear on this page once confirmed.",
+      "contactLabel": "Contact",
+      "contactBody": "Send questions about this page through the contact page.",
+      "contactLink": "Go to the contact page"
+    },
+    "clip": {
+      "play": "Play video",
+      "pause": "Pause video"
+    }
   }
 }
