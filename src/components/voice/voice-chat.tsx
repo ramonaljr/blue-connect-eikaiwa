@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useCallback, useMemo } from 'react'
+import { useTranslations } from 'next-intl'
 import { useVoiceSession } from '@/hooks/use-voice-session'
 import { ScenarioPicker } from '@/components/ai/scenario-picker'
 import { WaveformVisualizer } from './waveform-visualizer'
@@ -26,6 +27,7 @@ interface VoiceChatProps {
 }
 
 export function VoiceChat({ user }: VoiceChatProps) {
+  const t = useTranslations('voiceUi.chat')
   const [flowState, setFlowState] = useState<FlowState>('scenario_pick')
   const [currentScenario, setCurrentScenario] = useState<string | null>(null)
 
@@ -110,7 +112,7 @@ export function VoiceChat({ user }: VoiceChatProps) {
       {/* Header bar */}
       <div className="flex items-center justify-between border-b px-4 py-2">
         <h3 className="text-sm font-medium text-muted-foreground">
-          音声チャット
+          {t('title')}
         </h3>
         <SessionTimer maxMinutes={maxMinutes} />
       </div>
@@ -139,10 +141,10 @@ export function VoiceChat({ user }: VoiceChatProps) {
           variant={voice.slowMode ? 'default' : 'outline'}
           size="sm"
           onClick={voice.toggleSlowMode}
-          title="ゆっくり話す"
+          title={t('slowTitle')}
         >
           <Turtle className="mr-1.5 h-4 w-4" />
-          ゆっくり
+          {t('slow')}
         </Button>
 
         <Button
@@ -163,7 +165,7 @@ export function VoiceChat({ user }: VoiceChatProps) {
 
         <Button variant="outline" size="sm" onClick={handleEndSession}>
           <LogOut className="mr-1.5 h-4 w-4" />
-          終了
+          {t('end')}
         </Button>
       </div>
     </div>

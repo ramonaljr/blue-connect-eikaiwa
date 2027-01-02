@@ -83,8 +83,9 @@ export function MultipleChoice({ exercise, locale, testMode, onComplete }: Multi
   )
 
   // Timer countdown
+  const hasTimer = timeRemaining !== null
   useEffect(() => {
-    if (timeRemaining === null || completed) return
+    if (!hasTimer || completed) return
 
     timerRef.current = setInterval(() => {
       setTimeRemaining((prev) => {
@@ -99,7 +100,7 @@ export function MultipleChoice({ exercise, locale, testMode, onComplete }: Multi
     return () => {
       if (timerRef.current) clearInterval(timerRef.current)
     }
-  }, [completed, timeRemaining === null])
+  }, [completed, hasTimer])
 
   // Auto-submit on timeout
   useEffect(() => {

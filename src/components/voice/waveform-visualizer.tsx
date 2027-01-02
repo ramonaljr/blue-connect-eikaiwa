@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { useTranslations } from 'next-intl'
 import { Mic, Volume2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -13,6 +14,7 @@ export function WaveformVisualizer({
   isRecording,
   isAISpeaking,
 }: WaveformVisualizerProps) {
+  const t = useTranslations('voiceUi.waveform')
   const isActive = isRecording || isAISpeaking
 
   return (
@@ -85,10 +87,10 @@ export function WaveformVisualizer({
       {/* Status text */}
       <div className="absolute -bottom-8 text-sm text-muted-foreground">
         {isRecording
-          ? '録音中...'
+          ? t('recording')
           : isAISpeaking
-            ? 'AIが話しています...'
-            : 'マイクボタンを押して話しましょう'}
+            ? t('aiSpeaking')
+            : t('idle')}
       </div>
     </div>
   )

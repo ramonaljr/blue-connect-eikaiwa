@@ -74,6 +74,7 @@ export function UnitContentRenderer({ content, locale }: UnitContentRendererProp
           case 'image':
             return (
               <figure key={i}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- external unit content URLs */}
                 <img src={block.src} alt={block.alt ?? ''} className="max-h-80 rounded-3xl object-contain" />
                 {block.caption && (
                   <figcaption className="mt-2 text-[0.9375rem] text-muted-foreground">{block.caption}</figcaption>

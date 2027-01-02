@@ -2860,5 +2860,61 @@
     "sendFailed": "Couldn't send it. Please try again.",
     "thanks": "Thank you",
     "thanksBody": "We have your rating."
+  },
+  "voiceUi": {
+    "roleplay": {
+      "intro": "Step fully into the scenario and practise natural, real-time conversation.",
+      "title": "Roleplay",
+      "transcriptTitle": "Show transcript",
+      "transcript": "Transcript",
+      "slowTitle": "Speak slowly",
+      "slow": "Slow",
+      "end": "End"
+    },
+    "chat": {
+      "title": "Voice chat",
+      "slowTitle": "Speak slowly",
+      "slow": "Slow",
+      "end": "End"
+    },
+    "pronunciation": {
+      "title": "Pronunciation practice",
+      "intro": "Say each phrase out loud. AI will score your pronunciation.",
+      "level": "Level: {level}",
+      "phraseCount": "{count, plural, one {# phrase to practise} other {# phrases to practise}}",
+      "start": "Start practice",
+      "activeTitle": "Pronunciation practice — Phrase {current} / {total}",
+      "scoreGreat": "Great pronunciation!",
+      "scoreGood": "Good going. Keep practising to make it even smoother.",
+      "scoreRetry": "Give it another try.",
+      "listenTitle": "Hear the example",
+      "listen": "Listen",
+      "nextTitle": "Next phrase",
+      "next": "Next",
+      "end": "End"
+    },
+    "summary": {
+      "title": "Session complete",
+      "subtitle": "Nice work!",
+      "statsTitle": "Session stats",
+      "duration": "Duration",
+      "messages": "Messages",
+      "corrections": "Points to fix",
+      "practiceAgain": "Practise again",
+      "tryDifferent": "Try another scenario"
+    },
+    "waveform": {
+      "recording": "Recording...",
+      "aiSpeaking": "AI is speaking...",
+      "idle": "Press the mic button to start speaking"
+    },
+    "transcript": {
+      "empty": "Your conversation will appear here once you start",
+      "you": "You",
+      "ai": "AI"
+    },
+    "timer": {
+      "maxMinutes": "/ {minutes} min"
+    }
   }
 }

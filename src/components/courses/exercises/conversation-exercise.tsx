@@ -105,7 +105,6 @@ function evaluateVocabularyUsage(
 export function ConversationExercise({
   exercise,
   locale,
-  testMode: _testMode,
   onComplete,
 }: ConversationExerciseProps) {
   const t = useTranslations('exercises')

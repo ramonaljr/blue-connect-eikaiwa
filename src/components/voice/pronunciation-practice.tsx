@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useCallback, useMemo } from 'react'
+import { useTranslations } from 'next-intl'
 import { useVoiceSession } from '@/hooks/use-voice-session'
 import { PronunciationScoreBadge } from './pronunciation-score-badge'
 import { SessionSummary } from './session-summary'
@@ -75,6 +76,7 @@ const PRACTICE_PHRASES: Record<string, string[]> = {
 }
 
 export function PronunciationPractice({ user }: PronunciationPracticeProps) {
+  const t = useTranslations('voiceUi.pronunciation')
   const [flowState, setFlowState] = useState<FlowState>('idle')
   const [phraseIndex, setPhraseIndex] = useState(0)
   const voice = useVoiceSession()
@@ -151,25 +153,25 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
     return (
       <div className="flex flex-col items-center justify-center space-y-6 py-12">
         <div className="text-center">
-          <h2 className="text-xl font-bold">発音練習</h2>
+          <h2 className="text-xl font-bold">{t('title')}</h2>
           <p className="mt-2 max-w-md text-sm text-muted-foreground">
-            表示されるフレーズを声に出して練習しましょう。AIがあなたの発音をスコアリングします。
+            {t('intro')}
           </p>
         </div>
 
         <Card className="w-full max-w-md">
           <CardContent className="pt-6">
             <p className="text-center text-sm text-muted-foreground">
-              レベル: {user.englishLevel}
+              {t('level', { level: user.englishLevel })}
             </p>
             <p className="mt-2 text-center text-lg font-medium">
-              {phrases.length} フレーズを練習できます
+              {t('phraseCount', { count: phrases.length })}
             </p>
           </CardContent>
         </Card>
 
         <Button size="lg" onClick={handleStart}>
-          練習を始める
+          {t('start')}
         </Button>
       </div>
     )
@@ -181,8 +183,10 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
       {/* Header */}
       <div className="flex items-center justify-between border-b px-4 py-2">
         <h3 className="text-sm font-medium text-muted-foreground">
-          発音練習 — フレーズ {(phraseIndex % phrases.length) + 1} /{' '}
-          {phrases.length}
+          {t('activeTitle', {
+            current: (phraseIndex % phrases.length) + 1,
+            total: phrases.length,
+          })}
         </h3>
         <SessionTimer maxMinutes={maxMinutes} />
       </div>
@@ -212,10 +216,10 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
             <PronunciationScoreBadge score={lastScore} size="md" />
             <p className="text-sm text-muted-foreground">
               {lastScore >= 80
-                ? '素晴らしい発音です！'
+                ? t('scoreGreat')
                 : lastScore >= 60
-                  ? 'いい調子です。もう少し練習しましょう。'
-                  : 'もう一度挑戦してみましょう。'}
+                  ? t('scoreGood')
+                  : t('scoreRetry')}
             </p>
           </div>
         )}
@@ -228,10 +232,10 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
           size="sm"
           onClick={handleListen}
           disabled={voice.isAISpeaking}
-          title="お手本を聞く"
+          title={t('listenTitle')}
         >
           <Volume2 className="mr-1.5 h-4 w-4" />
-          聞く
+          {t('listen')}
         </Button>
 
         <Button
@@ -254,15 +258,15 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
           variant="outline"
           size="sm"
           onClick={handleNext}
-          title="次のフレーズ"
+          title={t('nextTitle')}
         >
           <SkipForward className="mr-1.5 h-4 w-4" />
-          次へ
+          {t('next')}
         </Button>
 
         <Button variant="outline" size="sm" onClick={handleEndSession}>
           <LogOut className="mr-1.5 h-4 w-4" />
-          終了
+          {t('end')}
         </Button>
       </div>
     </div>

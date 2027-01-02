@@ -17,7 +17,7 @@ interface FillBlankProps {
   onComplete: (score: number) => void
 }
 
-export function FillBlank({ exercise, locale, testMode: _testMode, onComplete }: FillBlankProps) {
+export function FillBlank({ exercise, locale, onComplete }: FillBlankProps) {
   const t = useTranslations('exercises')
   const { question, explanation } = exerciseText(exercise, locale)
 

@@ -30,41 +30,7 @@ interface GradeResult {
   praise: string
 }
 
-function getScoreColor(score: number) {
-  if (score >= 70) return 'text-success '
-  if (score >= 50) return 'text-primary '
-  return 'text-destructive '
-}
-
-function getScoreBg(score: number) {
-  if (score >= 70) return 'bg-success/10 border-success/40 '
-  if (score >= 50) return 'bg-accent border-border '
-  return 'bg-destructive/10 border-destructive/40 '
-}
-
-function getErrorBadgeVariant(type: string) {
-  switch (type) {
-    case 'grammar':
-      return 'destructive' as const
-    case 'vocabulary':
-      return 'secondary' as const
-    case 'usage':
-      return 'outline' as const
-    default:
-      return 'outline' as const
-  }
-}
-
-function renderStars(score: number) {
-  const stars = Math.round(score / 20)
-  return Array.from({ length: 5 }, (_, i) => (
-    <span key={i} className={i < stars ? 'text-primary' : 'text-muted-foreground/30'}>
-      ★
-    </span>
-  ))
-}
-
-export function FreeResponse({ exercise, locale, testMode: _testMode, onComplete }: FreeResponseProps) {
+export function FreeResponse({ exercise, locale, onComplete }: FreeResponseProps) {
   const t = useTranslations('exercises')
   const { question, explanation } = exerciseText(exercise, locale)
 

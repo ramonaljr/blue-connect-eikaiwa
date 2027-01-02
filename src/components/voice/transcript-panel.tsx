@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { useTranslations } from 'next-intl'
 import type { TranscriptEntry } from '@/hooks/use-voice-session'
 import { PronunciationScoreBadge } from './pronunciation-score-badge'
 import { cn } from '@/lib/utils'
@@ -10,6 +11,7 @@ interface TranscriptPanelProps {
 }
 
 export function TranscriptPanel({ entries }: TranscriptPanelProps) {
+  const t = useTranslations('voiceUi.transcript')
   const bottomRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -19,7 +21,7 @@ export function TranscriptPanel({ entries }: TranscriptPanelProps) {
   if (entries.length === 0) {
     return (
       <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-        <p>会話が始まるとここに表示されます</p>
+        <p>{t('empty')}</p>
       </div>
     )
   }
@@ -35,7 +37,7 @@ export function TranscriptPanel({ entries }: TranscriptPanelProps) {
           )}
         >
           <span className="text-xs font-medium text-muted-foreground">
-            {entry.speaker === 'user' ? 'あなた' : 'AI'}
+            {entry.speaker === 'user' ? t('you') : t('ai')}
           </span>
           <div
             className={cn(

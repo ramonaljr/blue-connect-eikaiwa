@@ -68,7 +68,7 @@ function computeWordDiff(userText: string, correctText: string): { diffs: WordDi
   return { diffs, score }
 }
 
-export function AudioExercise({ exercise, locale, testMode: _testMode, onComplete }: AudioExerciseProps) {
+export function AudioExercise({ exercise, locale, onComplete }: AudioExerciseProps) {
   const t = useTranslations('exercises')
   const subType = determineSubType(exercise)
 

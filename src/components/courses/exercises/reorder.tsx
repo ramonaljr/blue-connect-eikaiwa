@@ -25,7 +25,7 @@ function shuffleArray<T>(array: T[]): T[] {
   return shuffled
 }
 
-export function Reorder({ exercise, locale, testMode: _testMode, onComplete }: ReorderProps) {
+export function Reorder({ exercise, locale, onComplete }: ReorderProps) {
   const t = useTranslations('exercises')
   const correctOrder = exercise.correct_answer.split('|')
   const initialItems = useMemo(

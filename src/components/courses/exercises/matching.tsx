@@ -35,7 +35,7 @@ function shuffleArray<T>(array: T[]): T[] {
   return shuffled
 }
 
-export function Matching({ exercise, locale, testMode: _testMode, onComplete }: MatchingProps) {
+export function Matching({ exercise, locale, onComplete }: MatchingProps) {
   const t = useTranslations('exercises')
   const pairs = exercise.options as MatchPair[]
   const shuffledRight = useMemo(

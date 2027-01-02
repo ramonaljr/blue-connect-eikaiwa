@@ -2860,5 +2860,61 @@
     "sendFailed": "送信できませんでした。もう一度お試しください。",
     "thanks": "ありがとうございます",
     "thanksBody": "評価を受け取りました。"
+  },
+  "voiceUi": {
+    "roleplay": {
+      "intro": "没入型ロールプレイでは、シナリオに完全に入り込んでリアルな会話を体験できます。",
+      "title": "ロールプレイ",
+      "transcriptTitle": "トランスクリプトを表示",
+      "transcript": "字幕",
+      "slowTitle": "ゆっくり話す",
+      "slow": "ゆっくり",
+      "end": "終了"
+    },
+    "chat": {
+      "title": "音声チャット",
+      "slowTitle": "ゆっくり話す",
+      "slow": "ゆっくり",
+      "end": "終了"
+    },
+    "pronunciation": {
+      "title": "発音練習",
+      "intro": "表示されるフレーズを声に出して練習しましょう。AIがあなたの発音をスコアリングします。",
+      "level": "レベル: {level}",
+      "phraseCount": "{count} フレーズを練習できます",
+      "start": "練習を始める",
+      "activeTitle": "発音練習 — フレーズ {current} / {total}",
+      "scoreGreat": "素晴らしい発音です！",
+      "scoreGood": "いい調子です。もう少し練習しましょう。",
+      "scoreRetry": "もう一度挑戦してみましょう。",
+      "listenTitle": "お手本を聞く",
+      "listen": "聞く",
+      "nextTitle": "次のフレーズ",
+      "next": "次へ",
+      "end": "終了"
+    },
+    "summary": {
+      "title": "セッション完了",
+      "subtitle": "お疲れさまでした！",
+      "statsTitle": "セッション統計",
+      "duration": "会話時間",
+      "messages": "メッセージ数",
+      "corrections": "修正ポイント",
+      "practiceAgain": "もう一度練習",
+      "tryDifferent": "別のシナリオ"
+    },
+    "waveform": {
+      "recording": "録音中...",
+      "aiSpeaking": "AIが話しています...",
+      "idle": "マイクボタンを押して話しましょう"
+    },
+    "transcript": {
+      "empty": "会話が始まるとここに表示されます",
+      "you": "あなた",
+      "ai": "AI"
+    },
+    "timer": {
+      "maxMinutes": "/ {minutes}分"
+    }
   }
 }
