@@ -501,7 +501,18 @@
     "join": "Join",
     "leave": "Leave Leaderboard",
     "yourRank": "Your rank: #{rank}",
-    "anonymous": "Anonymous"
+    "anonymous": "Anonymous",
+    "optInResetHint": "Compete with other learners on XP to stay motivated. Rankings reset every Monday.",
+    "empty": "No leaderboard data for this week yet.",
+    "you": "(You)",
+    "requestSent": "Friend request sent",
+    "friendRequests": "Friend requests",
+    "accept": "Accept",
+    "decline": "Decline",
+    "friendsTitle": "Study friends",
+    "addFriendPlaceholder": "Add a friend by email",
+    "addFriendLabel": "Send friend request",
+    "noFriends": "No study friends yet"
   },
   "weeklySummary": {
     "title": "Weekly Progress",
@@ -3227,5 +3238,81 @@
       "icsTitle": "English Lesson - {tutorName}",
       "icsDescription": "Blue Connect Eikaiwa\\nTutor: {tutorName}\\nDuration: {duration} min"
     }
+  },
+  "cefrQuiz": {
+    "notes": {
+      "a1_1": "Choose the past tense of \"go\".",
+      "a1_2": "Choose the correct word.",
+      "a1_3": "Choose the word used to say goodbye.",
+      "a2_1": "Choose the correct word for the blank.",
+      "a2_2": "Choose the opposite of \"expensive\".",
+      "a2_3": "Fill in the blank.",
+      "b1_1": "Choose the correct conditional form.",
+      "b1_2": "What does \"inevitable\" mean?",
+      "b1_3": "Choose the correct passive form.",
+      "b2_1": "Choose the most formal expression.",
+      "b2_2": "What does \"notwithstanding\" mean?",
+      "b2_3": "Choose the correct conjunction.",
+      "c1_1": "Choose the best adjective.",
+      "c1_2": "What is an \"oxymoron\"?",
+      "c1_3": "Choose the best noun.",
+      "c2_1": "Choose the best adjective.",
+      "c2_2": "Identify the rhetorical device in this sentence.",
+      "c2_3": "What does \"sesquipedalian\" mean?"
+    },
+    "options": {
+      "b1_2": {
+        "0": "Avoidable",
+        "1": "Unavoidable",
+        "2": "Unbelievable",
+        "3": "Unthinkable"
+      },
+      "b2_2": {
+        "0": "Because of",
+        "1": "In spite of",
+        "2": "Instead of",
+        "3": "As a result of"
+      },
+      "c1_2": {
+        "0": "A figure of speech with contradictory terms",
+        "1": "An exaggeration for effect",
+        "2": "A comparison without like or as",
+        "3": "A polite indirect expression"
+      },
+      "c2_2": {
+        "0": "Metaphor",
+        "1": "A word governing two others in different senses",
+        "2": "Hyperbole",
+        "3": "Irony"
+      },
+      "c2_3": {
+        "0": "Using very long words",
+        "1": "Speaking two languages",
+        "2": "Speaking very quickly",
+        "3": "Speaking very loudly"
+      }
+    }
+  },
+  "placementQuiz": {
+    "notes": {
+      "q1": "What do you say when greeting someone in the morning?",
+      "q2": "Choose the correct sentence:",
+      "q3": "What does \"I've been looking forward to it\" mean?",
+      "q4": "Fill in the blank:",
+      "q5": "Choose the best synonym for \"ubiquitous\":"
+    },
+    "options": {
+      "q3": {
+        "0": "I have been looking for it",
+        "1": "I have been excited about it",
+        "2": "I have been worried about it",
+        "3": "I had forgotten about it"
+      }
+    }
+  },
+  "adminOrgs": {
+    "title": "Organizations",
+    "empty": "No organizations registered yet.",
+    "meta": "Plan: {plan} / Seats: {seats}"
   }
 }

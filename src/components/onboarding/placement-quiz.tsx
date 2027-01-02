@@ -9,17 +9,24 @@ interface PlacementQuizProps {
   onComplete: (level: CEFRLevel) => void
 }
 
-const QUESTIONS = [
+const QUESTIONS: Array<{
+  key: string
+  question: string
+  options?: string[]
+  localizedOptions?: boolean
+  correct: number
+  level: CEFRLevel
+}> = [
   {
+    key: 'q1',
     question: 'How do you greet someone in the morning?',
-    question_ja: '朝、人に会ったとき何と言いますか？',
     options: ['Good morning', 'Good evening', 'Goodbye', 'Thank you'],
     correct: 0,
-    level: 'A1' as const,
+    level: 'A1',
   },
   {
+    key: 'q2',
     question: 'Choose the correct sentence:',
-    question_ja: '正しい文を選んでください：',
     options: [
       "She don't like coffee.",
       "She doesn't like coffee.",
@@ -27,23 +34,18 @@ const QUESTIONS = [
       'She no like coffee.',
     ],
     correct: 1,
-    level: 'A2' as const,
+    level: 'A2',
   },
   {
+    key: 'q3',
     question: 'What does "I\'ve been looking forward to it" mean?',
-    question_ja: '「I\'ve been looking forward to it」の意味は？',
-    options: [
-      'それを探していました',
-      'それを楽しみにしていました',
-      'それを心配していました',
-      'それを忘れていました',
-    ],
+    localizedOptions: true,
     correct: 1,
-    level: 'B1' as const,
+    level: 'B1',
   },
   {
+    key: 'q4',
     question: 'Complete: "Had I known about the delay, I _____ earlier."',
-    question_ja: '空欄を埋めてください：',
     options: [
       'would leave',
       'would have left',
@@ -51,19 +53,20 @@ const QUESTIONS = [
       'had left',
     ],
     correct: 1,
-    level: 'B2' as const,
+    level: 'B2',
   },
   {
+    key: 'q5',
     question: 'Which word best replaces "ubiquitous" in: "Smartphones have become ubiquitous in modern society."',
-    question_ja: '「ubiquitous」の最適な言い換えは？',
     options: ['expensive', 'omnipresent', 'obsolete', 'dangerous'],
     correct: 1,
-    level: 'C1' as const,
+    level: 'C1',
   },
 ]
 
 export function PlacementQuiz({ onComplete }: PlacementQuizProps) {
   const t = useTranslations('onboarding')
+  const tQuiz = useTranslations('placementQuiz')
   const locale = useLocale()
   const [currentQ, setCurrentQ] = useState(0)
   const [answers, setAnswers] = useState<number[]>([])
@@ -82,14 +85,22 @@ export function PlacementQuiz({ onComplete }: PlacementQuizProps) {
   }
 
   const q = QUESTIONS[currentQ]
+  const options = q.localizedOptions
+    ? [
+        tQuiz(`options.${q.key}.0`),
+        tQuiz(`options.${q.key}.1`),
+        tQuiz(`options.${q.key}.2`),
+        tQuiz(`options.${q.key}.3`),
+      ]
+    : q.options!
 
   return (
     <QuestionCard
       key={currentQ}
       position={t('position', { current: currentQ + 1, total: QUESTIONS.length })}
       question={q.question}
-      note={locale === 'ja' ? q.question_ja : undefined}
-      options={q.options}
+      note={locale === 'ja' ? tQuiz(`notes.${q.key}`) : undefined}
+      options={options}
       onAnswer={handleAnswer}
     />
   )
