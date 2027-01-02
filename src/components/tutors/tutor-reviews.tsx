@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -18,13 +19,6 @@ interface TutorReviewsProps {
 }
 
 const REVIEWS_PER_PAGE = 5
-
-const categoryLabels: Record<string, string> = {
-  communication: 'コミュニケーション',
-  patience: '忍耐力',
-  expertise: '専門知識',
-  value: 'コストパフォーマンス',
-}
 
 function StarDisplay({ rating, size = 'sm' }: { rating: number; size?: 'sm' | 'lg' }) {
   const sizeClass = size === 'lg' ? 'h-5 w-5' : 'h-3.5 w-3.5'
@@ -45,6 +39,10 @@ function StarDisplay({ rating, size = 'sm' }: { rating: number; size?: 'sm' | 'l
 }
 
 export function TutorReviews({ reviews }: TutorReviewsProps) {
+  const t = useTranslations('tutorProfile.reviews')
+  const locale = useLocale()
+  const intlLocale = locale === 'ja' ? 'ja-JP' : 'en-US'
+
   const [visibleCount, setVisibleCount] = useState(REVIEWS_PER_PAGE)
 
   const averageRating = useMemo(() => {
@@ -76,10 +74,10 @@ export function TutorReviews({ reviews }: TutorReviewsProps) {
 
   if (reviews.length === 0) {
     return (
-      <Card>
+      <Card className="border-border bg-card">
         <CardContent className="flex flex-col items-center justify-center py-12 text-muted-foreground">
           <MessageSquare className="mb-2 h-8 w-8" />
-          <p className="text-sm">まだレビューがありません</p>
+          <p className="text-sm">{t('empty')}</p>
         </CardContent>
       </Card>
     )
@@ -88,31 +86,42 @@ export function TutorReviews({ reviews }: TutorReviewsProps) {
   return (
     <div className="space-y-6">
       {/* Summary */}
-      <Card>
+      <Card className="border-border bg-card">
         <CardHeader>
-          <CardTitle className="text-lg">レビュー概要</CardTitle>
+          <CardTitle className="text-lg text-foreground">{t('summaryTitle')}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col items-center gap-6 sm:flex-row">
             {/* Average rating */}
             <div className="flex flex-col items-center gap-2">
-              <span className="text-4xl font-bold">{averageRating.toFixed(1)}</span>
+              <span className="text-4xl font-bold text-foreground tabular-nums">
+                {averageRating.toFixed(1)}
+              </span>
               <StarDisplay rating={averageRating} size="lg" />
-              <span className="text-sm text-muted-foreground">{reviews.length} 件のレビュー</span>
+              <span className="text-sm text-muted-foreground tabular-nums">
+                {t('count', { count: reviews.length })}
+              </span>
             </div>
 
             {/* Category breakdown */}
             {Object.keys(categoryAverages).length > 0 && (
-              <div className="flex-1 space-y-3">
-                {Object.entries(categoryAverages).map(([key, avg]) => (
-                  <div key={key} className="space-y-1">
-                    <div className="flex items-center justify-between text-sm">
-                      <span>{categoryLabels[key] ?? key}</span>
-                      <span className="font-medium">{avg.toFixed(1)}</span>
+              <div className="w-full flex-1 space-y-3">
+                {Object.entries(categoryAverages).map(([key, avg]) => {
+                  const categoryKey = `categories.${key}` as const
+                  return (
+                    <div key={key} className="space-y-1">
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-foreground">
+                          {t.has(categoryKey) ? t(categoryKey) : key}
+                        </span>
+                        <span className="font-medium text-foreground tabular-nums">
+                          {avg.toFixed(1)}
+                        </span>
+                      </div>
+                      <Progress value={(avg / 5) * 100} className="h-2" />
                     </div>
-                    <Progress value={(avg / 5) * 100} className="h-2" />
-                  </div>
-                ))}
+                  )
+                })}
               </div>
             )}
           </div>
@@ -122,21 +131,23 @@ export function TutorReviews({ reviews }: TutorReviewsProps) {
       {/* Individual reviews */}
       <div className="space-y-4">
         {visibleReviews.map((review, index) => (
-          <Card key={index}>
+          <Card key={index} className="border-border bg-card">
             <CardContent className="py-4">
               <div className="flex items-start gap-3">
                 <Avatar className="h-9 w-9">
-                  <AvatarImage src={review.learner.avatar_url ?? undefined} />
-                  <AvatarFallback className="text-xs">
+                  <AvatarImage src={review.learner.avatar_url ?? undefined} alt="" />
+                  <AvatarFallback className="bg-accent text-xs font-medium text-accent-foreground">
                     {review.learner.display_name.charAt(0)}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-medium">{review.learner.display_name}</span>
+                    <span className="text-sm font-medium text-foreground">
+                      {review.learner.display_name}
+                    </span>
                     <StarDisplay rating={review.learner_rating} />
-                    <span className="text-xs text-muted-foreground">
-                      {new Date(review.scheduled_at).toLocaleDateString('ja-JP', {
+                    <span className="text-xs text-muted-foreground tabular-nums">
+                      {new Date(review.scheduled_at).toLocaleDateString(intlLocale, {
                         year: 'numeric',
                         month: 'short',
                         day: 'numeric',
@@ -160,7 +171,7 @@ export function TutorReviews({ reviews }: TutorReviewsProps) {
             variant="outline"
             onClick={() => setVisibleCount((c) => c + REVIEWS_PER_PAGE)}
           >
-            もっと見る
+            {t('loadMore')}
           </Button>
         </div>
       )}

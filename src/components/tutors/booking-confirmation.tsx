@@ -1,7 +1,9 @@
 'use client'
 
+import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button-variants'
 import { CheckCircle2, Calendar, Clock, User } from 'lucide-react'
 
 interface BookingConfirmationProps {
@@ -51,9 +53,13 @@ export function BookingConfirmation({
   scheduledAt,
   duration,
 }: BookingConfirmationProps) {
+  const t = useTranslations('tutorProfile.confirmation')
+  const locale = useLocale()
+  const intlLocale = locale === 'ja' ? 'ja-JP' : 'en-US'
+
   const startDate = new Date(scheduledAt)
 
-  const formattedDate = startDate.toLocaleDateString('ja-JP', {
+  const formattedDate = startDate.toLocaleDateString(intlLocale, {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -61,7 +67,7 @@ export function BookingConfirmation({
     timeZone: 'Asia/Tokyo',
   })
 
-  const formattedTime = startDate.toLocaleTimeString('ja-JP', {
+  const formattedTime = startDate.toLocaleTimeString(intlLocale, {
     hour: '2-digit',
     minute: '2-digit',
     timeZone: 'Asia/Tokyo',
@@ -69,41 +75,39 @@ export function BookingConfirmation({
 
   function handleDownloadICS() {
     const icsContent = generateICS({
-      title: `英会話レッスン - ${tutorName}`,
+      title: t('icsTitle', { tutorName }),
       start: startDate,
       durationMinutes: duration,
-      description: `Blue Connect Eikaiwa\\n講師: ${tutorName}\\nレッスン時間: ${duration}分`,
+      description: t('icsDescription', { tutorName, duration }),
     })
     downloadICS(icsContent, `lesson-${lessonId}.ics`)
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-xl border bg-background p-6 text-center shadow-sm">
+    <div className="mx-auto max-w-md rounded-xl border border-border bg-card p-6 text-center shadow-sm">
       <div className="mb-4 flex justify-center">
         <CheckCircle2 className="h-16 w-16 text-success" />
       </div>
 
-      <h2 className="mb-2 text-2xl font-bold">予約完了！</h2>
-      <p className="mb-6 text-sm text-muted-foreground">
-        レッスンが正常に予約されました
-      </p>
+      <h2 className="mb-2 text-2xl font-bold text-foreground">{t('title')}</h2>
+      <p className="mb-6 text-sm text-muted-foreground">{t('subtitle')}</p>
 
       <div className="mb-6 space-y-3 rounded-lg bg-muted/50 p-4 text-left text-sm">
         <div className="flex items-center gap-2">
           <User className="h-4 w-4 text-muted-foreground" />
-          <span className="text-muted-foreground">講師:</span>
-          <span className="font-medium">{tutorName}</span>
+          <span className="text-muted-foreground">{t('tutorLabel')}</span>
+          <span className="font-medium text-foreground">{tutorName}</span>
         </div>
         <div className="flex items-center gap-2">
           <Calendar className="h-4 w-4 text-muted-foreground" />
-          <span className="text-muted-foreground">日時:</span>
-          <span className="font-medium">{formattedDate}</span>
+          <span className="text-muted-foreground">{t('dateLabel')}</span>
+          <span className="font-medium text-foreground tabular-nums">{formattedDate}</span>
         </div>
         <div className="flex items-center gap-2">
           <Clock className="h-4 w-4 text-muted-foreground" />
-          <span className="text-muted-foreground">時間:</span>
-          <span className="font-medium">
-            {formattedTime} (JST) / {duration}分
+          <span className="text-muted-foreground">{t('timeLabel')}</span>
+          <span className="font-medium text-foreground tabular-nums">
+            {t('timeValue', { time: formattedTime, duration })}
           </span>
         </div>
       </div>
@@ -111,10 +115,10 @@ export function BookingConfirmation({
       <div className="flex flex-col gap-2">
         <Button onClick={handleDownloadICS} variant="outline" className="w-full">
           <Calendar className="h-4 w-4" />
-          カレンダーに追加
+          {t('addToCalendar')}
         </Button>
-        <Link href="/dashboard/lessons" className="inline-flex w-full items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">
-          レッスン一覧へ
+        <Link href="/dashboard/lessons" className={buttonVariants({ className: 'w-full' })}>
+          {t('viewLessons')}
         </Link>
       </div>
     </div>

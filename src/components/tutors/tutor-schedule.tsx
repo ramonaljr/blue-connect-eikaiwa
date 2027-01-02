@@ -1,10 +1,10 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
 import { ChevronLeft, ChevronRight, Clock } from 'lucide-react'
 import type { TutorAvailability } from '@/lib/types/database'
 
@@ -15,7 +15,7 @@ interface TutorScheduleProps {
   learnerTimezone: string
 }
 
-const DAY_LABELS = ['月', '火', '水', '木', '金', '土', '日']
+const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const
 const SLOT_START_HOUR = 8
 const SLOT_END_HOUR = 22
 
@@ -29,17 +29,8 @@ function getWeekStart(date: Date): Date {
   return d
 }
 
-function formatTimeInTimezone(date: Date, timezone: string): string {
-  return date.toLocaleString('ja-JP', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-    timeZone: timezone,
-  })
-}
-
-function formatDateHeader(date: Date, timezone: string): string {
-  return date.toLocaleString('ja-JP', {
+function formatDateHeader(date: Date, timezone: string, intlLocale: string): string {
+  return date.toLocaleString(intlLocale, {
     month: 'numeric',
     day: 'numeric',
     timeZone: timezone,
@@ -58,6 +49,10 @@ export function TutorSchedule({
   tutorId,
   learnerTimezone,
 }: TutorScheduleProps) {
+  const t = useTranslations('tutorProfile.schedule')
+  const locale = useLocale()
+  const intlLocale = locale === 'ja' ? 'ja-JP' : 'en-US'
+
   const [weekOffset, setWeekOffset] = useState(0)
   const [duration, setDuration] = useState<25 | 50>(25)
 
@@ -148,35 +143,37 @@ export function TutorSchedule({
     const start = new Date(currentWeekStart)
     const end = new Date(currentWeekStart)
     end.setDate(end.getDate() + 6)
-    return `${formatDateHeader(start, learnerTimezone)} - ${formatDateHeader(end, learnerTimezone)}`
-  }, [currentWeekStart, learnerTimezone])
+    return `${formatDateHeader(start, learnerTimezone, intlLocale)} - ${formatDateHeader(end, learnerTimezone, intlLocale)}`
+  }, [currentWeekStart, learnerTimezone, intlLocale])
 
   return (
-    <Card>
+    <Card className="border-border bg-card">
       <CardHeader>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <CardTitle className="flex items-center gap-2 text-lg">
+          <CardTitle className="flex items-center gap-2 text-lg text-foreground">
             <Clock className="h-5 w-5" />
-            スケジュール
+            {t('title')}
           </CardTitle>
 
           {/* Duration toggle */}
           <div className="flex items-center gap-2">
-            <span className="text-sm text-muted-foreground">レッスン時間:</span>
+            <span className="text-sm text-muted-foreground">{t('durationLabel')}</span>
             <div className="flex gap-1">
               <Button
                 size="sm"
                 variant={duration === 25 ? 'default' : 'outline'}
                 onClick={() => setDuration(25)}
+                className="tabular-nums"
               >
-                25分
+                {t('minutes', { count: 25 })}
               </Button>
               <Button
                 size="sm"
                 variant={duration === 50 ? 'default' : 'outline'}
                 onClick={() => setDuration(50)}
+                className="tabular-nums"
               >
-                50分
+                {t('minutes', { count: 50 })}
               </Button>
             </div>
           </div>
@@ -191,16 +188,16 @@ export function TutorSchedule({
             onClick={() => setWeekOffset((o) => Math.max(0, o - 1))}
           >
             <ChevronLeft className="mr-1 h-4 w-4" />
-            前の週
+            {t('prevWeek')}
           </Button>
-          <span className="text-sm font-medium">{weekLabel}</span>
+          <span className="text-sm font-medium text-foreground tabular-nums">{weekLabel}</span>
           <Button
             variant="outline"
             size="sm"
             disabled={weekOffset >= 3}
             onClick={() => setWeekOffset((o) => Math.min(3, o + 1))}
           >
-            次の週
+            {t('nextWeek')}
             <ChevronRight className="ml-1 h-4 w-4" />
           </Button>
         </div>
@@ -210,16 +207,16 @@ export function TutorSchedule({
         {/* Legend */}
         <div className="mb-4 flex flex-wrap gap-4 text-xs text-muted-foreground">
           <span className="flex items-center gap-1">
-            <span className="inline-block h-3 w-3 rounded bg-success/10 border border-success/40" />
-            予約可能
+            <span className="inline-block h-3 w-3 rounded border border-success/40 bg-success/10" />
+            {t('legendAvailable')}
           </span>
           <span className="flex items-center gap-1">
-            <span className="inline-block h-3 w-3 rounded bg-muted border border-border" />
-            予約済み
+            <span className="inline-block h-3 w-3 rounded border border-border bg-muted" />
+            {t('legendBooked')}
           </span>
           <span className="flex items-center gap-1">
-            <span className="inline-block h-3 w-3 rounded bg-background border border-border" />
-            利用不可
+            <span className="inline-block h-3 w-3 rounded border border-border bg-card" />
+            {t('legendUnavailable')}
           </span>
         </div>
 
@@ -227,18 +224,18 @@ export function TutorSchedule({
         <div className="overflow-x-auto">
           <div className="min-w-[640px]">
             {/* Day headers */}
-            <div className="grid grid-cols-[60px_repeat(7,1fr)] gap-px border-b pb-2 mb-2">
+            <div className="mb-2 grid grid-cols-[60px_repeat(7,1fr)] gap-px border-b border-border pb-2">
               <div />
-              {DAY_LABELS.map((label, i) => {
+              {DAY_KEYS.map((dayKey, i) => {
                 const date = getDateForDayOfWeek(currentWeekStart, i)
                 const isToday = date.toDateString() === now.toDateString()
                 return (
-                  <div key={label} className="text-center">
-                    <div className={`text-sm font-medium ${isToday ? 'text-primary' : ''}`}>
-                      {label}
+                  <div key={dayKey} className="text-center">
+                    <div className={`text-sm font-medium ${isToday ? 'text-primary' : 'text-foreground'}`}>
+                      {t(`days.${dayKey}`)}
                     </div>
-                    <div className={`text-xs ${isToday ? 'text-primary font-medium' : 'text-muted-foreground'}`}>
-                      {formatDateHeader(date, learnerTimezone)}
+                    <div className={`text-xs tabular-nums ${isToday ? 'font-medium text-primary' : 'text-muted-foreground'}`}>
+                      {formatDateHeader(date, learnerTimezone, intlLocale)}
                     </div>
                   </div>
                 )
@@ -249,10 +246,10 @@ export function TutorSchedule({
             <div className="space-y-px">
               {timeSlots.map((slot) => (
                 <div key={slot} className="grid grid-cols-[60px_repeat(7,1fr)] gap-px">
-                  <div className="flex items-center justify-end pr-2 text-xs text-muted-foreground">
+                  <div className="flex items-center justify-end pr-2 text-xs text-muted-foreground tabular-nums">
                     {slot}
                   </div>
-                  {DAY_LABELS.map((_, dayIndex) => {
+                  {DAY_KEYS.map((_, dayIndex) => {
                     const state = getSlotState(dayIndex, slot)
                     const isoString = getSlotISOString(dayIndex, slot)
 
@@ -261,7 +258,7 @@ export function TutorSchedule({
                         <Link
                           key={dayIndex}
                           href={`/dashboard/tutors/${tutorId}?book=true&time=${encodeURIComponent(isoString)}&duration=${duration}`}
-                          className="flex h-7 items-center justify-center rounded bg-success/10 border border-success/40 text-xs text-success hover:bg-success/10 transition-colors cursor-pointer"
+                          className="flex h-7 cursor-pointer items-center justify-center rounded border border-success/40 bg-success/10 text-xs text-success tabular-nums transition-colors hover:bg-success/20"
                         >
                           {slot}
                         </Link>
@@ -272,7 +269,7 @@ export function TutorSchedule({
                       return (
                         <div
                           key={dayIndex}
-                          className="flex h-7 items-center justify-center rounded bg-muted border border-border text-xs text-muted-foreground"
+                          className="flex h-7 items-center justify-center rounded border border-border bg-muted text-xs text-muted-foreground"
                         >
                           -
                         </div>
@@ -283,7 +280,7 @@ export function TutorSchedule({
                       return (
                         <div
                           key={dayIndex}
-                          className="flex h-7 items-center justify-center rounded bg-background text-xs text-muted-foreground/40"
+                          className="flex h-7 items-center justify-center rounded bg-card text-xs text-muted-foreground/40"
                         />
                       )
                     }
@@ -292,7 +289,7 @@ export function TutorSchedule({
                     return (
                       <div
                         key={dayIndex}
-                        className="flex h-7 items-center justify-center rounded bg-background text-xs text-muted-foreground/20"
+                        className="flex h-7 items-center justify-center rounded bg-card text-xs text-muted-foreground/20"
                       />
                     )
                   })}
@@ -303,7 +300,7 @@ export function TutorSchedule({
         </div>
 
         <p className="mt-4 text-xs text-muted-foreground">
-          タイムゾーン: {learnerTimezone}
+          {t('timezone', { timezone: learnerTimezone })}
         </p>
       </CardContent>
     </Card>

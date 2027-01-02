@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import {
   Dialog,
@@ -17,6 +18,10 @@ import { Separator } from '@/components/ui/separator'
 import { bookLesson } from '@/lib/actions/lessons'
 import { toast } from 'sonner'
 import { Clock, Calendar, CreditCard, Loader2 } from 'lucide-react'
+
+// mapBookingError currently returns localized Japanese messages regardless of
+// locale; match the credit error without embedding raw Japanese text here.
+const CREDIT_ERROR_PATTERN = /\u30af\u30ec\u30b8\u30c3\u30c8|credit/i
 
 interface BookingModalProps {
   open: boolean
@@ -41,10 +46,14 @@ export function BookingModal({
   isCertified,
   onSuccess,
 }: BookingModalProps) {
+  const t = useTranslations('tutorProfile.booking')
+  const locale = useLocale()
+  const intlLocale = locale === 'ja' ? 'ja-JP' : 'en-US'
+
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string | null>(null)
 
-  const formattedDate = new Date(selectedTime).toLocaleDateString('ja-JP', {
+  const formattedDate = new Date(selectedTime).toLocaleDateString(intlLocale, {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -52,13 +61,13 @@ export function BookingModal({
     timeZone: 'Asia/Tokyo',
   })
 
-  const formattedTime = new Date(selectedTime).toLocaleTimeString('ja-JP', {
+  const formattedTime = new Date(selectedTime).toLocaleTimeString(intlLocale, {
     hour: '2-digit',
     minute: '2-digit',
     timeZone: 'Asia/Tokyo',
   })
 
-  const creditType = isCertified ? '認定講師クレジット' : 'コミュニティクレジット'
+  const creditType = isCertified ? t('certifiedCredit') : t('communityCredit')
 
   function handleConfirm() {
     setError(null)
@@ -70,7 +79,7 @@ export function BookingModal({
       })
 
       if (result.error) {
-        if (result.error.includes('クレジット')) {
+        if (CREDIT_ERROR_PATTERN.test(result.error)) {
           setError('credits')
         } else {
           toast.error(result.error)
@@ -79,7 +88,7 @@ export function BookingModal({
       }
 
       if (result.success && result.lessonId) {
-        toast.success('レッスンを予約しました')
+        toast.success(t('successToast'))
         onOpenChange(false)
         onSuccess(result.lessonId)
       }
@@ -88,12 +97,10 @@ export function BookingModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="border-border bg-card sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>レッスン予約の確認</DialogTitle>
-          <DialogDescription>
-            以下の内容でレッスンを予約します
-          </DialogDescription>
+          <DialogTitle className="text-foreground">{t('title')}</DialogTitle>
+          <DialogDescription>{t('description')}</DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4">
@@ -101,12 +108,14 @@ export function BookingModal({
           <div className="flex items-center gap-3">
             <Avatar size="lg">
               {tutorAvatar && <AvatarImage src={tutorAvatar} alt={tutorName} />}
-              <AvatarFallback>{tutorName.charAt(0)}</AvatarFallback>
+              <AvatarFallback className="bg-accent font-medium text-accent-foreground">
+                {tutorName.charAt(0)}
+              </AvatarFallback>
             </Avatar>
             <div>
-              <p className="font-medium">{tutorName}</p>
+              <p className="font-medium text-foreground">{tutorName}</p>
               <Badge variant={isCertified ? 'default' : 'secondary'}>
-                {isCertified ? '認定講師' : 'コミュニティ講師'}
+                {isCertified ? t('certifiedBadge') : t('communityBadge')}
               </Badge>
             </div>
           </div>
@@ -114,37 +123,42 @@ export function BookingModal({
           <Separator />
 
           {/* Booking details */}
-          <div className="space-y-3">
+          <div className="space-y-3 text-foreground">
             <div className="flex items-center gap-2 text-sm">
               <Calendar className="h-4 w-4 text-muted-foreground" />
-              <span>{formattedDate}</span>
+              <span className="tabular-nums">{formattedDate}</span>
             </div>
             <div className="flex items-center gap-2 text-sm">
               <Clock className="h-4 w-4 text-muted-foreground" />
-              <span>{formattedTime} (JST)</span>
+              <span className="tabular-nums">{formattedTime} (JST)</span>
             </div>
             <div className="flex items-center gap-2 text-sm">
               <Clock className="h-4 w-4 text-muted-foreground" />
-              <Badge variant="outline">{duration}分</Badge>
+              <Badge variant="outline" className="border-border tabular-nums">
+                {t('durationBadge', { count: duration })}
+              </Badge>
             </div>
             <div className="flex items-center gap-2 text-sm">
               <CreditCard className="h-4 w-4 text-muted-foreground" />
-              <span>1 クレジット ({creditType})</span>
+              <span className="tabular-nums">{t('creditSummary', { type: creditType })}</span>
             </div>
           </div>
 
           {/* Credit error */}
           {error === 'credits' && (
             <div className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
-              <p className="font-medium">クレジットが不足しています</p>
+              <p className="font-medium">{t('insufficientCreditsTitle')}</p>
               <p className="mt-1">
-                <Link
-                  href="/dashboard/settings?tab=subscription"
-                  className="underline underline-offset-2 hover:text-destructive/80"
-                >
-                  サブスクリプション設定
-                </Link>
-                からクレジットを追加してください。
+                {t.rich('insufficientCreditsBody', {
+                  link: (chunks) => (
+                    <Link
+                      href="/dashboard/settings?tab=subscription"
+                      className="underline underline-offset-2 hover:text-destructive/80"
+                    >
+                      {chunks}
+                    </Link>
+                  ),
+                })}
               </p>
             </div>
           )}
@@ -156,16 +170,16 @@ export function BookingModal({
             onClick={() => onOpenChange(false)}
             disabled={isPending}
           >
-            キャンセル
+            {t('cancel')}
           </Button>
           <Button onClick={handleConfirm} disabled={isPending}>
             {isPending ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                予約中...
+                {t('booking')}
               </>
             ) : (
-              '予約を確定'
+              t('confirm')
             )}
           </Button>
         </DialogFooter>
