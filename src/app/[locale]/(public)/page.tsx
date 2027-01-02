@@ -6,6 +6,7 @@ import { FinalCta } from '@/components/site/final-cta'
 import { GettingStarted } from '@/components/site/getting-started'
 import { AboutUs } from '@/components/site/home/about-us'
 import { BlogTeaser } from '@/components/site/home/blog-teaser'
+import { DashboardShowcase } from '@/components/site/home/dashboard-showcase'
 import { Hero } from '@/components/site/home/hero'
 import { Outcomes } from '@/components/site/home/outcomes'
 import { PainPoints } from '@/components/site/home/pain-points'
@@ -37,6 +38,7 @@ export default function HomePage({ params }: Props) {
       <AboutUs />
       <ProgramsStack />
       <LessonSteps />
+      <DashboardShowcase />
       <Roadmap />
       <Timetable />
       <GettingStarted />

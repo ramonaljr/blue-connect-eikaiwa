@@ -56,7 +56,9 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
+/* .dashboard-preview keeps these colours inside the public site, which sets its own. */
+:root,
+.dashboard-preview {
   --background: oklch(0.978 0.007 252);
   --foreground: oklch(0.235 0.062 272);
   --card: oklch(1 0 0);

@@ -1098,6 +1098,42 @@
     "close": "Carry on"
   },
   "site": {
+    "dashboard": {
+      "eyebrow": "Your dashboard",
+      "title": "Look inside.",
+      "body": "Lessons, AI practice and your progress in one place. The screens show sample data.",
+      "label": "Dashboard screens with sample data",
+      "previous": "Previous screen",
+      "next": "Next screen",
+      "cta": "Create your account",
+      "items": {
+        "home": {
+          "title": "Home",
+          "body": "Your next step, your week and today's missions.",
+          "alt": "Home screen of the learner dashboard, filled with sample data"
+        },
+        "courses": {
+          "title": "Courses",
+          "body": "Pick a course and carry on where you stopped.",
+          "alt": "Courses screen of the learner dashboard, filled with sample data"
+        },
+        "chat": {
+          "title": "AI conversation",
+          "body": "Practise real situations and get corrections as you go.",
+          "alt": "AI chat screen of the learner dashboard, filled with sample data"
+        },
+        "progress": {
+          "title": "Progress",
+          "body": "See your skills, streak and what to work on next.",
+          "alt": "Progress screen of the learner dashboard, filled with sample data"
+        },
+        "tutors": {
+          "title": "Tutors",
+          "body": "Find a tutor and book a lesson that fits your week.",
+          "alt": "Tutors screen of the learner dashboard, filled with sample data"
+        }
+      }
+    },
     "meta": {
       "home": {
         "title": "AI practice and online English lessons | Blue Connect Eikaiwa",
