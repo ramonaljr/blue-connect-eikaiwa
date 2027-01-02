@@ -29,7 +29,7 @@ export default async function DashboardPage() {
       .maybeSingle(),
     supabase
       .from('ai_conversations')
-      .select('title, scenario')
+      .select('title, scenario, mode')
       .eq('user_id', user.id)
       .order('created_at', { ascending: false })
       .limit(1)
@@ -68,7 +68,7 @@ export default async function DashboardPage() {
         practisedAt={entries.map((e) => e.created_at)}
         lesson={lesson && { ...lesson, tutorName: tutor?.display_name ?? null }}
         course={(progress?.course as unknown as { id: string; title: string; title_ja: string | null } | null) ?? null}
-        conversation={conversation && { topic: conversation.title ?? conversation.scenario }}
+        conversation={conversation && { topic: conversation.title ?? conversation.scenario, mode: conversation.mode }}
         missions={'data' in missions ? missions.data : []}
         recommendations={'data' in path ? path.data : []}
       />

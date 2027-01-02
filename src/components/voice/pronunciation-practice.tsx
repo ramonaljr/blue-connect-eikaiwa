@@ -5,6 +5,7 @@ import { useVoiceSession } from '@/hooks/use-voice-session'
 import { PronunciationScoreBadge } from './pronunciation-score-badge'
 import { SessionSummary } from './session-summary'
 import { SessionTimer } from './session-timer'
+import { VoiceStatusBanner } from './voice-status-banner'
 import { WaveformVisualizer } from './waveform-visualizer'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -14,9 +15,7 @@ import {
   Volume2,
   SkipForward,
   LogOut,
-  AlertCircle,
 } from 'lucide-react'
-import { createClient } from '@/lib/supabase/client'
 
 type FlowState = 'idle' | 'active' | 'summary'
 
@@ -30,9 +29,6 @@ interface PronunciationPracticeProps {
     tier: string
   }
 }
-
-const VOICE_SERVER_URL =
-  process.env.NEXT_PUBLIC_VOICE_SERVER_URL ?? 'ws://localhost:8080'
 
 // Sample phrases grouped by level
 const PRACTICE_PHRASES: Record<string, string[]> = {
@@ -81,7 +77,7 @@ const PRACTICE_PHRASES: Record<string, string[]> = {
 export function PronunciationPractice({ user }: PronunciationPracticeProps) {
   const [flowState, setFlowState] = useState<FlowState>('idle')
   const [phraseIndex, setPhraseIndex] = useState(0)
-  const voice = useVoiceSession({ serverUrl: VOICE_SERVER_URL })
+  const voice = useVoiceSession()
 
   const maxMinutes = user.tier === 'premium' ? 30 : 15
 
@@ -102,16 +98,8 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
     return flowState
   }, [voice.sessionSummary, flowState])
 
-  const handleStart = useCallback(async () => {
-    const supabase = createClient()
-    const {
-      data: { session },
-    } = await supabase.auth.getSession()
-    const token = session?.access_token
-    if (!token) return
-
-    await voice.connect({
-      token,
+  const handleStart = useCallback(() => {
+    voice.connect({
       mode: 'pronunciation_practice',
       level: user.englishLevel,
       name: user.displayName,
@@ -137,15 +125,17 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
     setPhraseIndex((prev) => prev + 1)
   }, [])
 
-  const handleEndSession = useCallback(() => {
-    voice.endSession()
-  }, [voice])
-
   const handlePracticeAgain = useCallback(() => {
     voice.disconnect()
     setPhraseIndex(0)
     setFlowState('idle')
   }, [voice])
+
+  const handleEndSession = useCallback(() => {
+    // After a lost connection there is no summary to wait for.
+    if (voice.status === 'failed') handlePracticeAgain()
+    else voice.endSession()
+  }, [voice, handlePracticeAgain])
 
   if (effectiveState === 'summary' && voice.sessionSummary) {
     return (
@@ -197,17 +187,7 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
         <SessionTimer maxMinutes={maxMinutes} />
       </div>
 
-      {/* Error banner */}
-      {voice.error && (
-        <div className="flex items-center gap-2 bg-destructive/10 px-4 py-2 text-sm text-destructive">
-          <AlertCircle className="h-4 w-4 shrink-0" />
-          <span>
-            {voice.error === 'WebSocket connection error'
-              ? '接続エラーが発生しました。もう一度お試しください。'
-              : voice.error}
-          </span>
-        </div>
-      )}
+      <VoiceStatusBanner status={voice.status} notice={voice.notice} />
 
       {/* Main area */}
       <div className="flex flex-1 flex-col items-center justify-center gap-8 px-4">
@@ -261,7 +241,7 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
           onClick={
             voice.isRecording ? voice.stopRecording : voice.startRecording
           }
-          disabled={voice.isAISpeaking}
+          disabled={voice.isAISpeaking || voice.status === 'failed'}
         >
           {voice.isRecording ? (
             <MicOff className="h-6 w-6" />

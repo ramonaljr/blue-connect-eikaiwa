@@ -1,32 +1,34 @@
 export class AudioRecorder {
   private mediaRecorder: MediaRecorder | null = null
   private stream: MediaStream | null = null
-  private onDataCallback: ((data: Blob) => void) | null = null
 
-  async start(onData: (data: Blob) => void): Promise<void> {
-    this.onDataCallback = onData
-    this.stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-
-    this.mediaRecorder = new MediaRecorder(this.stream, {
+  /**
+   * Records until stop(), then calls onRecorded once with the whole recording.
+   * It must be one piece: only the first chunk of a WebM recording has the
+   * header, so speech services cannot decode the later chunks by themselves.
+   */
+  async start(onRecorded: (recording: Blob) => void): Promise<void> {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+    const mediaRecorder = new MediaRecorder(stream, {
       mimeType: 'audio/webm;codecs=opus',
+      audioBitsPerSecond: 32_000, // enough for speech
     })
 
-    this.mediaRecorder.ondataavailable = (event) => {
-      if (event.data.size > 0 && this.onDataCallback) {
-        this.onDataCallback(event.data)
-      }
+    mediaRecorder.ondataavailable = (event) => {
+      if (event.data.size > 0) onRecorded(event.data)
     }
 
-    // Record in 250ms chunks for near-real-time
-    this.mediaRecorder.start(250)
+    this.stream = stream
+    this.mediaRecorder = mediaRecorder
+    mediaRecorder.start()
   }
 
   stop(): void {
-    this.mediaRecorder?.stop()
+    // The recording is delivered shortly after this, not before it returns.
+    if (this.mediaRecorder?.state === 'recording') this.mediaRecorder.stop()
     this.stream?.getTracks().forEach((track) => track.stop())
     this.mediaRecorder = null
     this.stream = null
-    this.onDataCallback = null
   }
 
   isRecording(): boolean {

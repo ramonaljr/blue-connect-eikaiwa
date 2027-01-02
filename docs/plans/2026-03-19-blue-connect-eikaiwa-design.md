@@ -9,7 +9,7 @@ Blue Connect Eikaiwa is a SaaS ESL platform targeting Japanese learners who want
 
 ## Architecture
 
-Monolithic Next.js 15 (App Router) application with Supabase as the backend, deployed on Vercel. Real-time AI voice conversations use a WebSocket server (`voice-server/`), planned for Vercel Functions and not deployed yet. Sessions must reconnect when they reach the function duration limit.
+Monolithic Next.js 15 (App Router) application with Supabase as the backend, deployed on Vercel. Real-time AI voice conversations run over a WebSocket served by a Vercel Function in the same app (`src/app/api/voice/route.ts`). Sessions reconnect and continue when they reach the function duration limit.
 
 ### Stack
 
@@ -29,7 +29,7 @@ Monolithic Next.js 15 (App Router) application with Supabase as the backend, dep
 | Video Calls | Daily.co |
 | Payments | Stripe (subscriptions + Connect for payouts) |
 | Email | Resend |
-| Voice Server | Vercel Functions (WebSocket), planned |
+| Voice WebSocket | Vercel Functions, `upgradeWebSocket()` from `@vercel/functions` |
 | Monitoring | Vercel Analytics + Sentry |
 | CI/CD | GitHub Actions → Vercel |
 | i18n | next-intl |
@@ -56,10 +56,10 @@ Monolithic Next.js 15 (App Router) application with Supabase as the backend, dep
     └─────────────────────┘  │  - Daily.co          │
                              └──────────────────────┘
                     ┌──────────────────────┐
-                    │  Vercel (WebSocket)   │
-                    │  Voice conversation   │
-                    │  server for real-time │
-                    │  AI voice sessions    │
+                    │  Vercel Function      │
+                    │  /api/voice           │
+                    │  WebSocket for real-  │
+                    │  time AI voice        │
                     └──────────────────────┘
 ```
 
@@ -134,9 +134,11 @@ Monolithic Next.js 15 (App Router) application with Supabase as the backend, dep
 ### Voice WebSocket Flow
 
 ```
-Client → audio chunk → Voice WS → Deepgram STT → Claude → ElevenLabs TTS → Client
-                                  → Azure Speech → pronunciation score → Client
+Client → recording → /api/voice → Deepgram STT → Claude → ElevenLabs TTS → Client
+                                → Azure Speech → pronunciation score → Client
 ```
+
+Each utterance is sent as one recording when the learner stops speaking. See "Voice WebSocket Route" in `2026-03-19-fully-featured-modules-design.md` for the protocol, authentication and reconnects.
 
 ### Usage Limits
 

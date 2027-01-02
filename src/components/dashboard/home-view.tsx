@@ -21,7 +21,7 @@ export interface HomeViewProps {
   practisedAt: string[]
   lesson: { id: string; scheduled_at: string; duration_minutes: number; tutorName: string | null } | null
   course: { id: string; title: string; title_ja: string | null } | null
-  conversation: { topic: string | null } | null
+  conversation: { topic: string | null; mode?: string | null } | null
   missions: DailyMission[]
   recommendations: LearningRecommendation[]
 }
@@ -59,7 +59,7 @@ export function HomeView(props: HomeViewProps) {
       title: t('next.chatTitle'),
       body: conversation?.topic ? t('next.chatBody', { topic: conversation.topic }) : t('next.chatBodyPlain'),
       cta: t('next.chatCta'),
-      href: '/dashboard/ai-chat',
+      href: !conversation?.mode || conversation.mode === 'text_chat' ? '/dashboard/ai-chat' : '/dashboard/ai-voice',
     },
     first: { title: t('next.firstTitle'), body: t('next.firstBody'), cta: t('next.firstCta'), href: '/dashboard/ai-chat' },
   }[step]!

@@ -395,7 +395,14 @@
     "errors": {
       "connectionFailed": "Connection failed. Please try again.",
       "micPermission": "Please allow microphone access",
-      "sessionExpired": "Session time limit reached"
+      "sessionExpired": "Session time limit reached",
+      "reconnecting": "Reconnecting...",
+      "unauthorized": "Your login has expired. Please log in again.",
+      "plan_required": "AI Voice is available on the Pro plan and above.",
+      "connection_lost": "The connection was lost. End the session and try again.",
+      "turn_failed": "Something went wrong. Please say that again.",
+      "speech_failed": "The audio could not be played. You can read the reply in the transcript.",
+      "no_speech": "We couldn't hear you. Please say that again."
     }
   },
   "progress": {

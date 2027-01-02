@@ -7,6 +7,7 @@ import { WaveformVisualizer } from './waveform-visualizer'
 import { TranscriptPanel } from './transcript-panel'
 import { SessionSummary } from './session-summary'
 import { SessionTimer } from './session-timer'
+import { VoiceStatusBanner } from './voice-status-banner'
 import { Button } from '@/components/ui/button'
 import {
   Mic,
@@ -14,9 +15,7 @@ import {
   Turtle,
   LogOut,
   MessageSquareText,
-  AlertCircle,
 } from 'lucide-react'
-import { createClient } from '@/lib/supabase/client'
 import type { ScenarioKey } from '@/lib/ai/system-prompts'
 import { cn } from '@/lib/utils'
 
@@ -33,34 +32,23 @@ interface ImmersiveRoleplayProps {
   }
 }
 
-const VOICE_SERVER_URL =
-  process.env.NEXT_PUBLIC_VOICE_SERVER_URL ?? 'ws://localhost:8080'
-
 export function ImmersiveRoleplay({ user }: ImmersiveRoleplayProps) {
   const [flowState, setFlowState] = useState<FlowState>('scenario_pick')
   const [currentScenario, setCurrentScenario] = useState<string | null>(null)
   const [showTranscript, setShowTranscript] = useState(false)
 
-  const voice = useVoiceSession({ serverUrl: VOICE_SERVER_URL })
+  const voice = useVoiceSession()
 
   const maxMinutes = user.tier === 'premium' ? 30 : 15
 
   const handleScenarioSelect = useCallback(
-    async (scenarioKey: ScenarioKey | null, customTopic?: string) => {
-      const supabase = createClient()
-      const {
-        data: { session },
-      } = await supabase.auth.getSession()
-      const token = session?.access_token
-      if (!token) return
-
+    (scenarioKey: ScenarioKey | null, customTopic?: string) => {
       const scenario =
         scenarioKey === 'custom' ? customTopic : scenarioKey ?? undefined
 
       setCurrentScenario(scenario ?? null)
 
-      await voice.connect({
-        token,
+      voice.connect({
         mode: 'voice_immersive',
         scenario,
         scenarioKey: scenarioKey ?? undefined,
@@ -75,22 +63,10 @@ export function ImmersiveRoleplay({ user }: ImmersiveRoleplayProps) {
     [voice, user]
   )
 
-  const handleEndSession = useCallback(() => {
-    voice.endSession()
-  }, [voice])
-
-  const handlePracticeAgain = useCallback(async () => {
+  const handlePracticeAgain = useCallback(() => {
     voice.disconnect()
     if (currentScenario) {
-      const supabase = createClient()
-      const {
-        data: { session },
-      } = await supabase.auth.getSession()
-      const token = session?.access_token
-      if (!token) return
-
-      await voice.connect({
-        token,
+      voice.connect({
         mode: 'voice_immersive',
         scenario: currentScenario,
         level: user.englishLevel,
@@ -109,6 +85,12 @@ export function ImmersiveRoleplay({ user }: ImmersiveRoleplayProps) {
     setCurrentScenario(null)
     setFlowState('scenario_pick')
   }, [voice])
+
+  const handleEndSession = useCallback(() => {
+    // After a lost connection there is no summary to wait for.
+    if (voice.status === 'failed') handleTryDifferent()
+    else voice.endSession()
+  }, [voice, handleTryDifferent])
 
   // Derive effective state: if session ended while active, show summary
   const effectiveState = useMemo(() => {
@@ -153,17 +135,7 @@ export function ImmersiveRoleplay({ user }: ImmersiveRoleplayProps) {
         <SessionTimer maxMinutes={maxMinutes} />
       </div>
 
-      {/* Error banner */}
-      {voice.error && (
-        <div className="flex items-center gap-2 bg-destructive/10 px-4 py-2 text-sm text-destructive">
-          <AlertCircle className="h-4 w-4 shrink-0" />
-          <span>
-            {voice.error === 'WebSocket connection error'
-              ? '接続エラーが発生しました。もう一度お試しください。'
-              : voice.error}
-          </span>
-        </div>
-      )}
+      <VoiceStatusBanner status={voice.status} notice={voice.notice} />
 
       {/* Main content */}
       <div className="flex flex-1 overflow-hidden">
@@ -215,7 +187,7 @@ export function ImmersiveRoleplay({ user }: ImmersiveRoleplayProps) {
           onClick={
             voice.isRecording ? voice.stopRecording : voice.startRecording
           }
-          disabled={voice.isAISpeaking}
+          disabled={voice.isAISpeaking || voice.status === 'failed'}
         >
           {voice.isRecording ? (
             <MicOff className="h-6 w-6" />

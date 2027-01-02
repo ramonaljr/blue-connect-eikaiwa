@@ -395,7 +395,14 @@
     "errors": {
       "connectionFailed": "接続に失敗しました。もう一度お試しください。",
       "micPermission": "マイクの使用を許可してください",
-      "sessionExpired": "セッションの制限時間に達しました"
+      "sessionExpired": "セッションの制限時間に達しました",
+      "reconnecting": "再接続しています...",
+      "unauthorized": "ログインの有効期限が切れました。もう一度ログインしてください。",
+      "plan_required": "AI音声機能はProプラン以上でご利用いただけます。",
+      "connection_lost": "接続が切れました。終了してからもう一度お試しください。",
+      "turn_failed": "うまく処理できませんでした。もう一度話してみてください。",
+      "speech_failed": "音声を再生できませんでした。返答は字幕で確認できます。",
+      "no_speech": "聞き取れませんでした。もう一度話してみてください。"
     }
   },
   "progress": {

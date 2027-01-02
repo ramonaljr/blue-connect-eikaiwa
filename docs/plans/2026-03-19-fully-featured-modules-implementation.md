@@ -4,7 +4,7 @@
 
 **Goal:** Implement all 8 learner dashboard modules to full production depth, delivered in 5 feature slices.
 
-**Architecture:** Vertical feature slices building on existing Next.js 15 App Router codebase with Supabase backend. Each slice adds DB migrations, TypeScript types, server actions, API routes, and React components. The voice server (WebSocket) is extended in Slice 2.
+**Architecture:** Vertical feature slices building on existing Next.js 15 App Router codebase with Supabase backend. Each slice adds DB migrations, TypeScript types, server actions, API routes, and React components. Voice AI (WebSocket, `/api/voice`) is part of Slice 2.
 
 **Tech Stack:** Next.js 15, TypeScript, Tailwind CSS, shadcn/ui, Supabase (PostgreSQL + Auth + Realtime + Storage), Stripe, Claude API, Deepgram, ElevenLabs, Azure Speech, Daily.co, Upstash Redis, next-intl, Vitest, framer-motion
 
@@ -904,6 +904,8 @@ git commit -m "feat(slice2): rewrite AI chat page with full layout"
 
 ### Task 2.6: Voice Server Enhancement
 
+> **Superseded (2026-12-31):** voice now runs in the Next.js app as a Vercel Function: `src/app/api/voice/route.ts` and `src/lib/voice/`. See "Voice WebSocket Route" in `2026-03-19-fully-featured-modules-design.md`. The steps below describe the original standalone server.
+
 **Files:**
 - Modify: `voice-server/src/index.ts` — Add JWT auth, session persistence, reconnection
 - Modify: `voice-server/src/voice-pipeline.ts` — Split into separate modules
@@ -978,7 +980,7 @@ git commit -m "feat(slice2): enhance voice server with auth, sessions, modular p
 
 **Step 1: Build audio recorder utility**
 
-Uses `MediaRecorder` API. Records audio in webm format. Sends chunks over WebSocket. Includes VAD (voice activity detection) using simple amplitude threshold.
+Uses `MediaRecorder` API. Records audio in webm format. Delivers each recording whole when it stops, since the server treats one binary message as one utterance.
 
 **Step 2: Build audio player utility**
 
@@ -1932,7 +1934,7 @@ git commit -m "feat(slice5): add goals section and leaderboard"
 
 **Files:**
 - Modify: `src/app/api/ai/chat/route.ts` — Award XP after conversation
-- Modify: `voice-server/src/index.ts` — Award XP after voice session
+- Modify: `src/lib/voice/connection.ts` — Award XP after voice session
 - Modify: `src/lib/actions/exercises.ts` — Award XP after exercise
 - Modify: `src/lib/actions/lesson-review.ts` — Award XP after lesson
 
@@ -1947,7 +1949,7 @@ Each activity type also calls `updateGoalProgress` to increment relevant active 
 **Step 3: Commit**
 
 ```bash
-git add src/app/api/ai/chat/route.ts voice-server/src/index.ts src/lib/actions/exercises.ts src/lib/actions/lesson-review.ts
+git add src/app/api/ai/chat/route.ts src/lib/voice/connection.ts src/lib/actions/exercises.ts src/lib/actions/lesson-review.ts
 git commit -m "feat(slice5): integrate XP and goal tracking across all modules"
 ```
 
