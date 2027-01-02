@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useCallback, useEffect, useTransition } from 'react'
+import { useTranslations } from 'next-intl'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
@@ -26,10 +27,11 @@ function RankIcon({ rank }: { rank: number }) {
   if (rank === 1) return <Crown className="h-5 w-5 text-primary" />
   if (rank === 2) return <Medal className="h-5 w-5 text-muted-foreground" />
   if (rank === 3) return <Medal className="h-5 w-5 text-primary" />
-  return <span className="w-5 text-center text-sm font-semibold text-muted-foreground">{rank}</span>
+  return <span className="w-5 text-center text-sm font-semibold tabular-nums text-muted-foreground">{rank}</span>
 }
 
 export function Leaderboard({ userId, optedIn: initialOptedIn }: LeaderboardProps) {
+  const t = useTranslations('leaderboard')
   const [optedIn, setOptedIn] = useState(initialOptedIn)
   const [rankings, setRankings] = useState<Ranking[]>([])
   const [userRank, setUserRank] = useState(0)
@@ -61,20 +63,20 @@ export function Leaderboard({ userId, optedIn: initialOptedIn }: LeaderboardProp
 
   if (!optedIn) {
     return (
-      <Card>
+      <Card className="border-border bg-card">
         <CardContent className="flex flex-col items-center gap-4 py-8 text-center">
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
             <Trophy className="h-8 w-8 text-primary" />
           </div>
           <div className="space-y-1.5">
-            <h3 className="text-lg font-semibold">ランキングに参加しよう</h3>
+            <h3 className="text-lg font-semibold text-foreground">{t('optIn')}</h3>
             <p className="mx-auto max-w-sm text-sm text-muted-foreground">
-              他の学習者とXPを競い合い、モチベーションを高めましょう。ランキングは毎週月曜日にリセットされます。
+              {t('optInResetHint')}
             </p>
           </div>
           <Button onClick={handleOptIn} disabled={isPending} className="gap-1.5">
             <Zap className="h-4 w-4" />
-            参加する
+            {t('join')}
           </Button>
         </CardContent>
       </Card>
@@ -82,15 +84,15 @@ export function Leaderboard({ userId, optedIn: initialOptedIn }: LeaderboardProp
   }
 
   return (
-    <Card>
+    <Card className="border-border bg-card">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-lg">
+        <CardTitle className="flex items-center gap-2 text-lg text-foreground">
           <Trophy className="h-5 w-5" />
-          今週のランキング
+          {t('thisWeek')}
         </CardTitle>
         {userRank > 0 && (
-          <p className="text-sm text-muted-foreground">
-            あなたの順位: <span className="font-semibold text-foreground">{userRank}位</span>
+          <p className="text-sm text-muted-foreground tabular-nums">
+            {t('yourRank', { rank: userRank })}
           </p>
         )}
       </CardHeader>
@@ -104,7 +106,7 @@ export function Leaderboard({ userId, optedIn: initialOptedIn }: LeaderboardProp
 
         {!isFetching && rankings.length === 0 && (
           <p className="py-8 text-center text-sm text-muted-foreground">
-            今週はまだランキングデータがありません
+            {t('empty')}
           </p>
         )}
 
@@ -131,13 +133,13 @@ export function Leaderboard({ userId, optedIn: initialOptedIn }: LeaderboardProp
 
                 <span
                   className={cn(
-                    'flex-1 truncate text-sm',
+                    'flex-1 truncate text-sm text-foreground',
                     entry.isCurrentUser ? 'font-semibold' : 'font-medium'
                   )}
                 >
                   {entry.displayName}
                   {entry.isCurrentUser && (
-                    <span className="ml-1.5 text-xs text-muted-foreground">(あなた)</span>
+                    <span className="ml-1.5 text-xs text-muted-foreground">{t('you')}</span>
                   )}
                 </span>
 

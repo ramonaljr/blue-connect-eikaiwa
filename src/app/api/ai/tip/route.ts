@@ -1,19 +1,40 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 
-// Static tips by day of week — used as fallback when AI is unavailable
-const STATIC_TIPS = [
-  '毎日少しずつ練習することが上達の秘訣です！',
-  '英語で独り言を言ってみましょう。スピーキング力がアップします！',
-  '好きな英語の歌を聴いて、歌詞を読んでみましょう。',
-  '英語の映画やドラマを字幕なしで観てみましょう。',
-  '新しい単語を覚えたら、すぐに文を作って使ってみましょう。',
-  'AIチャットで今日学んだ表現を使ってみましょう！',
-  '発音は完璧でなくても大丈夫。大切なのは伝えようとする気持ちです。',
-]
+type SupportedLocale = 'ja' | 'en'
 
-function getStaticTip(): string {
-  return STATIC_TIPS[new Date().getDay()]
+// Static tips by day of week — used as fallback when AI is unavailable
+const STATIC_TIPS: Record<SupportedLocale, string[]> = {
+  ja: [
+    '毎日少しずつ練習することが上達の秘訣です！',
+    '英語で独り言を言ってみましょう。スピーキング力がアップします！',
+    '好きな英語の歌を聴いて、歌詞を読んでみましょう。',
+    '英語の映画やドラマを字幕なしで観てみましょう。',
+    '新しい単語を覚えたら、すぐに文を作って使ってみましょう。',
+    'AIチャットで今日学んだ表現を使ってみましょう！',
+    '発音は完璧でなくても大丈夫。大切なのは伝えようとする気持ちです。',
+  ],
+  en: [
+    'Practicing a little every day is the secret to steady progress!',
+    'Try thinking or speaking to yourself in English to build fluency.',
+    'Listen to a favorite English song and read along with the lyrics.',
+    'Watch an English show or movie without subtitles for a quick challenge.',
+    'When you learn a new word, use it in a sentence right away.',
+    'Practice an expression you learned today in AI Chat!',
+    'Your pronunciation does not have to be perfect — communicating is what matters.',
+  ],
+}
+
+function resolveLocale(request: Request): SupportedLocale {
+  const param = new URL(request.url).searchParams.get('locale')
+  if (param === 'en' || param === 'ja') return param
+  const acceptLanguage = request.headers.get('accept-language')?.toLowerCase() ?? ''
+  if (acceptLanguage.startsWith('en')) return 'en'
+  return 'ja'
+}
+
+function getStaticTip(locale: SupportedLocale): string {
+  return STATIC_TIPS[locale][new Date().getDay()]
 }
 
 async function generateAITip(
@@ -22,6 +43,7 @@ async function generateAITip(
   englishLevel: string | null,
   preferredTopics: string[] | string | null,
   streakDays: number | null,
+  locale: SupportedLocale,
 ): Promise<string | null> {
   try {
     // Only attempt AI generation if the API key is configured
@@ -42,7 +64,9 @@ async function generateAITip(
       model: 'claude-haiku-4-5-20251001',
       max_tokens: 256,
       system:
-        'You are an English learning advisor for Japanese learners. Generate a single concise study tip in Japanese (2-3 sentences max). Be encouraging and specific.',
+        locale === 'en'
+          ? 'You are an English learning advisor for Japanese learners. Generate a single concise study tip in English (2-3 sentences max). Be encouraging and specific.'
+          : 'You are an English learning advisor for Japanese learners. Generate a single concise study tip in Japanese (2-3 sentences max). Be encouraging and specific.',
       messages: [
         {
           role: 'user',
@@ -61,7 +85,9 @@ async function generateAITip(
   }
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const locale = resolveLocale(request)
+
   try {
     const supabase = await createClient()
     const {
@@ -100,8 +126,9 @@ export async function GET() {
       user?.english_level ?? null,
       user?.preferred_topics ?? null,
       user?.streak_days ?? null,
+      locale,
     )
-    const tipText = aiTip || getStaticTip()
+    const tipText = aiTip || getStaticTip(locale)
 
     // Cache the tip (non-blocking — don't fail if insert errors)
     await supabase
@@ -119,6 +146,6 @@ export async function GET() {
   } catch (error) {
     console.error('Daily tip error:', error)
     // Always return a tip, even on unexpected errors
-    return NextResponse.json({ tip: getStaticTip() })
+    return NextResponse.json({ tip: getStaticTip(locale) })
   }
 }

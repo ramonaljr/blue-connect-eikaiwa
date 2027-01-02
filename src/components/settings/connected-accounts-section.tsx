@@ -38,7 +38,8 @@ function LineIcon({ className }: { className?: string }) {
   )
 }
 
-export function ConnectedAccountsSection({ user: _user }: { user: User }) {
+export function ConnectedAccountsSection({ user }: { user: User }) {
+  void user
   const t = useTranslations('settingsPage')
   const [providers, setProviders] = useState<ConnectedProvider[]>([])
   const [loading, setLoading] = useState(true)
