@@ -20,7 +20,7 @@ export interface ArticleTile {
 
 export function ArticleTileCard({ article, sizes }: { article: ArticleTile; sizes: string }) {
   return (
-    <Link href={`/blog/${article.slug}`} className="group/tile flex h-full flex-col rounded-[20px] border-2 border-border bg-white p-1 outline-none transition-colors hover:border-primary/50 focus-visible:ring-3 focus-visible:ring-ring">
+    <Link href={`/blog/${article.slug}`} className="group/tile flex h-full flex-col rounded-[20px] border-2 border-border bg-white p-1 outline-none transition-[border-color,transform,box-shadow] duration-250 ease-out hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-[0_10px_28px_rgb(20_24_38/0.08)] focus-visible:ring-3 focus-visible:ring-ring motion-reduce:transition-none">
       <span className="block aspect-[416/300] overflow-hidden rounded-[16px]">
         <Image src={article.cover} alt="" sizes={sizes} className="size-full object-cover transition-transform duration-500 ease-out group-hover/tile:scale-104 motion-reduce:transition-none" />
       </span>

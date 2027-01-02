@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export const arrowClass =
-  'flex size-12 items-center justify-center rounded-full bg-ink text-white outline-none transition-opacity focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-35'
+  'flex size-12 items-center justify-center rounded-full bg-ink text-white outline-none transition-[opacity,transform,background-color] duration-200 ease-out hover:scale-105 active:scale-95 focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-35 disabled:hover:scale-100 motion-reduce:transition-none'
 
 interface CarouselProps {
   label: string
@@ -20,7 +20,7 @@ interface CarouselProps {
 // are not fully in view fade back, like the reference design.
 export function Carousel({ label, previous, next, onDark, itemClassName, items }: CarouselProps) {
   const rail = useRef<HTMLUListElement>(null)
-  const drag = useRef<{ x: number; left: number } | null>(null)
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null)
   const [state, setState] = useState({ progress: 0, size: 0.4, start: true, end: false })
   const [visible, setVisible] = useState<Set<string>>(() => new Set(items.slice(0, 1).map((item) => item.key)))
 
@@ -78,13 +78,31 @@ export function Carousel({ label, previous, next, onDark, itemClassName, items }
         onScroll={measure}
         onPointerDown={(event) => {
           if (event.pointerType !== 'mouse' || (event.target as HTMLElement).closest('a, button')) return
-          drag.current = { x: event.clientX, left: event.currentTarget.scrollLeft }
+          drag.current = { x: event.clientX, left: event.currentTarget.scrollLeft, moved: false }
           event.currentTarget.setPointerCapture(event.pointerId)
         }}
         onPointerMove={(event) => {
-          if (drag.current) event.currentTarget.scrollLeft = drag.current.left - (event.clientX - drag.current.x)
+          if (!drag.current) return
+          const delta = event.clientX - drag.current.x
+          if (Math.abs(delta) > 5) drag.current.moved = true
+          event.currentTarget.scrollLeft = drag.current.left - delta
         }}
-        onPointerUp={() => (drag.current = null)}
+        onClickCapture={(event) => {
+          if (drag.current?.moved) {
+            event.preventDefault()
+            event.stopPropagation()
+            drag.current.moved = false
+          }
+        }}
+        onPointerUp={() => {
+          if (drag.current && !drag.current.moved) drag.current = null
+          else if (drag.current) {
+            const current = drag.current
+            window.setTimeout(() => {
+              if (drag.current === current) drag.current = null
+            }, 0)
+          }
+        }}
         onPointerCancel={() => (drag.current = null)}
         className="site-rail flex cursor-grab snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 py-2 outline-none select-none focus-visible:ring-3 focus-visible:ring-ring active:cursor-grabbing active:snap-none lg:scroll-px-[max(2.5rem,calc((100vw-75rem)/2+2.5rem))] lg:px-[max(2.5rem,calc((100vw-75rem)/2+2.5rem))]"
       >
@@ -105,7 +123,7 @@ export function Carousel({ label, previous, next, onDark, itemClassName, items }
       <div className="site-wrap mt-6 grid grid-cols-[1fr_auto_1fr] items-center">
         <span aria-hidden="true" className={cn('relative col-start-2 h-1.5 w-16 overflow-hidden rounded-full', onDark ? 'bg-white/20' : 'bg-border')}>
           <span
-            className={cn('absolute inset-y-0 rounded-full', onDark ? 'bg-white' : 'bg-primary')}
+            className={cn('absolute inset-y-0 rounded-full transition-[left,width] duration-150 ease-out motion-reduce:transition-none', onDark ? 'bg-white' : 'bg-primary')}
             style={{ width: `${state.size * 100}%`, left: `${state.progress * (1 - state.size) * 100}%` }}
           />
         </span>

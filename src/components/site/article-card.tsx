@@ -10,7 +10,7 @@ export function ArticleCard({ article, heading: Heading = 'h3', className }: { a
   return (
     <Link
       href={`/blog/${article.slug}`}
-      className={cn('group/pill flex h-full min-h-80 flex-col rounded-[20px] bg-secondary p-6 outline-none transition-colors hover:bg-[#dfe8fa] focus-visible:ring-3 focus-visible:ring-ring lg:min-h-115 lg:p-7', className)}
+      className={cn('group/pill flex h-full min-h-80 flex-col rounded-[20px] bg-secondary p-6 outline-none transition-[background-color,transform,box-shadow] duration-250 ease-out hover:-translate-y-0.5 hover:bg-[#dfe8fa] hover:shadow-[0_10px_28px_rgb(20_24_38/0.08)] focus-visible:ring-3 focus-visible:ring-ring motion-reduce:transition-none lg:min-h-115 lg:p-7', className)}
     >
       <Heading className="type-h3 lg:text-[1.625rem]">{articleText(article, locale).title}</Heading>
       <p className="mt-3 text-sm text-muted-foreground">{articleText(article, locale).summary}</p>

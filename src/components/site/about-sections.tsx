@@ -114,7 +114,7 @@ export function AboutHow() {
           <ol className="flex flex-col gap-4 border-l-2 border-primary/25 pl-5 sm:mx-auto sm:max-w-110 lg:static lg:mx-0 lg:block lg:max-w-none lg:border-0 lg:pl-0">
             {orbit.map(({ n, art, place }, index) => (
               <li key={n} className={cn('lg:absolute lg:w-68', place)}>
-                <Pop inView amount={0.4} from={{ opacity: 0, scale: 0.7, y: 40 }} delay={index * 0.08} className="rounded-[20px] border-2 border-primary/50 bg-white p-5 shadow-[0_8px_30px_rgb(20_40_100/0.08)]">
+                <Pop inView amount={0.2} from={{ opacity: 0, scale: 0.7, y: 40 }} delay={index * 0.08} className="rounded-[20px] border-2 border-primary/50 bg-white p-5 shadow-[0_8px_30px_rgb(20_40_100/0.08)]">
                   <Image src={art} alt="" sizes="100px" className="size-25" />
                   <h3 className="type-card mt-2">{t(`items.${n}.title`)}</h3>
                   <p className="mt-1.5 text-sm text-muted-foreground">{t(`items.${n}.body`)}</p>
@@ -191,7 +191,7 @@ export function AboutGallery() {
         <ul className="grid gap-x-12 gap-y-10 md:grid-cols-[1.4fr_1fr]">
           {gallery.map(({ n, photo, tilt, place, frame }) => (
             <li key={n} className={place}>
-              <Pop inView amount={0.3} from={{ opacity: 0, y: 70, rotate: 0 }} rotate={tilt} duration={1.4}>
+              <Pop inView amount={0.2} from={{ opacity: 0, y: 70, rotate: 0 }} rotate={tilt} duration={1.4}>
                 <Image src={photo} alt={t(`items.${n}.photo`)} sizes="(min-width: 768px) 640px, 92vw" className={cn('w-full rounded-[20px] border-[6px] border-white object-cover', frame)} />
                 <p className="mt-3 px-2 text-sm">{t(`items.${n}.caption`)}</p>
               </Pop>

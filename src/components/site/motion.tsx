@@ -24,7 +24,7 @@ interface PopProps {
 }
 
 // One spring entrance: from a small offset, scale or tilt to its resting place.
-export function Pop({ from, rotate = 0, duration = 1.2, bounce = 0.3, delay = 0, inView, amount = 0.5, className, children }: PopProps) {
+export function Pop({ from, rotate = 0, duration = 1.2, bounce = 0.3, delay = 0, inView, amount = 0.2, className, children }: PopProps) {
   const rest = { opacity: 1, x: 0, y: 0, scale: 1, rotate }
   const play = inView ? { whileInView: rest, viewport: { once: true, amount } } : { animate: rest }
   return (
@@ -59,10 +59,11 @@ export function RisingPanel({ delay = 0, className, style }: { delay?: number; c
   const ref = useRef<HTMLDivElement>(null)
   const still = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
-  const progress = useSpring(useTransform(scrollYProgress, [delay, 1], [0, 1]), { stiffness: 214, damping: 62 })
-  const y = useTransform(progress, [0, 1], [500, 0])
-  const scale = useTransform(progress, [0, 1], [0.5, 1])
-  const opacity = useTransform(progress, [0, 1], [0.5, 1])
+  const start = Math.min(0.4, Math.max(0, delay))
+  const progress = useSpring(useTransform(scrollYProgress, [start, 1], [0, 1]), { stiffness: 200, damping: 42 })
+  const y = useTransform(progress, [0, 1], [360, 0])
+  const scale = useTransform(progress, [0, 1], [0.6, 1])
+  const opacity = useTransform(progress, [0, 1], [0.65, 1])
   return (
     <div ref={ref} aria-hidden="true" className="site-rising absolute inset-0 -z-10">
       <motion.div style={{ ...style, ...(still ? {} : { y, scale, opacity }) }} className={cn('size-full', className)} />
