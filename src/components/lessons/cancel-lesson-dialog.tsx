@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition, useMemo } from 'react'
+import { useState, useTransition } from 'react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
 import {
@@ -14,6 +14,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { cancelLesson } from '@/lib/actions/lessons'
+import { isFreeCancellation } from '@/lib/cancellation'
 
 interface CancelLessonDialogProps {
   lessonId: string
@@ -35,11 +36,7 @@ export function CancelLessonDialog({
   const router = useRouter()
 
   const [mountTime] = useState(() => Date.now())
-  const hoursUntil = useMemo(() => {
-    return (new Date(scheduledAt).getTime() - mountTime) / (1000 * 60 * 60)
-  }, [scheduledAt, mountTime])
-
-  const refund = hoursUntil >= 24 ? 'full' : hoursUntil >= 2 ? 'half' : 'none'
+  const refund = isFreeCancellation(scheduledAt, mountTime) ? 'full' : 'none'
 
   function handleCancel() {
     setError(null)

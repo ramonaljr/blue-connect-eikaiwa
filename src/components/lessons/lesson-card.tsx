@@ -79,7 +79,7 @@ export function LessonCard({ lesson, variant }: { lesson: LessonItem; variant: '
           </p>
           {variant === 'canceled' && (
             <p className="mt-1 text-[0.9375rem] text-muted-foreground">
-              {t(lesson.credit_refund_amount === 1 ? 'refundFull' : lesson.credit_refund_amount === 0.5 ? 'refundHalf' : 'refundNone')}
+              {t(lesson.credit_refund_amount === 1 ? 'refundFull' : 'refundNone')}
               {lesson.cancellation_reason && <span className="ml-4">{t('reason', { reason: lesson.cancellation_reason })}</span>}
             </p>
           )}
