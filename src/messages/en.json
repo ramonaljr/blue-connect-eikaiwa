@@ -2484,5 +2484,207 @@
       "play": "Play video",
       "pause": "Pause video"
     }
+  },
+  "lessonRoom": {
+    "common": {
+      "tutor": "Tutor",
+      "user": "User",
+      "minutes": "{count} min"
+    },
+    "status": {
+      "completed": "Completed",
+      "scheduled": "Scheduled",
+      "canceled": "Cancelled",
+      "in_progress": "In progress"
+    },
+    "detail": {
+      "title": "Lesson",
+      "meta": "{date} ({duration} min)"
+    },
+    "room": {
+      "startRecording": "Start recording",
+      "stopRecording": "Stop recording",
+      "leave": "Leave lesson",
+      "tabs": {
+        "chat": "Chat",
+        "notes": "Notes",
+        "phrases": "Phrases"
+      }
+    },
+    "preJoin": {
+      "mediaError": "Could not access camera or microphone. Please check your browser permissions.",
+      "lessonInfo": "Lesson details",
+      "tutorLabel": "Tutor:",
+      "timeLabel": "Time:",
+      "prepNotes": "Preparation notes",
+      "deviceCheck": "Camera & microphone check",
+      "camera": "Camera",
+      "mic": "Microphone",
+      "cameraFallback": "Camera {id}",
+      "micFallback": "Microphone {id}",
+      "join": "Join lesson",
+      "joining": "Joining..."
+    },
+    "chat": {
+      "empty": "No messages yet",
+      "placeholder": "Type a message...",
+      "send": "Send message"
+    },
+    "notes": {
+      "title": "Shared notes",
+      "remoteEditing": "Another participant is editing...",
+      "placeholder": "Write your notes here..."
+    },
+    "phrases": {
+      "copied": "Copied",
+      "categories": {
+        "greetings": {
+          "label": "Greetings",
+          "items": [
+            {
+              "en": "Nice to meet you",
+              "hint": "First-time introduction"
+            },
+            {
+              "en": "How are you?",
+              "hint": "Friendly check-in"
+            },
+            {
+              "en": "I'm doing well, thanks",
+              "hint": "Natural reply"
+            }
+          ]
+        },
+        "asking_help": {
+          "label": "Asking for help",
+          "items": [
+            {
+              "en": "Could you repeat that?",
+              "hint": "Ask to hear it again"
+            },
+            {
+              "en": "What does ... mean?",
+              "hint": "Ask for a definition"
+            },
+            {
+              "en": "Could you speak more slowly?",
+              "hint": "Ask to slow down"
+            },
+            {
+              "en": "How do you spell that?",
+              "hint": "Ask for the spelling"
+            }
+          ]
+        },
+        "confirmation": {
+          "label": "Checking understanding",
+          "items": [
+            {
+              "en": "I understand",
+              "hint": "Confirm clearly"
+            },
+            {
+              "en": "I see",
+              "hint": "Show you follow"
+            },
+            {
+              "en": "That makes sense",
+              "hint": "Confirm the logic"
+            }
+          ]
+        },
+        "farewell": {
+          "label": "Closing",
+          "items": [
+            {
+              "en": "Thank you for the lesson",
+              "hint": "Thank your tutor"
+            },
+            {
+              "en": "I learned a lot today",
+              "hint": "Share positive feedback"
+            },
+            {
+              "en": "See you next time",
+              "hint": "Friendly goodbye"
+            }
+          ]
+        }
+      }
+    },
+    "preparation": {
+      "title": "Lesson preparation",
+      "saving": "Saving...",
+      "saved": "Saved",
+      "saveError": "Failed to save preparation notes",
+      "topicsLabel": "Topics to discuss",
+      "topicsPlaceholder": "Write topics you would like to discuss during the lesson...",
+      "vocabLabel": "Vocabulary to practice",
+      "vocabPlaceholder": "Add a word...",
+      "add": "Add",
+      "remove": "Remove",
+      "goalsLabel": "Lesson goals",
+      "customGoalPlaceholder": "Add another goal...",
+      "predefinedGoals": [
+        "Improve pronunciation",
+        "Practice conversation",
+        "Review grammar",
+        "Build listening skills",
+        "Practice business English"
+      ]
+    },
+    "review": {
+      "title": "Lesson review",
+      "overallRating": "Overall rating *",
+      "categoryRating": "Category ratings",
+      "categories": {
+        "communication": "Communication",
+        "patience": "Patience",
+        "expertise": "Expertise",
+        "value": "Value"
+      },
+      "writtenLabel": "Write a review (optional)",
+      "writtenPlaceholder": "Share what went well or helpful feedback for the tutor...",
+      "reflectionLabel": "What you learned today",
+      "reflectionPlaceholder": "Reflect on key takeaways from today's lesson...",
+      "submit": "Submit review",
+      "submitting": "Submitting...",
+      "submitSuccess": "Review submitted"
+    },
+    "summary": {
+      "downloadTitle": "Lesson summary - {date}",
+      "downloadTutor": "Tutor: {name}",
+      "downloadDuration": "Duration: {minutes} min",
+      "downloadRating": "Rating: {stars}",
+      "aiSummary": "AI summary",
+      "sharedNotes": "Shared notes",
+      "lessonPrep": "Lesson preparation",
+      "prepTopics": "Topics",
+      "prepTopicsSection": "Lesson preparation: Topics",
+      "prepVocab": "Vocabulary",
+      "prepVocabSection": "Lesson preparation: Vocabulary",
+      "prepGoals": "Goals",
+      "prepGoalsSection": "Lesson preparation: Goals",
+      "tutorNotes": "Tutor notes",
+      "yourReview": "Your review",
+      "reviewSubmitted": "Thank you! Your review has been submitted.",
+      "rebook": "Book this tutor again",
+      "download": "Download notes"
+    },
+    "exercises": {
+      "title": "Lesson review ({current}/{total})",
+      "loading": "Preparing review exercises...",
+      "completeTitle": "Review complete!",
+      "completeBody": "You reinforced what you learned in this lesson.",
+      "correct": "Correct!",
+      "incorrect": "Not quite",
+      "next": "Next"
+    },
+    "recording": {
+      "title": "Lesson recording",
+      "unsupported": "Your browser does not support video playback.",
+      "caption": "Lesson with {tutor} — {date}",
+      "download": "Download"
+    }
   }
 }

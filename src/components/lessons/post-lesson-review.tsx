@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
@@ -14,12 +15,7 @@ interface PostLessonReviewProps {
   onSubmitted: () => void
 }
 
-const CATEGORIES = [
-  { key: 'communication', label: 'コミュニケーション' },
-  { key: 'patience', label: '忍耐力' },
-  { key: 'expertise', label: '専門知識' },
-  { key: 'value', label: 'コストパフォーマンス' },
-] as const
+const CATEGORY_KEYS = ['communication', 'patience', 'expertise', 'value'] as const
 
 function StarRating({
   value,
@@ -61,6 +57,7 @@ function StarRating({
 }
 
 export function PostLessonReview({ lessonId, onSubmitted }: PostLessonReviewProps) {
+  const t = useTranslations('lessonRoom.review')
   const [rating, setRating] = useState(0)
   const [categories, setCategories] = useState<Record<string, number>>({
     communication: 0,
@@ -97,34 +94,34 @@ export function PostLessonReview({ lessonId, onSubmitted }: PostLessonReviewProp
     if (result.error) {
       toast.error(result.error)
     } else {
-      toast.success('レビューを送信しました')
+      toast.success(t('submitSuccess'))
       onSubmitted()
     }
   }
 
   return (
-    <Card>
+    <Card className="border-border bg-card">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 text-foreground">
           <Star className="h-5 w-5" />
-          レッスンレビュー
+          {t('title')}
         </CardTitle>
       </CardHeader>
 
       <CardContent className="space-y-6">
         {/* Overall Rating */}
         <div className="space-y-2">
-          <Label>総合評価 *</Label>
+          <Label>{t('overallRating')}</Label>
           <StarRating value={rating} onChange={setRating} size="md" />
         </div>
 
         {/* Category Ratings */}
         <div className="space-y-3">
-          <Label>カテゴリ別評価</Label>
+          <Label>{t('categoryRating')}</Label>
           <div className="grid gap-3 sm:grid-cols-2">
-            {CATEGORIES.map(({ key, label }) => (
-              <div key={key} className="flex items-center justify-between gap-2 rounded-lg border p-3">
-                <span className="text-sm">{label}</span>
+            {CATEGORY_KEYS.map((key) => (
+              <div key={key} className="flex items-center justify-between gap-2 rounded-lg border border-border p-3">
+                <span className="text-sm text-foreground">{t(`categories.${key}`)}</span>
                 <StarRating
                   value={categories[key]}
                   onChange={(v) => setCategoryRating(key, v)}
@@ -137,22 +134,22 @@ export function PostLessonReview({ lessonId, onSubmitted }: PostLessonReviewProp
 
         {/* Written Review */}
         <div className="space-y-2">
-          <Label>レビューを書く（任意）</Label>
+          <Label>{t('writtenLabel')}</Label>
           <Textarea
             value={review}
             onChange={(e) => setReview(e.target.value)}
-            placeholder="講師の良かった点やアドバイスを共有してください..."
+            placeholder={t('writtenPlaceholder')}
             rows={3}
           />
         </div>
 
         {/* Reflection */}
         <div className="space-y-2">
-          <Label>今日学んだこと</Label>
+          <Label>{t('reflectionLabel')}</Label>
           <Textarea
             value={reflection}
             onChange={(e) => setReflection(e.target.value)}
-            placeholder="今日のレッスンで学んだことを振り返りましょう..."
+            placeholder={t('reflectionPlaceholder')}
             rows={3}
           />
         </div>
@@ -163,7 +160,7 @@ export function PostLessonReview({ lessonId, onSubmitted }: PostLessonReviewProp
           disabled={rating === 0 || submitting}
           className="w-full"
         >
-          {submitting ? '送信中...' : 'レビューを送信'}
+          {submitting ? t('submitting') : t('submit')}
         </Button>
       </CardContent>
     </Card>

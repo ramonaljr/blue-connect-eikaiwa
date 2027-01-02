@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useFormatter, useTranslations } from 'next-intl'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -22,6 +23,8 @@ interface LessonChatProps {
 }
 
 export function LessonChat({ lessonId, userId, userName }: LessonChatProps) {
+  const t = useTranslations('lessonRoom.chat')
+  const format = useFormatter()
   const [messages, setMessages] = useState<LessonChat[]>([])
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
@@ -87,7 +90,7 @@ export function LessonChat({ lessonId, userId, userName }: LessonChatProps) {
   }
 
   function formatTime(dateStr: string) {
-    return new Date(dateStr).toLocaleTimeString('ja-JP', {
+    return format.dateTime(new Date(dateStr), {
       hour: '2-digit',
       minute: '2-digit',
     })
@@ -99,7 +102,7 @@ export function LessonChat({ lessonId, userId, userName }: LessonChatProps) {
       <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto p-3">
         {messages.length === 0 && (
           <p className="py-8 text-center text-sm text-muted-foreground">
-            メッセージはまだありません
+            {t('empty')}
           </p>
         )}
         {messages.map((msg) => (
@@ -114,12 +117,12 @@ export function LessonChat({ lessonId, userId, userName }: LessonChatProps) {
               className={`max-w-[85%] rounded-lg px-3 py-2 text-sm ${
                 msg.user_id === userId
                   ? 'bg-primary text-primary-foreground'
-                  : 'bg-muted'
+                  : 'bg-muted text-foreground'
               }`}
             >
               {msg.message}
             </div>
-            <span className="mt-0.5 text-[10px] text-muted-foreground">
+            <span className="mt-0.5 text-[10px] text-muted-foreground tabular-nums">
               {formatTime(msg.created_at)}
             </span>
           </div>
@@ -129,15 +132,15 @@ export function LessonChat({ lessonId, userId, userName }: LessonChatProps) {
       {/* Input */}
       <form
         onSubmit={sendMessage}
-        className="flex items-center gap-2 border-t p-3"
+        className="flex items-center gap-2 border-t border-border p-3"
       >
         <Input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="メッセージを入力..."
+          placeholder={t('placeholder')}
           className="flex-1"
         />
-        <Button type="submit" size="sm" disabled={!input.trim() || sending}>
+        <Button type="submit" size="sm" aria-label={t('send')} disabled={!input.trim() || sending}>
           <Send className="h-4 w-4" />
         </Button>
       </form>
