@@ -1,20 +1,12 @@
 'use client'
 
 import { useState, useMemo, useEffect, useRef } from 'react'
+import { ChevronDown, CircleCheck, CircleX } from 'lucide-react'
+import { useLocale, useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import {
-  CheckCircle,
-  XCircle,
-  ChevronDown,
-  ChevronUp,
-  Trophy,
-  RotateCcw,
-  PartyPopper,
-} from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { CourseExercise } from '@/lib/types/database'
+import { exerciseText, formatTime } from './exercises/exercise-parts'
 
 interface AssessmentResultsProps {
   scores: number[]
@@ -38,6 +30,9 @@ export function AssessmentResults({
   onComplete,
   courseId,
 }: AssessmentResultsProps) {
+  const t = useTranslations('courseTest')
+  const tSkills = useTranslations('skills')
+  const locale = useLocale()
   const [showDetails, setShowDetails] = useState(false)
 
   const averageScore = useMemo(() => {
@@ -86,163 +81,75 @@ export function AssessmentResults({
     }
   }, [passed, courseId])
 
-  function formatTime(seconds: number) {
-    const m = Math.floor(seconds / 60)
-    const s = seconds % 60
-    return `${m}:${s.toString().padStart(2, '0')}`
-  }
+  const skillName = (area: string) => (tSkills.has(area) ? tSkills(area) : area === 'general' ? t('general') : area)
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      {/* Score card */}
-      <Card>
-        <CardHeader className="text-center">
-          {passed ? (
-            <div className="flex flex-col items-center gap-2">
-              <PartyPopper className="h-12 w-12 text-primary" />
-              <Badge className="bg-success text-lg px-4 py-1">合格!</Badge>
-            </div>
-          ) : (
-            <div className="flex flex-col items-center gap-2">
-              <XCircle className="h-12 w-12 text-destructive" />
-              <Badge variant="destructive" className="text-lg px-4 py-1">
-                不合格
-              </Badge>
-            </div>
-          )}
-        </CardHeader>
-        <CardContent className="space-y-6">
-          {/* Overall score */}
-          <div className="text-center">
-            <span
-              className={cn(
-                'text-6xl font-bold tabular-nums',
-                averageScore >= passingScore
-                  ? 'text-success '
-                  : 'text-destructive '
-              )}
-            >
-              {averageScore}%
-            </span>
-            <p className="mt-1 text-sm text-muted-foreground">
-              合格基準: {passingScore}%
-            </p>
-          </div>
+    <div className="mx-auto max-w-3xl">
+      <section className="rounded-[2rem] bg-ink p-6 text-ink-foreground md:p-10">
+        <h2 className="text-2xl font-bold md:text-3xl">{passed ? t('passed') : t('failed')}</h2>
+        <p className="mt-6 text-6xl font-bold tabular-nums">{averageScore}%</p>
+        <p className="mt-2 text-base text-ink-muted">
+          {t('passMark', { score: passingScore })} ・ {t('time')} {formatTime(timeTaken)}
+        </p>
+        <Button
+          size="xl"
+          className="mt-8 bg-ink-foreground text-ink hover:bg-ink-foreground/90"
+          onClick={passed ? onComplete : onRetake}
+          disabled={!passed && cooldownActive}
+        >
+          {passed ? t('finish') : t('retake')}
+        </Button>
+        {!passed && cooldownActive && <p className="mt-3 text-base text-ink-muted">{t('cooldown')}</p>}
+      </section>
 
-          {/* Time taken */}
-          <div className="text-center text-sm text-muted-foreground">
-            所要時間: {formatTime(timeTaken)}
-          </div>
+      <section className="mt-10">
+        <h3 className="text-xl font-bold">{t('bySkill')}</h3>
+        <dl className="mt-4 space-y-4">
+          {skillBreakdown.map(({ area, average }) => (
+            <div key={area} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 text-base">
+              <dt>{skillName(area)}</dt>
+              <dd className="font-semibold tabular-nums">{average}%</dd>
+              <div aria-hidden className="col-span-2 h-2 overflow-hidden rounded-full bg-secondary">
+                <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, average)}%` }} />
+              </div>
+            </div>
+          ))}
+        </dl>
+      </section>
 
-          {/* Skill area breakdown */}
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold">スキル別スコア</h3>
-            {skillBreakdown.map(({ area, average }) => (
-              <div key={area} className="space-y-1">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="capitalize">{area}</span>
-                  <span
-                    className={cn(
-                      'font-medium tabular-nums',
-                      average >= passingScore
-                        ? 'text-success '
-                        : 'text-destructive '
-                    )}
-                  >
-                    {average}%
-                  </span>
-                </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
-                  <div
-                    className={cn(
-                      'h-full rounded-full transition-all duration-500',
-                      average >= passingScore ? 'bg-success' : 'bg-destructive'
-                    )}
-                    style={{ width: `${Math.min(100, average)}%` }}
+      <section className="mt-10 border-y border-border">
+        <h3>
+          <button
+            type="button"
+            onClick={() => setShowDetails(!showDetails)}
+            aria-expanded={showDetails}
+            className="flex min-h-14 w-full items-center justify-between gap-4 rounded-lg text-left text-lg font-bold outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            {t('byQuestion')}
+            <ChevronDown className={cn('size-5 text-muted-foreground', showDetails && 'rotate-180')} aria-hidden />
+          </button>
+        </h3>
+        {showDetails && (
+          <ol className="divide-y divide-border border-t border-border">
+            {exercises.map((ex, i) => {
+              const score = scores[i] ?? 0
+              const Icon = score >= passingScore ? CircleCheck : CircleX
+              return (
+                <li key={ex.id} className="flex items-start gap-3 py-3 text-base">
+                  <Icon
+                    className={cn('mt-0.5 size-5 shrink-0', score >= passingScore ? 'text-success' : 'text-destructive')}
+                    aria-hidden
                   />
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Per-exercise details (collapsible) */}
-          <div>
-            <button
-              onClick={() => setShowDetails(!showDetails)}
-              className="flex w-full items-center justify-between rounded-lg border p-3 text-sm hover:bg-muted transition-colors"
-            >
-              <span className="font-medium">問題別の結果</span>
-              {showDetails ? (
-                <ChevronUp className="h-4 w-4" />
-              ) : (
-                <ChevronDown className="h-4 w-4" />
-              )}
-            </button>
-            {showDetails && (
-              <div className="mt-2 space-y-2">
-                {exercises.map((ex, i) => {
-                  const score = scores[i] ?? 0
-                  const isPass = score >= passingScore
-                  return (
-                    <div
-                      key={ex.id}
-                      className="flex items-center justify-between rounded-lg border px-3 py-2 text-sm"
-                    >
-                      <div className="flex items-center gap-2">
-                        {isPass ? (
-                          <CheckCircle className="h-4 w-4 text-success" />
-                        ) : (
-                          <XCircle className="h-4 w-4 text-destructive" />
-                        )}
-                        <span className="truncate max-w-[300px]">
-                          {i + 1}. {ex.question_ja || ex.question}
-                        </span>
-                      </div>
-                      <span
-                        className={cn(
-                          'font-medium tabular-nums',
-                          isPass
-                            ? 'text-success '
-                            : 'text-destructive '
-                        )}
-                      >
-                        {score}%
-                      </span>
-                    </div>
-                  )
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Actions */}
-          <div className="flex flex-col gap-3">
-            {passed ? (
-              <Button onClick={onComplete} size="lg" className="w-full">
-                <Trophy className="mr-2 h-5 w-5" />
-                コースを完了する
-              </Button>
-            ) : (
-              <div className="space-y-2">
-                <Button
-                  onClick={onRetake}
-                  size="lg"
-                  className="w-full"
-                  disabled={cooldownActive}
-                >
-                  <RotateCcw className="mr-2 h-5 w-5" />
-                  再挑戦
-                </Button>
-                {cooldownActive && (
-                  <p className="text-center text-sm text-muted-foreground">
-                    24時間後に再挑戦できます
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
-        </CardContent>
-      </Card>
+                  <span className="min-w-0 flex-1">
+                    {i + 1}. {exerciseText(ex, locale).question}
+                  </span>
+                  <span className="font-semibold tabular-nums">{score}%</span>
+                </li>
+              )
+            })}
+          </ol>
+        )}
+      </section>
     </div>
   )
 }

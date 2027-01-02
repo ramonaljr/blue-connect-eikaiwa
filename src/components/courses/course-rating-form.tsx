@@ -1,32 +1,31 @@
 'use client'
 
 import { useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Textarea } from '@/components/ui/textarea'
 import { Star } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { toast } from 'sonner'
+import { useTranslations } from 'next-intl'
+import { Button } from '@/components/ui/button'
+import { Textarea } from '@/components/ui/textarea'
 import { submitCourseRating } from '@/lib/actions/exercises'
+import { cn } from '@/lib/utils'
 
 interface CourseRatingFormProps {
   courseId: string
 }
 
 export function CourseRatingForm({ courseId }: CourseRatingFormProps) {
+  const t = useTranslations('courseTest')
   const [rating, setRating] = useState(0)
   const [hoveredRating, setHoveredRating] = useState(0)
   const [review, setReview] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   async function handleSubmit() {
-    if (rating === 0) {
-      toast.error('評価を選択してください')
-      return
-    }
+    if (rating === 0) return
 
     setSubmitting(true)
+    setFailed(false)
     const result = await submitCourseRating({
       courseId,
       rating,
@@ -34,9 +33,8 @@ export function CourseRatingForm({ courseId }: CourseRatingFormProps) {
     })
 
     if (result.error) {
-      toast.error('送信に失敗しました')
+      setFailed(true)
     } else {
-      toast.success('評価を送信しました')
       setSubmitted(true)
     }
     setSubmitting(false)
@@ -44,78 +42,57 @@ export function CourseRatingForm({ courseId }: CourseRatingFormProps) {
 
   if (submitted) {
     return (
-      <Card className="mx-auto max-w-lg">
-        <CardContent className="py-8 text-center">
-          <Star className="mx-auto h-10 w-10 fill-primary text-primary" />
-          <p className="mt-3 text-lg font-medium">
-            ありがとうございます!
-          </p>
-          <p className="text-sm text-muted-foreground">
-            評価が送信されました
-          </p>
-        </CardContent>
-      </Card>
+      <div role="status" className="rounded-[2rem] bg-secondary px-6 py-10 md:px-10">
+        <p className="text-xl font-bold">{t('thanks')}</p>
+        <p className="mt-2 text-base text-muted-foreground">{t('thanksBody')}</p>
+      </div>
     )
   }
 
   const displayRating = hoveredRating || rating
 
   return (
-    <Card className="mx-auto max-w-lg">
-      <CardHeader className="text-center">
-        <h3 className="text-lg font-semibold">このコースを評価してください</h3>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        {/* Star rating */}
-        <div className="flex items-center justify-center gap-1">
-          {[1, 2, 3, 4, 5].map((star) => (
-            <button
-              key={star}
-              type="button"
-              onClick={() => setRating(star)}
-              onMouseEnter={() => setHoveredRating(star)}
-              onMouseLeave={() => setHoveredRating(0)}
-              className="rounded-md p-1 transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-primary"
-            >
-              <Star
-                className={cn(
-                  'h-8 w-8 transition-colors',
-                  star <= displayRating
-                    ? 'fill-primary text-primary'
-                    : 'text-muted-foreground'
-                )}
-              />
-            </button>
-          ))}
-        </div>
-
-        {/* Review textarea */}
-        <div className="space-y-2">
-          <label
-            htmlFor="review"
-            className="text-sm font-medium text-muted-foreground"
+    <section className="rounded-[2rem] border border-border bg-card p-5 md:p-9">
+      <h3 className="text-xl font-bold md:text-2xl">{t('rate')}</h3>
+      <div className="mt-4 -ml-2 flex">
+        {[1, 2, 3, 4, 5].map((star) => (
+          <button
+            key={star}
+            type="button"
+            onClick={() => setRating(star)}
+            onMouseEnter={() => setHoveredRating(star)}
+            onMouseLeave={() => setHoveredRating(0)}
+            aria-label={t('stars', { count: star })}
+            aria-pressed={rating === star}
+            className="grid size-12 place-items-center rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            レビューを書く（任意）
-          </label>
-          <Textarea
-            id="review"
-            value={review}
-            onChange={(e) => setReview(e.target.value)}
-            placeholder="このコースについてのご感想をお聞かせください..."
-            rows={4}
-          />
-        </div>
+            <Star
+              className={cn('size-8', star <= displayRating ? 'fill-primary text-primary' : 'text-muted-foreground')}
+              aria-hidden
+            />
+          </button>
+        ))}
+      </div>
 
-        {/* Submit button */}
-        <Button
-          onClick={handleSubmit}
-          disabled={rating === 0 || submitting}
-          className="w-full"
-          size="lg"
-        >
-          {submitting ? '送信中...' : '送信'}
-        </Button>
-      </CardContent>
-    </Card>
+      <label htmlFor="review" className="mt-6 block text-base font-medium">
+        {t('review')}
+      </label>
+      <Textarea
+        id="review"
+        value={review}
+        onChange={(e) => setReview(e.target.value)}
+        placeholder={t('reviewPlaceholder')}
+        rows={4}
+        className="mt-2 min-h-28 rounded-2xl px-4 py-3 text-base md:text-base"
+      />
+      {failed && (
+        <p role="alert" className="mt-4 rounded-2xl bg-destructive/10 px-4 py-3 text-base text-destructive">
+          {t('sendFailed')}
+        </p>
+      )}
+      <Button size="xl" className="mt-6" onClick={handleSubmit} disabled={rating === 0 || submitting}>
+        {submitting ? t('sending') : t('send')}
+      </Button>
+    </section>
   )
 }

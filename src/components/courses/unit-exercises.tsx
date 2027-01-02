@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { ExerciseRenderer } from '@/components/courses/exercise-renderer'
 import type { CourseExercise } from '@/lib/types/database'
 
@@ -9,22 +10,24 @@ interface UnitExercisesProps {
 }
 
 export function UnitExercises({ exercises, locale }: UnitExercisesProps) {
+  const t = useTranslations('unitPage')
+
   return (
-    <div className="space-y-6">
-      <h2 className="text-xl font-semibold">練習問題</h2>
-      <div className="text-sm text-muted-foreground">
-        {exercises.length}問
+    <section className="space-y-5">
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className="text-xl font-bold">{t('exercises')}</h2>
+        <p className="text-base text-muted-foreground">{t('count', { count: exercises.length })}</p>
       </div>
       {exercises.map((exercise) => (
         <ExerciseRenderer
           key={exercise.id}
           exercise={exercise}
           locale={locale}
-          onComplete={(score) => {
+          onComplete={() => {
             // Score tracking handled by exercise components via server actions
           }}
         />
       ))}
-    </div>
+    </section>
   )
 }

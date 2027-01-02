@@ -1,11 +1,11 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Card, CardContent } from '@/components/ui/card'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Timer, CheckCircle } from 'lucide-react'
+import { Progress } from '@/components/ui/progress'
 import { ExerciseRenderer } from './exercise-renderer'
+import { formatTime } from './exercises/exercise-parts'
 import type { CourseExercise } from '@/lib/types/database'
 
 interface TestPrepModeProps {
@@ -15,58 +15,69 @@ interface TestPrepModeProps {
 }
 
 export function TestPrepMode({ courseName, exercises, locale }: TestPrepModeProps) {
+  const t = useTranslations('courseTest')
   const [currentIndex, setCurrentIndex] = useState(0)
   const [scores, setScores] = useState<number[]>([])
-  const [startTime] = useState(() => Date.now())
+  const [startTime, setStartTime] = useState(() => Date.now())
   const [elapsed, setElapsed] = useState(0)
+  const finished = currentIndex >= exercises.length
 
   useEffect(() => {
+    if (finished) return
     const timer = setInterval(() => setElapsed(Date.now() - startTime), 1000)
     return () => clearInterval(timer)
-  }, [startTime])
+  }, [startTime, finished])
 
-  const formatTime = (ms: number) => {
-    const s = Math.floor(ms / 1000)
-    return `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, '0')}`
+  const time = formatTime(Math.floor(elapsed / 1000))
+
+  function handleRestart() {
+    setCurrentIndex(0)
+    setScores([])
+    setElapsed(0)
+    setStartTime(Date.now())
   }
 
-  if (currentIndex >= exercises.length) {
+  if (finished) {
     const avgScore = scores.length > 0
       ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
       : 0
     return (
-      <div className="mx-auto max-w-lg space-y-6 py-12 text-center">
-        <CheckCircle className="mx-auto h-16 w-16 text-success" />
-        <h1 className="text-2xl font-bold">テスト完了！</h1>
-        <div className="grid grid-cols-3 gap-4">
-          <Card><CardContent className="pt-6 text-center">
-            <p className="text-2xl font-bold">{avgScore}%</p>
-            <p className="text-xs text-muted-foreground">平均スコア</p>
-          </CardContent></Card>
-          <Card><CardContent className="pt-6 text-center">
-            <p className="text-2xl font-bold">{exercises.length}</p>
-            <p className="text-xs text-muted-foreground">問題数</p>
-          </CardContent></Card>
-          <Card><CardContent className="pt-6 text-center">
-            <p className="text-2xl font-bold">{formatTime(elapsed)}</p>
-            <p className="text-xs text-muted-foreground">所要時間</p>
-          </CardContent></Card>
-        </div>
-        <Button onClick={() => { setCurrentIndex(0); setScores([]) }}>もう一度</Button>
+      <div className="mx-auto max-w-3xl rounded-[2rem] bg-ink p-6 text-ink-foreground md:p-10">
+        <p className="text-base text-ink-muted">{courseName}</p>
+        <h1 className="mt-1 text-2xl font-bold md:text-3xl">{t('done')}</h1>
+        <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-6">
+          {[
+            [t('average'), `${avgScore}%`],
+            [t('questions'), exercises.length],
+            [t('time'), time],
+          ].map(([label, value]) => (
+            <div key={label} className="flex flex-col-reverse">
+              <dt className="text-base text-ink-muted">{label}</dt>
+              <dd className="text-4xl font-bold tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <Button size="xl" className="mt-8 bg-ink-foreground text-ink hover:bg-ink-foreground/90" onClick={handleRestart}>
+          {t('again')}
+        </Button>
       </div>
     )
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold">{courseName} — テストモード</h1>
-        <div className="flex items-center gap-3">
-          <Badge variant="outline"><Timer className="mr-1 h-3 w-3" /> {formatTime(elapsed)}</Badge>
-          <Badge>{currentIndex + 1} / {exercises.length}</Badge>
-        </div>
+    <div className="mx-auto max-w-3xl">
+      <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{courseName}</h1>
+      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 text-base text-muted-foreground tabular-nums">
+        <p>
+          {t('testMode')} ・ {t('question', { current: currentIndex + 1, total: exercises.length })}
+        </p>
+        <p role="timer" aria-label={`${t('elapsed')} ${time}`}>
+          {time}
+        </p>
       </div>
+      <Progress value={(currentIndex / exercises.length) * 100} aria-hidden className="mt-3 mb-6 h-2" />
       <ExerciseRenderer
+        key={exercises[currentIndex].id}
         exercise={exercises[currentIndex]}
         locale={locale}
         testMode={true}
