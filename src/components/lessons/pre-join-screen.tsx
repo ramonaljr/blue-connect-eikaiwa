@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useFormatter, useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Video, Mic, Clock, BookOpen, User } from 'lucide-react'
@@ -11,6 +12,7 @@ interface PreJoinScreenProps {
   scheduledAt: string
   duration: number
   prepNotes?: string | null
+  loading?: boolean
   onJoin: () => void
 }
 
@@ -40,13 +42,15 @@ async function initMediaPreview(
 }
 
 export function PreJoinScreen({
-  lessonId: _lessonId,
   tutorName,
   scheduledAt,
   duration,
   prepNotes,
+  loading = false,
   onJoin,
 }: PreJoinScreenProps) {
+  const t = useTranslations('lessonRoom')
+  const format = useFormatter()
   const videoRef = useRef<HTMLVideoElement>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const animFrameRef = useRef<number>(0)
@@ -90,28 +94,26 @@ export function PreJoinScreen({
       setMediaError(null)
     }).catch(() => {
       if (!cancelled) {
-        setMediaError(
-          'カメラ・マイクにアクセスできません。ブラウザの設定を確認してください。'
-        )
+        setMediaError(t('preJoin.mediaError'))
       }
     })
 
     return () => {
       cancelled = true
       if (streamRef.current) {
-        streamRef.current.getTracks().forEach((t) => t.stop())
+        streamRef.current.getTracks().forEach((track) => track.stop())
       }
       if (animFrameRef.current) {
         cancelAnimationFrame(animFrameRef.current)
       }
     }
-  }, [])
+  }, [t])
 
   function handleCameraChange(deviceId: string) {
     setSelectedCamera(deviceId)
     // Stop existing and restart
     if (streamRef.current) {
-      streamRef.current.getTracks().forEach((t) => t.stop())
+      streamRef.current.getTracks().forEach((track) => track.stop())
     }
     if (animFrameRef.current) {
       cancelAnimationFrame(animFrameRef.current)
@@ -129,14 +131,14 @@ export function PreJoinScreen({
       updateLevel()
       setMediaError(null)
     }).catch(() => {
-      setMediaError('カメラ・マイクにアクセスできません。ブラウザの設定を確認してください。')
+      setMediaError(t('preJoin.mediaError'))
     })
   }
 
   function handleMicChange(deviceId: string) {
     setSelectedMic(deviceId)
     if (streamRef.current) {
-      streamRef.current.getTracks().forEach((t) => t.stop())
+      streamRef.current.getTracks().forEach((track) => track.stop())
     }
     if (animFrameRef.current) {
       cancelAnimationFrame(animFrameRef.current)
@@ -154,11 +156,11 @@ export function PreJoinScreen({
       updateLevel()
       setMediaError(null)
     }).catch(() => {
-      setMediaError('カメラ・マイクにアクセスできません。ブラウザの設定を確認してください。')
+      setMediaError(t('preJoin.mediaError'))
     })
   }
 
-  const formattedTime = new Date(scheduledAt).toLocaleTimeString('ja-JP', {
+  const formattedTime = format.dateTime(new Date(scheduledAt), {
     hour: '2-digit',
     minute: '2-digit',
   })
@@ -166,25 +168,25 @@ export function PreJoinScreen({
   return (
     <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 py-8">
       {/* Lesson info card */}
-      <Card className="w-full">
+      <Card className="w-full border-border bg-card">
         <CardHeader>
-          <CardTitle>レッスン情報</CardTitle>
+          <CardTitle className="text-foreground">{t('preJoin.lessonInfo')}</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-3">
+        <CardContent className="space-y-3 text-foreground">
           <div className="flex items-center gap-2 text-sm">
             <User className="h-4 w-4 text-muted-foreground" />
-            <span className="font-medium">講師:</span> {tutorName}
+            <span className="font-medium">{t('preJoin.tutorLabel')}</span> {tutorName}
           </div>
-          <div className="flex items-center gap-2 text-sm">
+          <div className="flex items-center gap-2 text-sm tabular-nums">
             <Clock className="h-4 w-4 text-muted-foreground" />
-            <span className="font-medium">時間:</span> {formattedTime} /{' '}
-            {duration}分
+            <span className="font-medium">{t('preJoin.timeLabel')}</span> {formattedTime} /{' '}
+            {t('common.minutes', { count: duration })}
           </div>
           {prepNotes && (
             <div className="mt-3 rounded-lg border border-border bg-accent p-3">
               <div className="mb-1 flex items-center gap-2 text-sm font-medium text-primary">
                 <BookOpen className="h-4 w-4" />
-                準備メモ
+                {t('preJoin.prepNotes')}
               </div>
               <p className="text-sm text-primary">
                 {prepNotes}
@@ -195,9 +197,9 @@ export function PreJoinScreen({
       </Card>
 
       {/* Camera / mic preview */}
-      <Card className="w-full">
+      <Card className="w-full border-border bg-card">
         <CardHeader>
-          <CardTitle>カメラ・マイクの確認</CardTitle>
+          <CardTitle className="text-foreground">{t('preJoin.deviceCheck')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {mediaError ? (
@@ -207,7 +209,7 @@ export function PreJoinScreen({
           ) : (
             <>
               {/* Video preview */}
-              <div className="mx-auto aspect-video max-w-md overflow-hidden rounded-xl bg-black">
+              <div className="mx-auto aspect-video max-w-md overflow-hidden rounded-xl bg-ink">
                 <video
                   ref={videoRef}
                   autoPlay
@@ -231,35 +233,35 @@ export function PreJoinScreen({
               {/* Device selectors */}
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 flex items-center gap-1.5 text-sm font-medium">
+                  <label className="mb-1 flex items-center gap-1.5 text-sm font-medium text-foreground">
                     <Video className="h-3.5 w-3.5" />
-                    カメラ
+                    {t('preJoin.camera')}
                   </label>
                   <select
                     value={selectedCamera}
                     onChange={(e) => handleCameraChange(e.target.value)}
-                    className="h-8 w-full rounded-lg border border-input bg-transparent px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="h-8 w-full rounded-lg border border-input bg-card px-2 text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
                   >
                     {devices.cameras.map((d) => (
                       <option key={d.deviceId} value={d.deviceId}>
-                        {d.label || `カメラ ${d.deviceId.slice(0, 8)}`}
+                        {d.label || t('preJoin.cameraFallback', { id: d.deviceId.slice(0, 8) })}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 flex items-center gap-1.5 text-sm font-medium">
+                  <label className="mb-1 flex items-center gap-1.5 text-sm font-medium text-foreground">
                     <Mic className="h-3.5 w-3.5" />
-                    マイク
+                    {t('preJoin.mic')}
                   </label>
                   <select
                     value={selectedMic}
                     onChange={(e) => handleMicChange(e.target.value)}
-                    className="h-8 w-full rounded-lg border border-input bg-transparent px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="h-8 w-full rounded-lg border border-input bg-card px-2 text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
                   >
                     {devices.mics.map((d) => (
                       <option key={d.deviceId} value={d.deviceId}>
-                        {d.label || `マイク ${d.deviceId.slice(0, 8)}`}
+                        {d.label || t('preJoin.micFallback', { id: d.deviceId.slice(0, 8) })}
                       </option>
                     ))}
                   </select>
@@ -271,8 +273,8 @@ export function PreJoinScreen({
       </Card>
 
       {/* Join button */}
-      <Button size="lg" className="w-full max-w-md text-lg" onClick={onJoin}>
-        レッスンに参加
+      <Button size="lg" className="w-full max-w-md text-lg" disabled={loading} onClick={onJoin}>
+        {loading ? t('preJoin.joining') : t('preJoin.join')}
       </Button>
     </div>
   )

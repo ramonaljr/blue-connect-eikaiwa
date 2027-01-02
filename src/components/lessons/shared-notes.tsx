@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, useCallback } from 'react'
+import { useTranslations } from 'next-intl'
 import { createClient } from '@/lib/supabase/client'
 import { Textarea } from '@/components/ui/textarea'
 import { FileText } from 'lucide-react'
@@ -10,6 +11,7 @@ interface SharedNotesProps {
 }
 
 export function SharedNotes({ lessonId }: SharedNotesProps) {
+  const t = useTranslations('lessonRoom.notes')
   const [notes, setNotes] = useState('')
   const [remoteEditing, setRemoteEditing] = useState(false)
   const remoteEditingTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -94,21 +96,21 @@ export function SharedNotes({ lessonId }: SharedNotesProps) {
   return (
     <div className="flex h-full flex-col p-3">
       <div className="mb-2 flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-sm font-medium">
-          <FileText className="h-4 w-4" />
-          共有ノート
+        <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
+          <FileText className="h-4 w-4 text-muted-foreground" />
+          {t('title')}
         </div>
         {remoteEditing && (
-          <span className="text-xs text-muted-foreground animate-pulse">
-            他のユーザーが編集中...
+          <span className="animate-pulse text-xs text-muted-foreground">
+            {t('remoteEditing')}
           </span>
         )}
       </div>
       <Textarea
         value={notes}
         onChange={handleChange}
-        placeholder="ここにノートを入力..."
-        className="min-h-0 flex-1 resize-none"
+        placeholder={t('placeholder')}
+        className="min-h-0 flex-1 resize-none border-border bg-card text-foreground"
       />
     </div>
   )

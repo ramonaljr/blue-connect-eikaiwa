@@ -755,7 +755,8 @@
     "reason": "理由：{reason}",
     "refundFull": "クレジットを全額返却しました",
     "refundNone": "クレジットの返却はありません",
-    "stars": "5点中{count}点"
+    "stars": "5点中{count}点",
+    "refundHalf": "クレジットを50%返却しました"
   },
   "progressPage": {
     "title": "学習の記録",
@@ -1077,7 +1078,8 @@
     "back": "戻る",
     "confirm": "キャンセルする",
     "working": "キャンセルしています",
-    "failed": "キャンセルできませんでした。もう一度お試しください。"
+    "failed": "キャンセルできませんでした。もう一度お試しください。",
+    "half": "クレジットは50%戻ります。"
   },
   "levelUp": {
     "title": "レベル{level}になりました",
@@ -2915,6 +2917,208 @@
     },
     "timer": {
       "maxMinutes": "/ {minutes}分"
+    }
+  },
+  "lessonRoom": {
+    "common": {
+      "tutor": "講師",
+      "user": "ユーザー",
+      "minutes": "{count}分"
+    },
+    "status": {
+      "completed": "完了",
+      "scheduled": "予定",
+      "canceled": "キャンセル",
+      "in_progress": "進行中"
+    },
+    "detail": {
+      "title": "レッスン",
+      "meta": "{date} ({duration}分)"
+    },
+    "room": {
+      "startRecording": "録画開始",
+      "stopRecording": "録画停止",
+      "leave": "退出する",
+      "tabs": {
+        "chat": "チャット",
+        "notes": "ノート",
+        "phrases": "フレーズ"
+      }
+    },
+    "preJoin": {
+      "mediaError": "カメラ・マイクにアクセスできません。ブラウザの設定を確認してください。",
+      "lessonInfo": "レッスン情報",
+      "tutorLabel": "講師:",
+      "timeLabel": "時間:",
+      "prepNotes": "準備メモ",
+      "deviceCheck": "カメラ・マイクの確認",
+      "camera": "カメラ",
+      "mic": "マイク",
+      "cameraFallback": "カメラ {id}",
+      "micFallback": "マイク {id}",
+      "join": "レッスンに参加",
+      "joining": "接続中..."
+    },
+    "chat": {
+      "empty": "メッセージはまだありません",
+      "placeholder": "メッセージを入力...",
+      "send": "送信"
+    },
+    "notes": {
+      "title": "共有ノート",
+      "remoteEditing": "他のユーザーが編集中...",
+      "placeholder": "ここにノートを入力..."
+    },
+    "phrases": {
+      "copied": "コピーしました",
+      "categories": {
+        "greetings": {
+          "label": "挨拶",
+          "items": [
+            {
+              "en": "Nice to meet you",
+              "hint": "はじめまして"
+            },
+            {
+              "en": "How are you?",
+              "hint": "お元気ですか？"
+            },
+            {
+              "en": "I'm doing well, thanks",
+              "hint": "おかげさまで元気です"
+            }
+          ]
+        },
+        "asking_help": {
+          "label": "助けを求める",
+          "items": [
+            {
+              "en": "Could you repeat that?",
+              "hint": "もう一度言っていただけますか？"
+            },
+            {
+              "en": "What does ... mean?",
+              "hint": "...はどういう意味ですか？"
+            },
+            {
+              "en": "Could you speak more slowly?",
+              "hint": "もう少しゆっくり話していただけますか？"
+            },
+            {
+              "en": "How do you spell that?",
+              "hint": "スペルを教えていただけますか？"
+            }
+          ]
+        },
+        "confirmation": {
+          "label": "確認",
+          "items": [
+            {
+              "en": "I understand",
+              "hint": "わかりました"
+            },
+            {
+              "en": "I see",
+              "hint": "なるほど"
+            },
+            {
+              "en": "That makes sense",
+              "hint": "それは理解できます"
+            }
+          ]
+        },
+        "farewell": {
+          "label": "別れ",
+          "items": [
+            {
+              "en": "Thank you for the lesson",
+              "hint": "レッスンありがとうございました"
+            },
+            {
+              "en": "I learned a lot today",
+              "hint": "今日はたくさん学びました"
+            },
+            {
+              "en": "See you next time",
+              "hint": "また次回お会いしましょう"
+            }
+          ]
+        }
+      }
+    },
+    "preparation": {
+      "title": "レッスン準備",
+      "saving": "保存中...",
+      "saved": "保存済み",
+      "saveError": "保存に失敗しました",
+      "topicsLabel": "話したいトピック",
+      "topicsPlaceholder": "レッスンで話したいトピックを入力してください...",
+      "vocabLabel": "練習したい語彙",
+      "vocabPlaceholder": "単語を入力...",
+      "add": "追加",
+      "remove": "削除",
+      "goalsLabel": "レッスンの目標",
+      "customGoalPlaceholder": "その他の目標...",
+      "predefinedGoals": [
+        "発音を改善する",
+        "会話練習をする",
+        "文法を復習する",
+        "リスニング力を向上させる",
+        "ビジネス英語を練習する"
+      ]
+    },
+    "review": {
+      "title": "レッスンレビュー",
+      "overallRating": "総合評価 *",
+      "categoryRating": "カテゴリ別評価",
+      "categories": {
+        "communication": "コミュニケーション",
+        "patience": "忍耐力",
+        "expertise": "専門知識",
+        "value": "コストパフォーマンス"
+      },
+      "writtenLabel": "レビューを書く（任意）",
+      "writtenPlaceholder": "講師の良かった点やアドバイスを共有してください...",
+      "reflectionLabel": "今日学んだこと",
+      "reflectionPlaceholder": "今日のレッスンで学んだことを振り返りましょう...",
+      "submit": "レビューを送信",
+      "submitting": "送信中...",
+      "submitSuccess": "レビューを送信しました"
+    },
+    "summary": {
+      "downloadTitle": "レッスンサマリー - {date}",
+      "downloadTutor": "講師: {name}",
+      "downloadDuration": "時間: {minutes}分",
+      "downloadRating": "評価: {stars}",
+      "aiSummary": "AI サマリー",
+      "sharedNotes": "共有ノート",
+      "lessonPrep": "レッスン準備",
+      "prepTopics": "トピック",
+      "prepTopicsSection": "レッスン準備: トピック",
+      "prepVocab": "語彙",
+      "prepVocabSection": "レッスン準備: 語彙",
+      "prepGoals": "目標",
+      "prepGoalsSection": "レッスン準備: 目標",
+      "tutorNotes": "講師のメモ",
+      "yourReview": "あなたのレビュー",
+      "reviewSubmitted": "レビューを送信しました。ありがとうございます！",
+      "rebook": "同じ講師で再予約",
+      "download": "ノートをダウンロード"
+    },
+    "exercises": {
+      "title": "レッスン復習 ({current}/{total})",
+      "loading": "復習問題を準備しています...",
+      "completeTitle": "復習完了！",
+      "completeBody": "レッスンで学んだことを定着させました",
+      "correct": "正解！",
+      "incorrect": "不正解",
+      "next": "次へ"
+    },
+    "recording": {
+      "title": "レッスン録画",
+      "unsupported": "お使いのブラウザは動画再生に対応していません",
+      "caption": "{tutor}とのレッスン — {date}",
+      "download": "ダウンロード"
     }
   }
 }

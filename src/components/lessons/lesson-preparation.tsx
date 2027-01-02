@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { useTranslations } from 'next-intl'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -20,15 +21,10 @@ interface LessonPreparationProps {
   } | null
 }
 
-const PREDEFINED_GOALS = [
-  '発音を改善する',
-  '会話練習をする',
-  '文法を復習する',
-  'リスニング力を向上させる',
-  'ビジネス英語を練習する',
-]
-
 export function LessonPreparation({ lessonId, initialPrep }: LessonPreparationProps) {
+  const t = useTranslations('lessonRoom.preparation')
+  const predefinedGoals = t.raw('predefinedGoals') as string[]
+
   const [topics, setTopics] = useState(initialPrep?.topics ?? '')
   const [vocabulary, setVocabulary] = useState<string[]>(initialPrep?.vocabulary ?? [])
   const [goals, setGoals] = useState<string[]>(initialPrep?.goals ?? [])
@@ -47,13 +43,13 @@ export function LessonPreparation({ lessonId, initialPrep }: LessonPreparationPr
       goals: currentGoals,
     })
     if (result.error) {
-      toast.error('保存に失敗しました')
+      toast.error(t('saveError'))
       setSaveStatus('idle')
     } else {
       setSaveStatus('saved')
       setTimeout(() => setSaveStatus('idle'), 2000)
     }
-  }, [lessonId])
+  }, [lessonId, t])
 
   // Auto-save with debounce
   useEffect(() => {
@@ -104,20 +100,20 @@ export function LessonPreparation({ lessonId, initialPrep }: LessonPreparationPr
   }
 
   return (
-    <Card>
+    <Card className="border-border bg-card">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 text-foreground">
           <NotepadText className="h-5 w-5" />
-          レッスン準備
+          {t('title')}
           {saveStatus === 'saving' && (
             <span className="ml-auto text-xs font-normal text-muted-foreground">
-              保存中...
+              {t('saving')}
             </span>
           )}
           {saveStatus === 'saved' && (
             <span className="ml-auto flex items-center gap-1 text-xs font-normal text-success">
               <Check className="h-3 w-3" />
-              保存済み
+              {t('saved')}
             </span>
           )}
         </CardTitle>
@@ -126,18 +122,18 @@ export function LessonPreparation({ lessonId, initialPrep }: LessonPreparationPr
       <CardContent className="space-y-6">
         {/* Topics */}
         <div className="space-y-2">
-          <Label>話したいトピック</Label>
+          <Label>{t('topicsLabel')}</Label>
           <Textarea
             value={topics}
             onChange={(e) => setTopics(e.target.value)}
-            placeholder="レッスンで話したいトピックを入力してください..."
+            placeholder={t('topicsPlaceholder')}
             rows={3}
           />
         </div>
 
         {/* Vocabulary */}
         <div className="space-y-2">
-          <Label>練習したい語彙</Label>
+          <Label>{t('vocabLabel')}</Label>
           <div className="flex gap-2">
             <Input
               value={vocabInput}
@@ -148,11 +144,11 @@ export function LessonPreparation({ lessonId, initialPrep }: LessonPreparationPr
                   addVocab()
                 }
               }}
-              placeholder="単語を入力..."
+              placeholder={t('vocabPlaceholder')}
               className="flex-1"
             />
             <Button type="button" variant="secondary" size="sm" onClick={addVocab}>
-              追加
+              {t('add')}
             </Button>
           </div>
           {vocabulary.length > 0 && (
@@ -166,7 +162,7 @@ export function LessonPreparation({ lessonId, initialPrep }: LessonPreparationPr
                     className="ml-0.5 rounded-full p-0.5 hover:bg-muted-foreground/20"
                   >
                     <X className="h-3 w-3" />
-                    <span className="sr-only">削除</span>
+                    <span className="sr-only">{t('remove')}</span>
                   </button>
                 </Badge>
               ))}
@@ -176,10 +172,10 @@ export function LessonPreparation({ lessonId, initialPrep }: LessonPreparationPr
 
         {/* Goals */}
         <div className="space-y-2">
-          <Label>レッスンの目標</Label>
+          <Label>{t('goalsLabel')}</Label>
           <div className="space-y-2">
-            {PREDEFINED_GOALS.map((goal) => (
-              <label key={goal} className="flex items-center gap-2 cursor-pointer">
+            {predefinedGoals.map((goal) => (
+              <label key={goal} className="flex cursor-pointer items-center gap-2 text-foreground">
                 <input
                   type="checkbox"
                   checked={goals.includes(goal)}
@@ -191,9 +187,9 @@ export function LessonPreparation({ lessonId, initialPrep }: LessonPreparationPr
             ))}
             {/* Show custom goals that aren't in predefined list */}
             {goals
-              .filter((g) => !PREDEFINED_GOALS.includes(g))
+              .filter((g) => !predefinedGoals.includes(g))
               .map((goal) => (
-                <label key={goal} className="flex items-center gap-2 cursor-pointer">
+                <label key={goal} className="flex cursor-pointer items-center gap-2 text-foreground">
                   <input
                     type="checkbox"
                     checked
@@ -214,11 +210,11 @@ export function LessonPreparation({ lessonId, initialPrep }: LessonPreparationPr
                   addCustomGoal()
                 }
               }}
-              placeholder="その他の目標..."
+              placeholder={t('customGoalPlaceholder')}
               className="flex-1"
             />
             <Button type="button" variant="secondary" size="sm" onClick={addCustomGoal}>
-              追加
+              {t('add')}
             </Button>
           </div>
         </div>
