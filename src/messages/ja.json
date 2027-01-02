@@ -3120,5 +3120,112 @@
       "caption": "{tutor}とのレッスン — {date}",
       "download": "ダウンロード"
     }
+  },
+  "tutorProfile": {
+    "anonymous": "匿名",
+    "tabs": {
+      "about": "紹介",
+      "schedule": "スケジュール",
+      "reviews": "レビュー ({count})"
+    },
+    "header": {
+      "online": "オンライン",
+      "certified": "認定講師",
+      "available": "予約可能",
+      "lessonsCompleted": "{count} レッスン完了",
+      "certifiedPrice": "¥2,500 / 25分",
+      "pricePer25": "{price} / 25分",
+      "priceUnset": "料金未設定",
+      "bookLesson": "レッスンを予約"
+    },
+    "about": {
+      "bioTitle": "自己紹介",
+      "languagesTitle": "話せる言語",
+      "specialtiesTitle": "専門分野",
+      "languages": {
+        "english": "英語",
+        "japanese": "日本語",
+        "chinese": "中国語",
+        "korean": "韓国語",
+        "spanish": "スペイン語",
+        "french": "フランス語",
+        "german": "ドイツ語",
+        "portuguese": "ポルトガル語"
+      },
+      "specialties": {
+        "conversation": "日常会話",
+        "business": "ビジネス英語",
+        "toeic": "TOEIC対策",
+        "toefl": "TOEFL対策",
+        "ielts": "IELTS対策",
+        "eiken": "英検対策",
+        "pronunciation": "発音矯正",
+        "grammar": "文法",
+        "kids": "キッズ英語",
+        "travel": "旅行英語",
+        "academic": "アカデミック",
+        "interview": "面接対策"
+      }
+    },
+    "schedule": {
+      "title": "スケジュール",
+      "durationLabel": "レッスン時間:",
+      "minutes": "{count}分",
+      "prevWeek": "前の週",
+      "nextWeek": "次の週",
+      "legendAvailable": "予約可能",
+      "legendBooked": "予約済み",
+      "legendUnavailable": "利用不可",
+      "timezone": "タイムゾーン: {timezone}",
+      "days": {
+        "mon": "月",
+        "tue": "火",
+        "wed": "水",
+        "thu": "木",
+        "fri": "金",
+        "sat": "土",
+        "sun": "日"
+      }
+    },
+    "reviews": {
+      "empty": "まだレビューがありません",
+      "summaryTitle": "レビュー概要",
+      "count": "{count} 件のレビュー",
+      "loadMore": "もっと見る",
+      "categories": {
+        "communication": "コミュニケーション",
+        "patience": "忍耐力",
+        "expertise": "専門知識",
+        "value": "コストパフォーマンス"
+      }
+    },
+    "booking": {
+      "title": "レッスン予約の確認",
+      "description": "以下の内容でレッスンを予約します",
+      "certifiedBadge": "認定講師",
+      "communityBadge": "コミュニティ講師",
+      "certifiedCredit": "認定講師クレジット",
+      "communityCredit": "コミュニティクレジット",
+      "durationBadge": "{count}分",
+      "creditSummary": "1 クレジット ({type})",
+      "insufficientCreditsTitle": "クレジットが不足しています",
+      "insufficientCreditsBody": "<link>サブスクリプション設定</link>からクレジットを追加してください。",
+      "cancel": "キャンセル",
+      "booking": "予約中...",
+      "confirm": "予約を確定",
+      "successToast": "レッスンを予約しました"
+    },
+    "confirmation": {
+      "title": "予約完了！",
+      "subtitle": "レッスンが正常に予約されました",
+      "tutorLabel": "講師:",
+      "dateLabel": "日時:",
+      "timeLabel": "時間:",
+      "timeValue": "{time} (JST) / {duration}分",
+      "addToCalendar": "カレンダーに追加",
+      "viewLessons": "レッスン一覧へ",
+      "icsTitle": "英会話レッスン - {tutorName}",
+      "icsDescription": "Blue Connect Eikaiwa\\n講師: {tutorName}\\nレッスン時間: {duration}分"
+    }
   }
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
@@ -16,41 +17,16 @@ interface TutorAboutProps {
   locale: string
 }
 
-const languageLabels: Record<string, string> = {
-  english: '英語',
-  japanese: '日本語',
-  chinese: '中国語',
-  korean: '韓国語',
-  spanish: 'スペイン語',
-  french: 'フランス語',
-  german: 'ドイツ語',
-  portuguese: 'ポルトガル語',
-}
-
-const specialtyLabels: Record<string, string> = {
-  conversation: '日常会話',
-  business: 'ビジネス英語',
-  toeic: 'TOEIC対策',
-  toefl: 'TOEFL対策',
-  ielts: 'IELTS対策',
-  eiken: '英検対策',
-  pronunciation: '発音矯正',
-  grammar: '文法',
-  kids: 'キッズ英語',
-  travel: '旅行英語',
-  academic: 'アカデミック',
-  interview: '面接対策',
-}
-
 export function TutorAbout({ tutor, locale }: TutorAboutProps) {
+  const t = useTranslations('tutorProfile.about')
   const bio = locale === 'ja' ? tutor.bio_ja || tutor.bio : tutor.bio
 
   return (
     <div className="space-y-6">
       {/* Bio */}
-      <Card>
+      <Card className="border-border bg-card">
         <CardHeader>
-          <CardTitle className="text-lg">自己紹介</CardTitle>
+          <CardTitle className="text-lg text-foreground">{t('bioTitle')}</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
@@ -77,39 +53,45 @@ export function TutorAbout({ tutor, locale }: TutorAboutProps) {
       </Card>
 
       {/* Languages */}
-      <Card>
+      <Card className="border-border bg-card">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
+          <CardTitle className="flex items-center gap-2 text-lg text-foreground">
             <Globe className="h-5 w-5" />
-            話せる言語
+            {t('languagesTitle')}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-wrap gap-2">
-            {tutor.languages_spoken.map((lang) => (
-              <Badge key={lang} variant="secondary">
-                {languageLabels[lang.toLowerCase()] ?? lang}
-              </Badge>
-            ))}
+            {tutor.languages_spoken.map((lang) => {
+              const key = `languages.${lang.toLowerCase()}` as const
+              return (
+                <Badge key={lang} variant="secondary">
+                  {t.has(key) ? t(key) : lang}
+                </Badge>
+              )
+            })}
           </div>
         </CardContent>
       </Card>
 
       {/* Specialties */}
-      <Card>
+      <Card className="border-border bg-card">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
+          <CardTitle className="flex items-center gap-2 text-lg text-foreground">
             <Sparkles className="h-5 w-5" />
-            専門分野
+            {t('specialtiesTitle')}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-wrap gap-2">
-            {tutor.specialties.map((spec) => (
-              <Badge key={spec} variant="outline">
-                {specialtyLabels[spec.toLowerCase()] ?? spec}
-              </Badge>
-            ))}
+            {tutor.specialties.map((spec) => {
+              const key = `specialties.${spec.toLowerCase()}` as const
+              return (
+                <Badge key={spec} variant="outline" className="border-border">
+                  {t.has(key) ? t(key) : spec}
+                </Badge>
+              )
+            })}
           </div>
         </CardContent>
       </Card>

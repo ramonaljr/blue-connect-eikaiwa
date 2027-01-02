@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server'
 import { requireAuth } from '@/lib/auth/guard'
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
@@ -10,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 export default async function TutorProfilePage({ params }: { params: Promise<{ id: string; locale: string }> }) {
   const { id, locale } = await params
   const user = await requireAuth()
+  const t = await getTranslations('tutorProfile')
   const supabase = await createClient()
 
   // Fetch tutor profile, then merge public profile fields (the users table no
@@ -73,21 +75,23 @@ export default async function TutorProfilePage({ params }: { params: Promise<{ i
     const reviewer = reviewerById.get(r.learner_id)
     return {
       ...r,
-      learner: { display_name: reviewer?.display_name ?? '匿名', avatar_url: reviewer?.avatar_url ?? null },
+      learner: { display_name: reviewer?.display_name ?? t('anonymous'), avatar_url: reviewer?.avatar_url ?? null },
     }
   })
 
   const isCertified = tutor.user.role === 'certified_tutor'
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6">
       <TutorProfileHeader tutor={tutor} isCertified={isCertified} locale={locale} />
 
       <Tabs defaultValue="about" className="space-y-6">
         <TabsList>
-          <TabsTrigger value="about">紹介</TabsTrigger>
-          <TabsTrigger value="schedule">スケジュール</TabsTrigger>
-          <TabsTrigger value="reviews">レビュー ({reviews?.length ?? 0})</TabsTrigger>
+          <TabsTrigger value="about">{t('tabs.about')}</TabsTrigger>
+          <TabsTrigger value="schedule">{t('tabs.schedule')}</TabsTrigger>
+          <TabsTrigger value="reviews" className="tabular-nums">
+            {t('tabs.reviews', { count: reviews.length })}
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="about">

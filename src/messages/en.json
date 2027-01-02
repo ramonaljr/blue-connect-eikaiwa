@@ -3120,5 +3120,112 @@
       "caption": "Lesson with {tutor} — {date}",
       "download": "Download"
     }
+  },
+  "tutorProfile": {
+    "anonymous": "Anonymous",
+    "tabs": {
+      "about": "About",
+      "schedule": "Schedule",
+      "reviews": "Reviews ({count})"
+    },
+    "header": {
+      "online": "Online",
+      "certified": "Certified tutor",
+      "available": "Available",
+      "lessonsCompleted": "{count} lessons completed",
+      "certifiedPrice": "¥2,500 / 25 min",
+      "pricePer25": "{price} / 25 min",
+      "priceUnset": "Price not set",
+      "bookLesson": "Book a lesson"
+    },
+    "about": {
+      "bioTitle": "About",
+      "languagesTitle": "Languages spoken",
+      "specialtiesTitle": "Specialties",
+      "languages": {
+        "english": "English",
+        "japanese": "Japanese",
+        "chinese": "Chinese",
+        "korean": "Korean",
+        "spanish": "Spanish",
+        "french": "French",
+        "german": "German",
+        "portuguese": "Portuguese"
+      },
+      "specialties": {
+        "conversation": "Conversation",
+        "business": "Business English",
+        "toeic": "TOEIC prep",
+        "toefl": "TOEFL prep",
+        "ielts": "IELTS prep",
+        "eiken": "Eiken prep",
+        "pronunciation": "Pronunciation",
+        "grammar": "Grammar",
+        "kids": "Kids English",
+        "travel": "Travel English",
+        "academic": "Academic",
+        "interview": "Interview prep"
+      }
+    },
+    "schedule": {
+      "title": "Schedule",
+      "durationLabel": "Lesson length:",
+      "minutes": "{count} min",
+      "prevWeek": "Previous week",
+      "nextWeek": "Next week",
+      "legendAvailable": "Available",
+      "legendBooked": "Booked",
+      "legendUnavailable": "Unavailable",
+      "timezone": "Timezone: {timezone}",
+      "days": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat",
+        "sun": "Sun"
+      }
+    },
+    "reviews": {
+      "empty": "No reviews yet",
+      "summaryTitle": "Review summary",
+      "count": "{count} reviews",
+      "loadMore": "Load more",
+      "categories": {
+        "communication": "Communication",
+        "patience": "Patience",
+        "expertise": "Expertise",
+        "value": "Value"
+      }
+    },
+    "booking": {
+      "title": "Confirm booking",
+      "description": "Please review your lesson details below.",
+      "certifiedBadge": "Certified tutor",
+      "communityBadge": "Community tutor",
+      "certifiedCredit": "Certified tutor credit",
+      "communityCredit": "Community credit",
+      "durationBadge": "{count} min",
+      "creditSummary": "1 credit ({type})",
+      "insufficientCreditsTitle": "Not enough credits",
+      "insufficientCreditsBody": "Add more credits in <link>subscription settings</link>.",
+      "cancel": "Cancel",
+      "booking": "Booking...",
+      "confirm": "Confirm booking",
+      "successToast": "Lesson booked"
+    },
+    "confirmation": {
+      "title": "Booking confirmed!",
+      "subtitle": "Your lesson has been booked successfully.",
+      "tutorLabel": "Tutor:",
+      "dateLabel": "Date:",
+      "timeLabel": "Time:",
+      "timeValue": "{time} (JST) / {duration} min",
+      "addToCalendar": "Add to calendar",
+      "viewLessons": "Go to lessons",
+      "icsTitle": "English Lesson - {tutorName}",
+      "icsDescription": "Blue Connect Eikaiwa\\nTutor: {tutorName}\\nDuration: {duration} min"
+    }
   }
 }
