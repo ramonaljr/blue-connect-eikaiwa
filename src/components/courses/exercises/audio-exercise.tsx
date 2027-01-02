@@ -1,15 +1,21 @@
 'use client'
 
 import { useState, useRef, useCallback, useEffect } from 'react'
+import { Volume2 } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
 import { Textarea } from '@/components/ui/textarea'
-import { CheckCircle, XCircle, Volume2, RotateCcw } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { toast } from 'sonner'
 import { submitExerciseAttempt } from '@/lib/actions/exercises'
 import type { CourseExercise } from '@/lib/types/database'
+import {
+  ErrorNote,
+  ExerciseCard,
+  Feedback,
+  OptionButton,
+  exerciseText,
+  type OptionState,
+} from './exercise-parts'
 
 interface AudioExerciseProps {
   exercise: CourseExercise
@@ -62,13 +68,15 @@ function computeWordDiff(userText: string, correctText: string): { diffs: WordDi
   return { diffs, score }
 }
 
-export function AudioExercise({ exercise, locale, testMode: _testMode, onComplete }: AudioExerciseProps) {
+export function AudioExercise({ exercise, locale, onComplete }: AudioExerciseProps) {
+  const t = useTranslations('exercises')
   const subType = determineSubType(exercise)
 
   const [isPlaying, setIsPlaying] = useState(false)
   const [playCount, setPlayCount] = useState(0)
   const [submitted, setSubmitted] = useState(false)
   const [completed, setCompleted] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   // Comprehension state
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null)
@@ -87,17 +95,13 @@ export function AudioExercise({ exercise, locale, testMode: _testMode, onComplet
     startTimeRef.current = Date.now()
   }, [])
 
-  const question =
-    locale === 'ja' ? exercise.question_ja || exercise.question : exercise.question
-  const explanation =
-    locale === 'ja'
-      ? exercise.explanation_ja || exercise.explanation
-      : exercise.explanation
+  const { question, explanation } = exerciseText(exercise, locale)
   const options = exercise.options as string[]
 
   const playAudio = useCallback(() => {
+    setError(null)
     if (!exercise.audio_url) {
-      toast.error('音声ファイルが見つかりません')
+      setError(t('noAudio'))
       return
     }
 
@@ -116,14 +120,14 @@ export function AudioExercise({ exercise, locale, testMode: _testMode, onComplet
     }
     audio.onerror = () => {
       setIsPlaying(false)
-      toast.error('音声の再生に失敗しました')
+      setError(t('audioFailed'))
     }
 
     audio.play().catch(() => {
       setIsPlaying(false)
-      toast.error('音声の再生に失敗しました')
+      setError(t('audioFailed'))
     })
-  }, [exercise.audio_url])
+  }, [exercise.audio_url, t])
 
   const finalizeSubmission = useCallback(
     async (score: number) => {
@@ -147,12 +151,12 @@ export function AudioExercise({ exercise, locale, testMode: _testMode, onComplet
       })
 
       if (result.error) {
-        toast.error('保存に失敗しました')
+        setError(t('saveFailed'))
       }
 
       onComplete(score)
     },
-    [completed, exercise.id, attemptCount, subType, selectedAnswer, dictationText, playCount, onComplete]
+    [completed, exercise.id, attemptCount, subType, selectedAnswer, dictationText, playCount, onComplete, t]
   )
 
   function handleComprehensionSubmit() {
@@ -163,12 +167,8 @@ export function AudioExercise({ exercise, locale, testMode: _testMode, onComplet
 
     if (correct) {
       const score = attemptCount === 1 ? 100 : 50
-      toast.success('正解!')
       void finalizeSubmission(score)
-    } else if (attemptCount < 2) {
-      toast.error('不正解')
-    } else {
-      toast.error('不正解')
+    } else if (attemptCount >= 2) {
       void finalizeSubmission(0)
     }
   }
@@ -186,174 +186,111 @@ export function AudioExercise({ exercise, locale, testMode: _testMode, onComplet
     setDictationScore(score)
     setSubmitted(true)
 
-    if (score >= 80) {
-      toast.success(`よくできました! ${score}%`)
-    } else if (score >= 50) {
-      toast.info(`まあまあです: ${score}%`)
-    } else {
-      toast.error(`もう少し頑張りましょう: ${score}%`)
-    }
-
     void finalizeSubmission(score)
   }
 
+  function optionState(option: string): OptionState {
+    if (submitted && option.toLowerCase() === exercise.correct_answer.toLowerCase()) return 'correct'
+    if (option !== selectedAnswer) return 'idle'
+    return submitted ? 'wrong' : 'selected'
+  }
+
+  const comprehension = subType === 'comprehension'
+
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Badge variant="outline">
-              {subType === 'comprehension' ? 'Listening Comprehension' : 'Dictation'}
-            </Badge>
-            {submitted &&
-              (subType === 'comprehension' ? (
-                isCorrect ? (
-                  <Badge className="bg-success">
-                    <CheckCircle className="mr-1 h-3 w-3" /> 正解!
-                  </Badge>
-                ) : (
-                  <Badge variant="destructive">
-                    <XCircle className="mr-1 h-3 w-3" /> 不正解
-                  </Badge>
-                )
-              ) : (
-                <Badge className={dictationScore >= 80 ? 'bg-success' : dictationScore >= 50 ? 'bg-primary' : 'bg-destructive'}>
-                  {dictationScore}%
-                </Badge>
-              ))}
-          </div>
+    <ExerciseCard kind={t(`kinds.${subType}`)} question={question}>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <Button size="xl" variant="secondary" onClick={playAudio} disabled={isPlaying}>
+          <Volume2 className="size-5" />
+          {isPlaying ? t('playing') : playCount === 0 ? t('play') : t('playAgain')}
+        </Button>
+        <p className="text-base text-muted-foreground tabular-nums">
+          {playCount === 0 ? t('listenFirst') : t('played', { count: playCount })}
+        </p>
+      </div>
+
+      {comprehension && (
+        <div className="grid gap-2.5">
+          {options.map((option, i) => (
+            <OptionButton
+              key={i}
+              state={optionState(option)}
+              disabled={submitted}
+              onClick={() => setSelectedAnswer(option)}
+            >
+              {option}
+            </OptionButton>
+          ))}
         </div>
-        <p className="text-base font-semibold pt-2">{question}</p>
-      </CardHeader>
+      )}
 
-      <CardContent className="space-y-4">
-        {/* Audio controls */}
-        <div className="flex items-center gap-3 rounded-lg border bg-muted/30 p-4">
-          <Button
-            variant={isPlaying ? 'secondary' : 'default'}
-            size="sm"
-            onClick={playAudio}
-            disabled={isPlaying}
-          >
-            <Volume2 className="mr-2 h-4 w-4" />
-            {playCount === 0 ? '再生' : 'もう一度再生'}
-          </Button>
-          {playCount > 0 && (
-            <span className="text-xs text-muted-foreground">
-              再生回数: {playCount}
-            </span>
-          )}
+      {!comprehension && !submitted && (
+        <Textarea
+          value={dictationText}
+          onChange={(e) => setDictationText(e.target.value)}
+          placeholder={t('dictationPlaceholder')}
+          aria-label={t('yourAnswer')}
+          rows={4}
+          disabled={completed}
+          className="min-h-28 resize-none rounded-2xl px-4 py-3 text-base md:text-base"
+        />
+      )}
+
+      {!comprehension && submitted && (
+        <div className="text-base">
+          <p className="flex flex-wrap gap-x-1.5 gap-y-1 text-lg">
+            {wordDiffs.map((diff, i) => (
+              <span
+                key={i}
+                className={cn(
+                  !diff.correct &&
+                    'font-semibold text-destructive underline decoration-2 underline-offset-4'
+                )}
+              >
+                {diff.word}
+              </span>
+            ))}
+          </p>
+          {dictationScore < 100 && <p className="mt-2 text-muted-foreground">{t('compared')}</p>}
         </div>
+      )}
 
-        {/* Comprehension: multiple choice */}
-        {subType === 'comprehension' && (
-          <>
-            <div className="space-y-2">
-              {options.map((option, i) => {
-                const isSelected = selectedAnswer === option
-                const isCorrectAnswer =
-                  option.toLowerCase() === exercise.correct_answer.toLowerCase()
+      <Feedback
+        show={submitted}
+        tone={
+          comprehension
+            ? isCorrect ? 'good' : 'bad'
+            : dictationScore >= 80 ? 'good' : dictationScore >= 50 ? 'partial' : 'bad'
+        }
+        title={
+          comprehension
+            ? isCorrect ? t('correct') : t('wrong')
+            : t('scored', { score: dictationScore })
+        }
+        answer={comprehension ? undefined : { label: t('correctAnswer'), text: exercise.correct_answer }}
+        explanation={explanation}
+      />
+      {error && <ErrorNote>{error}</ErrorNote>}
 
-                return (
-                  <button
-                    key={i}
-                    onClick={() => !submitted && setSelectedAnswer(option)}
-                    disabled={submitted}
-                    className={cn(
-                      'w-full rounded-lg border p-3 text-left text-sm transition-colors',
-                      !submitted && !isSelected && 'hover:bg-muted',
-                      !submitted && isSelected && 'border-primary bg-primary/10',
-                      submitted &&
-                        isCorrectAnswer &&
-                        'border-success bg-success/10',
-                      submitted &&
-                        isSelected &&
-                        !isCorrectAnswer &&
-                        'border-destructive bg-destructive/10 '
-                    )}
-                  >
-                    {option}
-                  </button>
-                )
-              })}
-            </div>
-
-            <div className="flex gap-2">
-              {!submitted && !completed && (
-                <Button
-                  onClick={handleComprehensionSubmit}
-                  disabled={!selectedAnswer || playCount === 0}
-                >
-                  回答する
-                </Button>
-              )}
-
-              {submitted && !isCorrect && !completed && attemptCount < 2 && (
-                <Button variant="outline" onClick={handleComprehensionRetry}>
-                  <RotateCcw className="mr-1 h-4 w-4" />
-                  もう一度
-                </Button>
-              )}
-            </div>
-          </>
-        )}
-
-        {/* Dictation: textarea */}
-        {subType === 'dictation' && (
-          <>
-            {!submitted ? (
-              <div className="space-y-3">
-                <Textarea
-                  value={dictationText}
-                  onChange={(e) => setDictationText(e.target.value)}
-                  placeholder="聞いた内容を入力してください"
-                  rows={4}
-                  disabled={completed}
-                />
-                <Button
-                  onClick={handleDictationSubmit}
-                  disabled={!dictationText.trim() || playCount === 0 || completed}
-                >
-                  回答する
-                </Button>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                <div className="rounded-lg border p-4">
-                  <p className="text-sm font-medium mb-2">あなたの解答との比較:</p>
-                  <div className="flex flex-wrap gap-1">
-                    {wordDiffs.map((diff, i) => (
-                      <span
-                        key={i}
-                        className={cn(
-                          'rounded px-1.5 py-0.5 text-sm font-mono',
-                          diff.correct
-                            ? 'bg-success/10 text-success '
-                            : 'bg-destructive/10 text-destructive line-through'
-                        )}
-                      >
-                        {diff.word}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="rounded-lg bg-muted p-4 text-sm">
-                  <p className="font-medium">正解:</p>
-                  <p className="mt-1">{exercise.correct_answer}</p>
-                </div>
-              </div>
-            )}
-          </>
-        )}
-
-        {/* Explanation */}
-        {submitted && explanation && (
-          <div className="rounded-lg bg-muted p-4 text-sm">
-            <p className="font-medium">解説:</p>
-            <p>{explanation}</p>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+      {comprehension && !submitted && !completed && (
+        <Button size="xl" onClick={handleComprehensionSubmit} disabled={!selectedAnswer || playCount === 0}>
+          {t('check')}
+        </Button>
+      )}
+      {comprehension && submitted && !isCorrect && !completed && attemptCount < 2 && (
+        <Button size="xl" onClick={handleComprehensionRetry}>
+          {t('retry')}
+        </Button>
+      )}
+      {!comprehension && !submitted && (
+        <Button
+          size="xl"
+          onClick={handleDictationSubmit}
+          disabled={!dictationText.trim() || playCount === 0 || completed}
+        >
+          {t('check')}
+        </Button>
+      )}
+    </ExerciseCard>
   )
 }

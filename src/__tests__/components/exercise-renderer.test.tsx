@@ -1,7 +1,17 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render as renderPlain, screen } from '@testing-library/react'
+import { NextIntlClientProvider } from 'next-intl'
+import type { ReactNode } from 'react'
 import { ExerciseRenderer } from '@/components/courses/exercise-renderer'
 import type { CourseExercise, ExerciseType } from '@/lib/types/database'
+import messages from '@/messages/ja.json'
+
+const render = (ui: ReactNode) =>
+  renderPlain(
+    <NextIntlClientProvider locale="ja" messages={messages}>
+      {ui}
+    </NextIntlClientProvider>
+  )
 
 // Mock child components to verify routing
 vi.mock('@/components/courses/exercises/multiple-choice', () => ({
@@ -80,8 +90,8 @@ describe('ExerciseRenderer', () => {
     expect(screen.getByTestId('reorder')).toBeTruthy()
   })
 
-  it('shows placeholder for unknown type', () => {
+  it('says so when a question type is not supported', () => {
     render(<ExerciseRenderer exercise={{ ...baseExercise, type: 'unknown' as unknown as ExerciseType }} locale="ja" onComplete={vi.fn()} />)
-    expect(screen.getByText(/近日公開予定/)).toBeTruthy()
+    expect(screen.getByText(messages.exercises.unsupported)).toBeTruthy()
   })
 })

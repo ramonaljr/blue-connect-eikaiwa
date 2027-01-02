@@ -1,13 +1,12 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
-import { Timer, PlayCircle } from 'lucide-react'
 import { ExerciseRenderer } from './exercise-renderer'
 import { AssessmentResults } from './assessment-results'
+import { Countdown } from './exercises/exercise-parts'
 import type { CourseExercise } from '@/lib/types/database'
 
 interface FinalAssessmentProps {
@@ -26,6 +25,7 @@ export function FinalAssessment({
   locale,
   onComplete,
 }: FinalAssessmentProps) {
+  const t = useTranslations('courseTest')
   const [phase, setPhase] = useState<'start' | 'active' | 'results'>('start')
   const [currentIndex, setCurrentIndex] = useState(0)
   const [scores, setScores] = useState<number[]>([])
@@ -101,43 +101,28 @@ export function FinalAssessment({
     setTimeTaken(0)
   }
 
-  function formatTime(seconds: number) {
-    const m = Math.floor(seconds / 60)
-    const s = seconds % 60
-    return `${m}:${s.toString().padStart(2, '0')}`
-  }
-
   // Start screen
   if (phase === 'start') {
     return (
-      <Card className="mx-auto max-w-lg">
-        <CardHeader className="text-center">
-          <h2 className="text-2xl font-bold">最終テスト</h2>
-          <p className="text-muted-foreground">
-            コースの総合理解度を確認します
-          </p>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="space-y-3 rounded-lg bg-muted p-4 text-sm">
-            <div className="flex justify-between">
-              <span>問題数</span>
-              <span className="font-medium">{exercises.length}問</span>
+      <section className="mx-auto max-w-3xl rounded-[2rem] bg-ink p-6 text-ink-foreground md:p-10">
+        <h2 className="text-2xl font-bold md:text-3xl">{t('finalTitle')}</h2>
+        <p className="mt-2 text-base text-ink-muted md:text-lg">{t('finalBody')}</p>
+        <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-5">
+          {[
+            [t('questions'), exercises.length],
+            [t('limit'), t('minutes', { count: TIME_LIMIT_SECONDS / 60 })],
+            [t('pass'), t('passValue', { score: PASSING_SCORE })],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-base text-ink-muted">{label}</dt>
+              <dd className="text-xl font-bold tabular-nums">{value}</dd>
             </div>
-            <div className="flex justify-between">
-              <span>制限時間</span>
-              <span className="font-medium">30分</span>
-            </div>
-            <div className="flex justify-between">
-              <span>合格基準</span>
-              <span className="font-medium">70%以上</span>
-            </div>
-          </div>
-          <Button onClick={handleStart} className="w-full" size="lg">
-            <PlayCircle className="mr-2 h-5 w-5" />
-            開始
-          </Button>
-        </CardContent>
-      </Card>
+          ))}
+        </dl>
+        <Button size="xl" className="mt-8 bg-ink-foreground text-ink hover:bg-ink-foreground/90" onClick={handleStart}>
+          {t('start')}
+        </Button>
+      </section>
     )
   }
 
@@ -164,28 +149,15 @@ export function FinalAssessment({
 
   // Active assessment
   return (
-    <div className="space-y-4">
-      {/* Header bar */}
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-medium text-muted-foreground">
-          問題 {currentIndex + 1}/{exercises.length}
-        </span>
-        <Badge
-          variant={timeRemaining <= 60 ? 'destructive' : 'secondary'}
-          className="tabular-nums text-sm"
-        >
-          <Timer className="mr-1 h-4 w-4" />
-          {formatTime(timeRemaining)}
-        </Badge>
+    <div className="mx-auto max-w-3xl space-y-4">
+      <div className="flex items-center justify-between gap-4">
+        <p className="text-base text-muted-foreground tabular-nums">
+          {t('question', { current: currentIndex + 1, total: exercises.length })}
+        </p>
+        <Countdown seconds={timeRemaining} />
       </div>
+      <Progress value={(currentIndex / exercises.length) * 100} aria-hidden className="h-2" />
 
-      {/* Progress bar */}
-      <Progress
-        value={(currentIndex / exercises.length) * 100}
-        className="h-2"
-      />
-
-      {/* Current exercise */}
       <ExerciseRenderer
         key={exercises[currentIndex].id}
         exercise={exercises[currentIndex]}

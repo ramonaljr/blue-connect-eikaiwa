@@ -12,7 +12,7 @@ Complete production-depth implementation of all 8 learner dashboard modules: Das
 | Slice | Modules | Rationale |
 |-------|---------|-----------|
 | 1. Foundation | Settings + Dashboard | Establishes user identity, preferences, and the personalized hub |
-| 2. AI Learning | AI Chat + AI Voice + Voice Server | Core differentiator — AI-powered conversation practice |
+| 2. AI Learning | AI Chat + AI Voice | Core differentiator — AI-powered conversation practice |
 | 3. Structured Learning | Courses + Exercises + Adaptive Difficulty | Self-paced learning with full exercise suite |
 | 4. Live Learning | Tutors + Lessons + Booking + Daily.co | Human tutor marketplace and lesson management |
 | 5. Gamification | Progress + Achievements + XP/Streak | Wraps all modules with engagement and analytics |
@@ -112,7 +112,7 @@ CREATE TABLE daily_tips (
 
 ---
 
-## Slice 2: AI Learning — AI Chat + AI Voice + Voice Server
+## Slice 2: AI Learning — AI Chat + AI Voice
 
 ### AI Chat Module (Enhanced)
 
@@ -196,37 +196,55 @@ ALTER TABLE ai_conversations ADD COLUMN title text;
 - "Practice again" / "Try different scenario" buttons
 - Score saved to `ai_conversations` table
 
-#### Voice WebSocket Server
+#### Voice WebSocket Route
 ```
-Browser (MediaRecorder)
-  → WebSocket → Voice Server
-  → Deepgram STT (streaming)
-  → Claude API (streaming response)
-  → ElevenLabs TTS (streaming audio)
+Browser (MediaRecorder, one recording per utterance)
+  → WebSocket → /api/voice (Vercel Function)
+  → Deepgram STT
+  → Claude API
+  → ElevenLabs TTS
   → WebSocket → Browser (AudioContext playback)
 
-  Parallel: Azure Speech SDK → pronunciation assessment → WebSocket → Browser
+  Parallel: Azure Speech → pronunciation assessment → WebSocket → Browser
 ```
 
-- Server maintains session state: conversation history, scenario context, user preferences
-- Handles graceful disconnects and reconnection
-- Auth via JWT token passed on WebSocket handshake
-- Session recording stored to Supabase Storage (opt-in)
+`upgradeWebSocket()` from `@vercel/functions` needs the Vercel runtime, so local voice development uses `vercel dev`; `next dev` alone cannot serve the route.
 
-#### Voice Server Structure
+**Protocol** (types in `src/lib/voice/protocol.ts`)
+
+| Direction | Message |
+|-----------|---------|
+| Client → server | `start` (session settings, plus `sessionId` to resume), `slow_toggle`, `stop`, binary audio |
+| Server → client | `ready`, `transcript`, `response_text`, `pronunciation`, `slow_mode`, `no_speech`, `session_end`, `error`, binary audio |
+
+**Authentication**: the Supabase access token is passed as `?token=`, because browsers cannot set headers on a WebSocket. It is checked before any message is processed. Refused connections are closed with a code: 4001 (no token), 4003 (invalid token), 4004 (the plan has no AI voice).
+
+**Limits**
+- A function runs for at most 300s, the maximum on the Hobby plan. Sessions last up to 30 minutes, so they span several connections.
+- Recordings stop after 60s. The maximum message size is 1 MiB, since the 256 KiB default is too small for a long recording.
+
+**Reconnects**
+- 30s before the time limit the server finishes the current turn, saves the session and closes with 4010. The client reconnects at once with the `sessionId`. After any other drop it retries with exponential backoff, up to 6 times.
+- Session state is kept in `ai_conversations`, because a new connection may reach another function instance. Only the owner can resume a session.
+- A turn is saved before its reply is sent. The client sends unanswered recordings again, except those the saved conversation already contains.
+- XP is awarded on `stop` through `awardXP`, with the session id as `source_id`. The unique index on `xp_ledger` prevents a second award. A session in which nothing was said earns none.
+
+#### Voice Code Structure
 ```
-voice-server/
-  src/
-    index.ts          — WebSocket server entry
-    session.ts        — Session state management
-    deepgram.ts       — STT streaming client
-    claude.ts         — Claude API conversation
-    elevenlabs.ts     — TTS streaming client
-    azure-speech.ts   — Pronunciation assessment
-    auth.ts           — JWT verification
-  package.json
-  Dockerfile
+src/app/api/voice/route.ts  — Authentication and WebSocket upgrade
+src/lib/voice/
+  protocol.ts       — Messages, close codes and limits, shared with the browser
+  client.ts         — Browser connection: reconnects and resends
+  connection.ts     — Server side of one connection
+  session.ts        — Session state, saved in ai_conversations
+  auth.ts           — Token and plan check
+  deepgram.ts       — STT
+  claude.ts         — Claude API conversation
+  elevenlabs.ts     — TTS
+  azure-speech.ts   — Pronunciation assessment
 ```
+
+This replaces the standalone server in `voice-server/`, which was never deployed.
 
 #### New DB Additions
 ```sql
@@ -649,7 +667,7 @@ ALTER TABLE users ADD COLUMN weekly_email_opt_in boolean DEFAULT true;
 
 ### New API Routes
 - `/api/ai/chat` — Enhanced streaming with corrections
-- `/api/ai/voice/session` — Voice session management
+- `/api/voice` — Voice WebSocket
 - `/api/ai/grade` — Free response AI grading
 - `/api/ai/tip` — Daily tip generation
 - `/api/lessons/room` — Daily.co room creation (exists)
@@ -658,7 +676,6 @@ ALTER TABLE users ADD COLUMN weekly_email_opt_in boolean DEFAULT true;
 - `/api/stripe/checkout` — Credit purchase
 - `/api/export` — User data export
 
-### Voice Server
-- Complete WebSocket server: `voice-server/src/`
+### Voice
+- WebSocket route and session handling: `src/app/api/voice/route.ts`, `src/lib/voice/`
 - Deepgram, Claude, ElevenLabs, Azure Speech integration
-- Dockerfile for container builds

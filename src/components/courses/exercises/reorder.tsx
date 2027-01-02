@@ -1,13 +1,13 @@
 'use client'
 
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { ArrowDown, ArrowUp, Check, X } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
-import { CheckCircle, XCircle, Timer, ArrowUp, ArrowDown } from 'lucide-react'
-import { toast } from 'sonner'
+import { cn } from '@/lib/utils'
 import { submitExerciseAttempt } from '@/lib/actions/exercises'
 import type { CourseExercise } from '@/lib/types/database'
+import { Countdown, ExerciseCard, Feedback, exerciseText } from './exercise-parts'
 
 interface ReorderProps {
   exercise: CourseExercise
@@ -25,7 +25,8 @@ function shuffleArray<T>(array: T[]): T[] {
   return shuffled
 }
 
-export function Reorder({ exercise, locale, testMode: _testMode, onComplete }: ReorderProps) {
+export function Reorder({ exercise, locale, onComplete }: ReorderProps) {
+  const t = useTranslations('exercises')
   const correctOrder = exercise.correct_answer.split('|')
   const initialItems = useMemo(
     () => shuffleArray(exercise.options as string[]),
@@ -40,14 +41,7 @@ export function Reorder({ exercise, locale, testMode: _testMode, onComplete }: R
     exercise.time_limit_seconds ?? null
   )
 
-  const question =
-    locale === 'ja'
-      ? exercise.question_ja || exercise.question
-      : exercise.question
-  const explanation =
-    locale === 'ja'
-      ? exercise.explanation_ja || exercise.explanation
-      : exercise.explanation
+  const { question, explanation } = exerciseText(exercise, locale)
 
   const handleSubmitRef = useRef<() => void>(() => {})
 
@@ -111,18 +105,6 @@ export function Reorder({ exercise, locale, testMode: _testMode, onComplete }: R
     setPositionResults(results)
     setSubmitted(true)
 
-    if (score === 100) {
-      toast.success(locale === 'ja' ? '全問正解！' : 'Perfect order!')
-    } else if (score > 0) {
-      toast.info(
-        locale === 'ja'
-          ? `${correctCount}/${items.length} 正しい位置`
-          : `${correctCount}/${items.length} in correct position`
-      )
-    } else {
-      toast.error(locale === 'ja' ? '不正解' : 'Incorrect')
-    }
-
     submitExerciseAttempt({
       exerciseId: exercise.id,
       score,
@@ -137,128 +119,98 @@ export function Reorder({ exercise, locale, testMode: _testMode, onComplete }: R
     })
 
     onComplete(score)
-  }, [submitted, items, correctOrder, locale, exercise, timeLeft, onComplete])
+  }, [submitted, items, correctOrder, exercise, timeLeft, onComplete])
 
   handleSubmitRef.current = handleSubmit
 
+  const correctCount = positionResults.filter(Boolean).length
+  const allCorrect = submitted && correctCount === items.length
+
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center gap-2">
-          <Badge variant="outline">reorder</Badge>
-          {submitted && (
-            positionResults.every(Boolean) ? (
-              <Badge className="bg-success">
-                <CheckCircle className="mr-1 h-3 w-3" /> 正解
-              </Badge>
+    <ExerciseCard
+      kind={t('kinds.reorder')}
+      question={question}
+      aside={timeLeft !== null && !submitted && <Countdown seconds={timeLeft} />}
+    >
+      {!submitted && <p className="text-base text-muted-foreground">{t('reorderHelp')}</p>}
+
+      <ol className="space-y-2.5">
+        {items.map((item, index) => (
+          <li
+            key={`${item}-${index}`}
+            className={cn(
+              'flex min-h-13 items-center rounded-2xl border pr-1',
+              submitted
+                ? positionResults[index]
+                  ? 'border-success bg-success/10'
+                  : 'border-destructive bg-destructive/10'
+                : selectedIndex === index
+                  ? 'border-primary bg-accent'
+                  : 'border-input'
+            )}
+          >
+            <button
+              type="button"
+              onClick={() => handleItemClick(index)}
+              aria-pressed={selectedIndex === index}
+              disabled={submitted}
+              className="flex min-h-13 min-w-0 flex-1 items-center gap-3 rounded-2xl px-4 py-3 text-left text-base font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              <span className="w-5 shrink-0 text-muted-foreground tabular-nums">{index + 1}</span>
+              <span className="min-w-0 break-words">{item}</span>
+            </button>
+
+            {submitted ? (
+              positionResults[index] ? (
+                <Check className="mr-3 size-5 shrink-0 text-success" aria-label={t('correct')} />
+              ) : (
+                <X className="mr-3 size-5 shrink-0 text-destructive" aria-label={t('wrong')} />
+              )
             ) : (
-              <Badge variant="destructive">
-                <XCircle className="mr-1 h-3 w-3" /> 不正解
-              </Badge>
-            )
-          )}
-          {timeLeft !== null && !submitted && (
-            <Badge variant="secondary" className="ml-auto">
-              <Timer className="mr-1 h-3 w-3" />
-              {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
-            </Badge>
-          )}
-        </div>
-        <CardTitle className="text-base">{question}</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="space-y-2">
-          {items.map((item, index) => {
-            const isSelected = selectedIndex === index
-            const isCorrectPosition = positionResults[index]
-
-            let className =
-              'flex w-full items-center gap-2 rounded-lg border-2 p-3 text-sm transition-colors '
-
-            if (submitted && isCorrectPosition === true) {
-              className += 'border-success bg-success/10'
-            } else if (submitted && isCorrectPosition === false) {
-              className += 'border-destructive bg-destructive/10'
-            } else if (isSelected) {
-              className += 'border-primary bg-primary/10'
-            } else {
-              className += 'border-muted hover:bg-muted'
-            }
-
-            return (
-              <div key={`${item}-${index}`} className={className}>
-                <button
-                  onClick={() => handleItemClick(index)}
-                  className="flex-1 text-left"
-                  disabled={submitted}
+              <>
+                <Button
+                  variant="ghost"
+                  size="icon-lg"
+                  onClick={() => moveItem(index, 'up')}
+                  disabled={index === 0}
+                  aria-label={t('moveUp', { item })}
                 >
-                  <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-muted text-xs font-medium">
-                    {index + 1}
-                  </span>
-                  {item}
-                </button>
+                  <ArrowUp className="size-5" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon-lg"
+                  onClick={() => moveItem(index, 'down')}
+                  disabled={index === items.length - 1}
+                  aria-label={t('moveDown', { item })}
+                >
+                  <ArrowDown className="size-5" />
+                </Button>
+              </>
+            )}
+          </li>
+        ))}
+      </ol>
 
-                {!submitted && (
-                  <div className="flex flex-col gap-0.5">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        moveItem(index, 'up')
-                      }}
-                      disabled={index === 0}
-                      className="rounded p-0.5 hover:bg-muted disabled:opacity-30"
-                      aria-label="Move up"
-                    >
-                      <ArrowUp className="h-4 w-4" />
-                    </button>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        moveItem(index, 'down')
-                      }}
-                      disabled={index === items.length - 1}
-                      className="rounded p-0.5 hover:bg-muted disabled:opacity-30"
-                      aria-label="Move down"
-                    >
-                      <ArrowDown className="h-4 w-4" />
-                    </button>
-                  </div>
-                )}
+      <Feedback
+        show={submitted}
+        tone={allCorrect ? 'good' : correctCount > 0 ? 'partial' : 'bad'}
+        title={
+          allCorrect
+            ? t('correct')
+            : correctCount > 0
+              ? t('partial', { correct: correctCount, total: items.length })
+              : t('wrong')
+        }
+        answer={allCorrect ? undefined : { label: t('correctOrder'), text: correctOrder.join(' → ') }}
+        explanation={explanation}
+      />
 
-                {submitted && (
-                  <span>
-                    {isCorrectPosition ? (
-                      <CheckCircle className="h-4 w-4 text-success" />
-                    ) : (
-                      <XCircle className="h-4 w-4 text-destructive" />
-                    )}
-                  </span>
-                )}
-              </div>
-            )
-          })}
-        </div>
-
-        {!submitted && (
-          <Button onClick={handleSubmit}>回答する</Button>
-        )}
-
-        {submitted && explanation && (
-          <div className="rounded-lg bg-muted p-4 text-sm">
-            <p className="font-medium">解説:</p>
-            <p>{explanation}</p>
-          </div>
-        )}
-
-        {submitted && !positionResults.every(Boolean) && (
-          <div className="rounded-lg border border-muted p-4 text-sm">
-            <p className="font-medium">
-              {locale === 'ja' ? '正しい順番:' : 'Correct order:'}
-            </p>
-            <p className="mt-1">{correctOrder.join(' → ')}</p>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+      {!submitted && (
+        <Button size="xl" onClick={handleSubmit}>
+          {t('check')}
+        </Button>
+      )}
+    </ExerciseCard>
   )
 }

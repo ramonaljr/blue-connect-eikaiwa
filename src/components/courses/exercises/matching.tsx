@@ -1,13 +1,18 @@
 'use client'
 
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
-import { CheckCircle, XCircle, Timer } from 'lucide-react'
-import { toast } from 'sonner'
 import { submitExerciseAttempt } from '@/lib/actions/exercises'
 import type { CourseExercise } from '@/lib/types/database'
+import {
+  Countdown,
+  ExerciseCard,
+  Feedback,
+  exerciseText,
+  optionClass,
+  type OptionState,
+} from './exercise-parts'
 
 interface MatchingProps {
   exercise: CourseExercise
@@ -21,15 +26,6 @@ interface MatchPair {
   right: string
 }
 
-const MATCH_COLORS = [
-  'border-chart-1 bg-chart-1/15',
-  'border-chart-4 bg-chart-4/15',
-  'border-chart-3 bg-chart-3/15',
-  'border-chart-5 bg-chart-5/15',
-  'border-chart-2 bg-chart-2/15',
-  'border-foreground bg-foreground/15',
-]
-
 function shuffleArray<T>(array: T[]): T[] {
   const shuffled = [...array]
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -39,7 +35,8 @@ function shuffleArray<T>(array: T[]): T[] {
   return shuffled
 }
 
-export function Matching({ exercise, locale, testMode: _testMode, onComplete }: MatchingProps) {
+export function Matching({ exercise, locale, onComplete }: MatchingProps) {
+  const t = useTranslations('exercises')
   const pairs = exercise.options as MatchPair[]
   const shuffledRight = useMemo(
     () => shuffleArray(pairs.map((p) => p.right)),
@@ -54,14 +51,7 @@ export function Matching({ exercise, locale, testMode: _testMode, onComplete }: 
     exercise.time_limit_seconds ?? null
   )
 
-  const question =
-    locale === 'ja'
-      ? exercise.question_ja || exercise.question
-      : exercise.question
-  const explanation =
-    locale === 'ja'
-      ? exercise.explanation_ja || exercise.explanation
-      : exercise.explanation
+  const { question, explanation } = exerciseText(exercise, locale)
 
   const handleSubmitRef = useRef<() => void>(() => {})
 
@@ -82,18 +72,14 @@ export function Matching({ exercise, locale, testMode: _testMode, onComplete }: 
     return () => clearInterval(interval)
   }, [timeLeft, submitted])
 
-  function getMatchColorIndex(left: string): number {
-    const matchedLefts = Array.from(matches.keys())
-    return matchedLefts.indexOf(left) % MATCH_COLORS.length
-  }
+  // Pairs are numbered by their place in the left column, so the two halves of
+  // a match can be told apart without relying on colour.
+  const pairNumber = (left: string) => pairs.findIndex((p) => p.left === left) + 1
 
-  function getMatchColorForRight(right: string): number {
-    for (const [left, matchedRight] of matches) {
-      if (matchedRight === right) {
-        return getMatchColorIndex(left)
-      }
-    }
-    return -1
+  function stateOf(left: string | undefined): OptionState {
+    if (left === undefined) return 'idle'
+    if (submitted) return results.get(left) ? 'correct' : 'wrong'
+    return matches.has(left) || selectedLeft === left ? 'selected' : 'idle'
   }
 
   function handleLeftClick(left: string) {
@@ -150,18 +136,6 @@ export function Matching({ exercise, locale, testMode: _testMode, onComplete }: 
     setResults(resultMap)
     setSubmitted(true)
 
-    if (score === 100) {
-      toast.success(locale === 'ja' ? '全問正解！' : 'All correct!')
-    } else if (score > 0) {
-      toast.info(
-        locale === 'ja'
-          ? `${correctCount}/${pairs.length} 正解`
-          : `${correctCount}/${pairs.length} correct`
-      )
-    } else {
-      toast.error(locale === 'ja' ? '不正解' : 'Incorrect')
-    }
-
     submitExerciseAttempt({
       exerciseId: exercise.id,
       score,
@@ -176,134 +150,88 @@ export function Matching({ exercise, locale, testMode: _testMode, onComplete }: 
     })
 
     onComplete(score)
-  }, [submitted, pairs, matches, locale, exercise, timeLeft, onComplete])
+  }, [submitted, pairs, matches, exercise, timeLeft, onComplete])
 
   handleSubmitRef.current = handleSubmit
 
   const allMatched = matches.size === pairs.length
+  const correctCount = Array.from(results.values()).filter(Boolean).length
+  const allCorrect = submitted && correctCount === pairs.length
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center gap-2">
-          <Badge variant="outline">matching</Badge>
-          {submitted && (
-            results.size > 0 &&
-            Array.from(results.values()).every(Boolean) ? (
-              <Badge className="bg-success text-background">
-                <CheckCircle className="mr-1 h-3 w-3" /> 正解
-              </Badge>
-            ) : submitted ? (
-              <Badge variant="destructive">
-                <XCircle className="mr-1 h-3 w-3" /> 不正解
-              </Badge>
-            ) : null
-          )}
-          {timeLeft !== null && !submitted && (
-            <Badge variant="secondary" className="ml-auto">
-              <Timer className="mr-1 h-3 w-3" />
-              {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
-            </Badge>
-          )}
+    <ExerciseCard
+      kind={t('kinds.matching')}
+      question={question}
+      aside={timeLeft !== null && !submitted && <Countdown seconds={timeLeft} />}
+    >
+      {!submitted && <p className="text-base text-muted-foreground">{t('matchHelp')}</p>}
+
+      <div className="grid grid-cols-2 gap-2.5 md:gap-4">
+        <div className="space-y-2.5">
+          {pairs.map((pair) => (
+            <button
+              key={pair.left}
+              type="button"
+              onClick={() => handleLeftClick(pair.left)}
+              aria-pressed={selectedLeft === pair.left}
+              disabled={submitted}
+              className={optionClass(stateOf(pair.left))}
+            >
+              <span className="min-w-0 break-words">{pair.left}</span>
+              {matches.has(pair.left) && <PairNumber number={pairNumber(pair.left)} />}
+            </button>
+          ))}
         </div>
-        <CardTitle className="text-base">{question}</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="grid grid-cols-2 gap-4">
-          {/* Left column */}
-          <div className="space-y-2">
-            {pairs.map((pair) => {
-              const isMatched = matches.has(pair.left)
-              const isSelected = selectedLeft === pair.left
-              const colorIndex = isMatched ? getMatchColorIndex(pair.left) : -1
-              const isCorrect = results.get(pair.left)
-
-              let className =
-                'w-full rounded-lg border-2 p-3 text-left text-sm transition-colors '
-
-              if (submitted && isCorrect === true) {
-                className += 'border-success bg-success/10'
-              } else if (submitted && isCorrect === false) {
-                className += 'border-destructive bg-destructive/10'
-              } else if (isSelected) {
-                className += 'border-primary bg-primary/10'
-              } else if (isMatched && colorIndex >= 0) {
-                className += MATCH_COLORS[colorIndex]
-              } else {
-                className += 'border-muted hover:bg-muted'
-              }
-
-              return (
-                <button
-                  key={pair.left}
-                  onClick={() => handleLeftClick(pair.left)}
-                  className={className}
-                  disabled={submitted}
-                >
-                  {pair.left}
-                </button>
-              )
-            })}
-          </div>
-
-          {/* Right column */}
-          <div className="space-y-2">
-            {shuffledRight.map((right) => {
-              const colorIndex = getMatchColorForRight(right)
-              const isMatched = colorIndex >= 0
-
-              // Find the left item matched to this right item for result checking
-              let matchedLeft: string | null = null
-              for (const [left, matchedRight] of matches) {
-                if (matchedRight === right) {
-                  matchedLeft = left
-                  break
-                }
-              }
-              const isCorrect = matchedLeft ? results.get(matchedLeft) : undefined
-
-              let className =
-                'w-full rounded-lg border-2 p-3 text-left text-sm transition-colors '
-
-              if (submitted && isCorrect === true) {
-                className += 'border-success bg-success/10'
-              } else if (submitted && isCorrect === false) {
-                className += 'border-destructive bg-destructive/10'
-              } else if (isMatched && colorIndex >= 0) {
-                className += MATCH_COLORS[colorIndex]
-              } else if (selectedLeft !== null && !isMatched) {
-                className += 'border-muted hover:border-primary hover:bg-primary/10 cursor-pointer'
-              } else {
-                className += 'border-muted'
-              }
-
-              return (
-                <button
-                  key={right}
-                  onClick={() => handleRightClick(right)}
-                  className={className}
-                  disabled={submitted}
-                >
-                  {right}
-                </button>
-              )
-            })}
-          </div>
+        <div className="space-y-2.5">
+          {shuffledRight.map((right) => {
+            const left = Array.from(matches).find(([, r]) => r === right)?.[0]
+            return (
+              <button
+                key={right}
+                type="button"
+                onClick={() => handleRightClick(right)}
+                disabled={submitted}
+                className={optionClass(stateOf(left))}
+              >
+                <span className="min-w-0 break-words">{right}</span>
+                {left !== undefined && <PairNumber number={pairNumber(left)} />}
+              </button>
+            )
+          })}
         </div>
+      </div>
 
-        {!submitted && (
-          <Button onClick={handleSubmit} disabled={!allMatched}>
-            回答する
-          </Button>
-        )}
+      <Feedback
+        show={submitted}
+        tone={allCorrect ? 'good' : correctCount > 0 ? 'partial' : 'bad'}
+        title={
+          allCorrect
+            ? t('correct')
+            : correctCount > 0
+              ? t('partial', { correct: correctCount, total: pairs.length })
+              : t('wrong')
+        }
+        explanation={explanation}
+      />
 
-        {submitted && explanation && (
-          <div className="rounded-lg bg-muted p-4 text-sm">
-            <p className="font-medium">解説:</p>
-            <p>{explanation}</p>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+      {!submitted && (
+        <Button size="xl" onClick={handleSubmit} disabled={!allMatched}>
+          {t('check')}
+        </Button>
+      )}
+    </ExerciseCard>
+  )
+}
+
+function PairNumber({ number }: { number: number }) {
+  const t = useTranslations('exercises')
+  return (
+    <span
+      role="img"
+      aria-label={t('pair', { number })}
+      className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground tabular-nums"
+    >
+      {number}
+    </span>
   )
 }

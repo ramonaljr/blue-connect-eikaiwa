@@ -1,10 +1,12 @@
 'use client'
 
 import { useState, useCallback, useMemo } from 'react'
+import { useTranslations } from 'next-intl'
 import { useVoiceSession } from '@/hooks/use-voice-session'
 import { PronunciationScoreBadge } from './pronunciation-score-badge'
 import { SessionSummary } from './session-summary'
 import { SessionTimer } from './session-timer'
+import { VoiceStatusBanner } from './voice-status-banner'
 import { WaveformVisualizer } from './waveform-visualizer'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -14,9 +16,7 @@ import {
   Volume2,
   SkipForward,
   LogOut,
-  AlertCircle,
 } from 'lucide-react'
-import { createClient } from '@/lib/supabase/client'
 
 type FlowState = 'idle' | 'active' | 'summary'
 
@@ -30,9 +30,6 @@ interface PronunciationPracticeProps {
     tier: string
   }
 }
-
-const VOICE_SERVER_URL =
-  process.env.NEXT_PUBLIC_VOICE_SERVER_URL ?? 'ws://localhost:8080'
 
 // Sample phrases grouped by level
 const PRACTICE_PHRASES: Record<string, string[]> = {
@@ -79,9 +76,10 @@ const PRACTICE_PHRASES: Record<string, string[]> = {
 }
 
 export function PronunciationPractice({ user }: PronunciationPracticeProps) {
+  const t = useTranslations('voiceUi.pronunciation')
   const [flowState, setFlowState] = useState<FlowState>('idle')
   const [phraseIndex, setPhraseIndex] = useState(0)
-  const voice = useVoiceSession({ serverUrl: VOICE_SERVER_URL })
+  const voice = useVoiceSession()
 
   const maxMinutes = user.tier === 'premium' ? 30 : 15
 
@@ -102,16 +100,8 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
     return flowState
   }, [voice.sessionSummary, flowState])
 
-  const handleStart = useCallback(async () => {
-    const supabase = createClient()
-    const {
-      data: { session },
-    } = await supabase.auth.getSession()
-    const token = session?.access_token
-    if (!token) return
-
-    await voice.connect({
-      token,
+  const handleStart = useCallback(() => {
+    voice.connect({
       mode: 'pronunciation_practice',
       level: user.englishLevel,
       name: user.displayName,
@@ -137,15 +127,17 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
     setPhraseIndex((prev) => prev + 1)
   }, [])
 
-  const handleEndSession = useCallback(() => {
-    voice.endSession()
-  }, [voice])
-
   const handlePracticeAgain = useCallback(() => {
     voice.disconnect()
     setPhraseIndex(0)
     setFlowState('idle')
   }, [voice])
+
+  const handleEndSession = useCallback(() => {
+    // After a lost connection there is no summary to wait for.
+    if (voice.status === 'failed') handlePracticeAgain()
+    else voice.endSession()
+  }, [voice, handlePracticeAgain])
 
   if (effectiveState === 'summary' && voice.sessionSummary) {
     return (
@@ -161,25 +153,25 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
     return (
       <div className="flex flex-col items-center justify-center space-y-6 py-12">
         <div className="text-center">
-          <h2 className="text-xl font-bold">発音練習</h2>
+          <h2 className="text-xl font-bold">{t('title')}</h2>
           <p className="mt-2 max-w-md text-sm text-muted-foreground">
-            表示されるフレーズを声に出して練習しましょう。AIがあなたの発音をスコアリングします。
+            {t('intro')}
           </p>
         </div>
 
         <Card className="w-full max-w-md">
           <CardContent className="pt-6">
             <p className="text-center text-sm text-muted-foreground">
-              レベル: {user.englishLevel}
+              {t('level', { level: user.englishLevel })}
             </p>
             <p className="mt-2 text-center text-lg font-medium">
-              {phrases.length} フレーズを練習できます
+              {t('phraseCount', { count: phrases.length })}
             </p>
           </CardContent>
         </Card>
 
         <Button size="lg" onClick={handleStart}>
-          練習を始める
+          {t('start')}
         </Button>
       </div>
     )
@@ -191,23 +183,15 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
       {/* Header */}
       <div className="flex items-center justify-between border-b px-4 py-2">
         <h3 className="text-sm font-medium text-muted-foreground">
-          発音練習 — フレーズ {(phraseIndex % phrases.length) + 1} /{' '}
-          {phrases.length}
+          {t('activeTitle', {
+            current: (phraseIndex % phrases.length) + 1,
+            total: phrases.length,
+          })}
         </h3>
         <SessionTimer maxMinutes={maxMinutes} />
       </div>
 
-      {/* Error banner */}
-      {voice.error && (
-        <div className="flex items-center gap-2 bg-destructive/10 px-4 py-2 text-sm text-destructive">
-          <AlertCircle className="h-4 w-4 shrink-0" />
-          <span>
-            {voice.error === 'WebSocket connection error'
-              ? '接続エラーが発生しました。もう一度お試しください。'
-              : voice.error}
-          </span>
-        </div>
-      )}
+      <VoiceStatusBanner status={voice.status} notice={voice.notice} />
 
       {/* Main area */}
       <div className="flex flex-1 flex-col items-center justify-center gap-8 px-4">
@@ -232,10 +216,10 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
             <PronunciationScoreBadge score={lastScore} size="md" />
             <p className="text-sm text-muted-foreground">
               {lastScore >= 80
-                ? '素晴らしい発音です！'
+                ? t('scoreGreat')
                 : lastScore >= 60
-                  ? 'いい調子です。もう少し練習しましょう。'
-                  : 'もう一度挑戦してみましょう。'}
+                  ? t('scoreGood')
+                  : t('scoreRetry')}
             </p>
           </div>
         )}
@@ -248,10 +232,10 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
           size="sm"
           onClick={handleListen}
           disabled={voice.isAISpeaking}
-          title="お手本を聞く"
+          title={t('listenTitle')}
         >
           <Volume2 className="mr-1.5 h-4 w-4" />
-          聞く
+          {t('listen')}
         </Button>
 
         <Button
@@ -261,7 +245,7 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
           onClick={
             voice.isRecording ? voice.stopRecording : voice.startRecording
           }
-          disabled={voice.isAISpeaking}
+          disabled={voice.isAISpeaking || voice.status === 'failed'}
         >
           {voice.isRecording ? (
             <MicOff className="h-6 w-6" />
@@ -274,15 +258,15 @@ export function PronunciationPractice({ user }: PronunciationPracticeProps) {
           variant="outline"
           size="sm"
           onClick={handleNext}
-          title="次のフレーズ"
+          title={t('nextTitle')}
         >
           <SkipForward className="mr-1.5 h-4 w-4" />
-          次へ
+          {t('next')}
         </Button>
 
         <Button variant="outline" size="sm" onClick={handleEndSession}>
           <LogOut className="mr-1.5 h-4 w-4" />
-          終了
+          {t('end')}
         </Button>
       </div>
     </div>
