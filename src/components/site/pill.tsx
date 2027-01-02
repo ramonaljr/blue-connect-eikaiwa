@@ -13,7 +13,7 @@ const tones = {
 export type PillTone = keyof typeof tones
 
 export const pillClass =
-  'group/pill inline-flex min-h-13 w-fit items-center gap-3 rounded-full py-3 pr-3 pl-5 text-[0.9375rem] leading-tight font-bold outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2'
+  'group/pill inline-flex min-h-13 w-fit items-center gap-3 rounded-full py-3 pr-3 pl-5 text-[0.9375rem] leading-tight font-bold outline-none transition-[background-color,color,transform,box-shadow] duration-200 ease-out active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none'
 
 export function pillTone(tone: PillTone) {
   return tones[tone][0]

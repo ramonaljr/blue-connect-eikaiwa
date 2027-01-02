@@ -13,12 +13,16 @@ export default function NotFound() {
     <>
       <section className="site-wrap grid items-center gap-12 pt-28 pb-14 lg:grid-cols-[1fr_35rem] lg:pt-42 lg:pb-24">
         <div className="flex flex-col items-start gap-5">
-          <h1 className="type-display">{t('title')}</h1>
-          <p>{t('body')}</p>
-          <div className="flex flex-wrap gap-3">
+          <Pop from={{ opacity: 0, y: 18 }} duration={0.7} bounce={0.15}>
+            <h1 className="type-display">{t('title')}</h1>
+          </Pop>
+          <Pop from={{ opacity: 0, y: 14 }} duration={0.65} bounce={0.15} delay={0.08}>
+            <p>{t('body')}</p>
+          </Pop>
+          <Pop from={{ opacity: 0, y: 14 }} duration={0.65} bounce={0.15} delay={0.14} className="flex flex-wrap gap-3">
             <PillLink href="/" tone="dark">{t('home')}</PillLink>
             <PillLink href="/courses" tone="outlineDark">{t('courses')}</PillLink>
-          </div>
+          </Pop>
         </div>
         <div className="relative overflow-hidden rounded-[20px]">
           <Image src={desk} alt={t('photo')} preload sizes="(min-width: 1024px) 560px, 92vw" className="aspect-[560/595] w-full object-cover brightness-75" />

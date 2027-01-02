@@ -26,7 +26,7 @@ function Card({ index, count, progress, children }: { index: number; count: numb
 export function StackingCards({ items }: { items: { key: string; node: React.ReactNode }[] }) {
   const list = useRef<HTMLUListElement>(null)
   const { scrollYProgress } = useScroll({ target: list, offset: [`start ${TOP}px`, `end ${TOP}px`] })
-  const progress = useSpring(scrollYProgress, { stiffness: 500, damping: 60 })
+  const progress = useSpring(scrollYProgress, { stiffness: 380, damping: 48 })
   return (
     <ul ref={list} className="relative flex flex-col gap-5 lg:gap-10">
       {items.map(({ key, node }, index) => (

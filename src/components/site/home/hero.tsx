@@ -21,15 +21,21 @@ export function Hero() {
 
       <div className="site-wrap grid items-center gap-14 pt-32 pb-24 lg:min-h-[47.5rem] lg:grid-cols-[1.08fr_1fr] lg:gap-8 lg:pt-44 lg:pb-24">
         <div className="flex flex-col items-start gap-6">
-          <Eyebrow>{t('hero.eyebrow')}</Eyebrow>
-          <h1 className="type-display">
-            {t('hero.title')} <Highlight>{t('hero.highlight')}</Highlight>
-          </h1>
-          <p className="max-w-125 text-ink-muted">{t('hero.body')}</p>
-          <div className="flex flex-wrap gap-3">
+          <Pop from={{ opacity: 0, y: 14 }} duration={0.6} bounce={0.15}>
+            <Eyebrow>{t('hero.eyebrow')}</Eyebrow>
+          </Pop>
+          <Pop from={{ opacity: 0, y: 18 }} duration={0.75} bounce={0.15} delay={0.06}>
+            <h1 className="type-display">
+              {t('hero.title')} <Highlight>{t('hero.highlight')}</Highlight>
+            </h1>
+          </Pop>
+          <Pop from={{ opacity: 0, y: 16 }} duration={0.75} bounce={0.15} delay={0.12}>
+            <p className="max-w-125 text-ink-muted">{t('hero.body')}</p>
+          </Pop>
+          <Pop from={{ opacity: 0, y: 14 }} duration={0.7} bounce={0.15} delay={0.18} className="flex flex-wrap gap-3">
             <PillLink href="/signup" tone="light">{t('common.start')}</PillLink>
             <PillLink href="/courses" tone="outline">{t('hero.courses')}</PillLink>
-          </div>
+          </Pop>
         </div>
 
         <div className="relative mx-auto h-[27rem] w-full max-w-[22rem] sm:h-[37.5rem] sm:max-w-[31.5rem]">
@@ -50,18 +56,22 @@ export function Hero() {
             <Image src={person} alt={t('hero.photo')} sizes="(min-width: 640px) 380px, 270px" preload className="size-full object-cover object-[50%_35%]" />
           </Pop>
 
-          <Pop from={{ scale: 0 }} rotate={-2} delay={0.5} className="absolute bottom-0 left-[10%] w-[66%] rounded-[16px] bg-white p-4 text-ink shadow-[0_12px_40px_rgb(8_18_60/0.18)] sm:p-5">
-            <p className="flex items-center gap-2 text-lg leading-tight font-bold sm:text-2xl">
-              {t('hero.cardTitle')}
-              <CircleCheck className="size-5 text-[#4a9a14]" aria-hidden="true" />
-            </p>
-            <p lang="en" className="mt-1.5 text-sm text-muted-foreground">{t('hero.cardLine1')}</p>
-            <p lang="ja" className="text-sm text-muted-foreground">{t('hero.cardLine2')}</p>
+          <Pop from={{ scale: 0 }} rotate={-2} delay={0.5} className="absolute bottom-0 left-[10%] w-[66%]">
+            <div className="site-float rounded-[16px] bg-white p-4 text-ink shadow-[0_12px_40px_rgb(8_18_60/0.18)] sm:p-5">
+              <p className="flex items-center gap-2 text-lg leading-tight font-bold sm:text-2xl">
+                {t('hero.cardTitle')}
+                <CircleCheck className="size-5 text-[#4a9a14]" aria-hidden="true" />
+              </p>
+              <p lang="en" className="mt-1.5 text-sm text-muted-foreground">{t('hero.cardLine1')}</p>
+              <p lang="ja" className="text-sm text-muted-foreground">{t('hero.cardLine2')}</p>
+            </div>
           </Pop>
 
-          <Pop from={{ scale: 0 }} delay={0.7} bounce={0.4} className="absolute right-0 bottom-[23%] flex items-center gap-2 rounded-full bg-white px-3.5 py-2.5 text-sm whitespace-nowrap text-ink shadow-[0_8px_24px_rgb(8_18_60/0.18)] sm:-right-6">
-            <Video className="size-5 text-primary" aria-hidden="true" />
-            {t('hero.online')}
+          <Pop from={{ scale: 0 }} delay={0.7} bounce={0.4} className="absolute right-0 bottom-[23%] sm:-right-6">
+            <div className="site-float-slow flex items-center gap-2 rounded-full bg-white px-3.5 py-2.5 text-sm whitespace-nowrap text-ink shadow-[0_8px_24px_rgb(8_18_60/0.18)]">
+              <Video className="size-5 text-primary" aria-hidden="true" />
+              {t('hero.online')}
+            </div>
           </Pop>
 
           <Pop from={{ scale: 0 }} bounce={0.5} delay={0.5} className="absolute top-[30%] -left-6 hidden text-white/90 sm:-left-26 lg:block">

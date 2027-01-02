@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { Minus } from 'lucide-react'
 import why1 from '@/assets/art/why-1.webp'
 import why2 from '@/assets/art/why-2.webp'
 import why3 from '@/assets/art/why-3.webp'
@@ -12,6 +11,7 @@ import { cn } from '@/lib/utils'
 import { Doodle } from './doodle'
 import { Pop, RisingPanel } from './motion'
 import { PillLink } from './pill'
+import { ProgramTopics } from './program-topics'
 import { SectionHead } from './section'
 import { Eyebrow } from './tape'
 
@@ -125,30 +125,19 @@ export function ProgramPanel({ program, soon }: Props & { soon: boolean }) {
               </div>
             </div>
           </div>
-          <details open className="group rounded-[18px] bg-white p-5 md:p-7">
-            <summary className="type-card flex min-h-11 cursor-pointer list-none items-center justify-between rounded-md text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
-              {t('detail.panel.topics')}
-              <Minus className="size-5 group-not-open:rotate-90" aria-hidden="true" />
-            </summary>
-            {soon && (
-              <div className="mt-4 rounded-[14px] border border-[#e2c33a] bg-[#fff9d6] p-4 text-sm">
-                <p className="font-bold">{t('detail.soonTitle')}</p>
-                <p className="mt-1">{t('detail.soonBody')}</p>
-                <PillLink href="/courses/ai-chat" tone="outlineDark" className="mt-3">{t('detail.soonLink')}</PillLink>
-              </div>
-            )}
-            <ol className="mt-5 flex flex-col gap-6">
-              {(['1', '2', '3', '4', '5'] as const).map((n) => (
-                <li key={n} className="grid grid-cols-[3rem_1fr]">
-                  <span aria-hidden="true" className="font-bold text-primary tabular-nums">0{n}</span>
-                  <div>
-                    <h4 className="font-bold">{t(`${p}.topics.${n}.title`)}</h4>
-                    <p className="mt-1 text-sm text-muted-foreground">{t(`${p}.topics.${n}.body`)}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </details>
+          <ProgramTopics
+            title={t('detail.panel.topics')}
+            soon={soon ? {
+              title: t('detail.soonTitle'),
+              body: t('detail.soonBody'),
+              cta: <PillLink href="/courses/ai-chat" tone="outlineDark" className="mt-3">{t('detail.soonLink')}</PillLink>,
+            } : undefined}
+            topics={(['1', '2', '3', '4', '5'] as const).map((n) => ({
+              num: `0${n}`,
+              title: t(`${p}.topics.${n}.title`),
+              body: t(`${p}.topics.${n}.body`),
+            }))}
+          />
         </div>
       </div>
     </section>

@@ -178,6 +178,16 @@
 .site-spin {
   animation: spin 1.4s linear infinite;
 }
+.site-float {
+  animation: site-float 6.4s ease-in-out infinite;
+}
+.site-float-slow {
+  animation: site-float 7.6s ease-in-out -1.8s infinite;
+}
+@keyframes site-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
 
 /* Hidden scrollbar for the swipeable rows; arrows and keys still work. */
 .site-rail {
@@ -189,7 +199,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .site-hero-in,
-  .site-spin {
+  .site-spin,
+  .site-float,
+  .site-float-slow {
     animation: none;
   }
 }

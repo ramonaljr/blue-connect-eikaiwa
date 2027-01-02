@@ -33,11 +33,21 @@ export function WavyMarquee({ words, wavelength = 1900 }: { words: string[]; wav
     let phase = 0
     let offset = 0
     let length = 0
+    let disposed = false
+
+    function measureLength() {
+      const measured = text.current?.getComputedTextLength() ?? 0
+      if (measured > 0) {
+        if (length > 0) offset = offset % (measured / REPEATS)
+        length = measured / REPEATS
+      }
+    }
+
     function draw(now: number) {
       const seconds = last ? Math.min(0.05, (now - last) / 1000) : 0
       last = now
       phase += 30 * seconds
-      if (!length) length = (text.current?.getComputedTextLength() ?? 0) / REPEATS
+      if (!length) measureLength()
       if (length) offset = (offset + 40 * seconds) % length
       const d = wave(phase, wavelength)
       band.current?.setAttribute('d', d)
@@ -45,6 +55,11 @@ export function WavyMarquee({ words, wavelength = 1900 }: { words: string[]; wav
       run.current?.setAttribute('startOffset', String(-offset))
       frame = requestAnimationFrame(draw)
     }
+
+    document.fonts?.ready.then(() => {
+      if (!disposed) measureLength()
+    })
+
     const observer = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame)
       last = 0
@@ -52,6 +67,7 @@ export function WavyMarquee({ words, wavelength = 1900 }: { words: string[]; wav
     })
     if (svg.current) observer.observe(svg.current)
     return () => {
+      disposed = true
       observer.disconnect()
       cancelAnimationFrame(frame)
     }

@@ -45,7 +45,7 @@ export function PinnedRow({ label, previous, next, items }: PinnedRowProps) {
   }, [])
 
   const { scrollYProgress } = useScroll({ target: outer, offset: [`start ${TOP}px`, `end ${TOP + size.height}px`] })
-  const x = useSpring(useTransform(scrollYProgress, [0, 1], [0, -size.distance]), { stiffness: 260, damping: 40, mass: 0.6 })
+  const x = useSpring(useTransform(scrollYProgress, [0, 1], [0, -size.distance]), { stiffness: 220, damping: 36, mass: 0.5 })
 
   function step(direction: 1 | -1) {
     const card = track.current?.firstElementChild
