@@ -2482,5 +2482,323 @@
       "play": "映像を再生",
       "pause": "映像を止める"
     }
+  },
+  "landing": {
+    "hero": {
+      "title1": "言いたかったことが、",
+      "title2": "英語で言えた。",
+      "lead": "まずはAIを相手に、気がねなく練習。慣れてきたら、講師との会話へ。あなたのレベルから始める英会話です。",
+      "cta": "無料で始める",
+      "secondaryCta": "料金を見る"
+    },
+    "bridge": {
+      "pick": "場面を選ぶ",
+      "think": "頭の中",
+      "say": "英語にすると",
+      "scenes": {
+        "meeting": {
+          "label": "会議で",
+          "think": "少し持ち帰って、考えさせてください。",
+          "say": "Let me take this back and think it over.",
+          "photo": "同僚と話しながら、考えている人"
+        },
+        "travel": {
+          "label": "旅先で",
+          "think": "少し早めに、チェックインできますか？",
+          "say": "Could I check in a little early?",
+          "photo": "ホテルのフロントで話す人"
+        },
+        "smallTalk": {
+          "label": "雑談で",
+          "think": "それ、もっと聞きたい！",
+          "say": "I'd love to hear more about that.",
+          "photo": "外で話すふたり"
+        }
+      }
+    },
+    "gap": {
+      "title": "知っているのに、出てこない。",
+      "body": "単語も文法も習ってきた。それでも会話で止まるのは、とっさに口に出す練習が足りないからです。",
+      "ask": "How was your weekend?",
+      "silence": "5秒の沈黙",
+      "thoughts": {
+        "1": "楽しかった… fun？ funny？",
+        "2": "家族で温泉に行って…",
+        "3": "“温泉”って、なんて言う？"
+      },
+      "answer": "It was… good.",
+      "meant": "本当は、こう言いたかった。",
+      "full": "I went to a hot spring with my family. It was so relaxing.",
+      "example": "会話の例"
+    },
+    "practice": {
+      "title": "間違えても、会話は止まらない。",
+      "body": "AIが相手役になって、あなたのレベルに合わせて話します。不自然な言い方は、日本語の説明つきでその場で直ります。",
+      "scenariosTitle": "練習できる場面",
+      "scenarios": "レストラン、面接、空港、会議、雑談、病院、買い物、ホテル、電話。自分で決めたテーマでも話せます。",
+      "panelTitle": "会議の練習",
+      "example": "表示例",
+      "ask": "Do you think we can finish the report by Friday?",
+      "choose": "あなたなら、どちらで返しますか？",
+      "a": "I think it is difficult a little.",
+      "b": "Sorry, I think we need more time.",
+      "fixLabel": "直すと",
+      "fixBefore": "difficult a little",
+      "fixAfter": "a little difficult",
+      "fixWhy": "a little は形容詞の前に置きます。",
+      "okLabel": "自然な言い方です",
+      "okWhy": "直すところがなければ、そのまま会話が続きます。",
+      "reply": "I see. How much more time do you need?",
+      "again": "もう一方でも返してみる"
+    },
+    "voice": {
+      "title": "苦手な音がわかる。だから直せる。",
+      "body": "声で話す練習では、発音を音ごとに採点します。たまった記録から、日本語話者がつまずきやすい音を見つけます。",
+      "plan": "AI音声はProとPremiumで使えます。",
+      "pick": "色のついた音を選ぶと、コツが出ます。",
+      "example": "表示例。映像はイメージです。",
+      "score": "スコア",
+      "sounds": {
+        "r": {
+          "tip": "舌先をどこにもつけずに、少し後ろへ引きます。"
+        },
+        "l": {
+          "tip": "舌先を上の前歯の裏につけたまま、声を出します。"
+        },
+        "th": {
+          "tip": "舌先を上下の歯で軽くはさみ、すきまから息を出します。"
+        }
+      },
+      "clip": "ヘッドセットをつけて話す人"
+    },
+    "levels": {
+      "title": "今のレベルから、次のひと言へ。",
+      "body": "CEFRのA1からC2まで。レベルを選ぶと、その頃に言えるようになりたい一文が見られます。",
+      "group": "レベルを選ぶ",
+      "courseLabel": "学び方",
+      "items": {
+        "A1": {
+          "can": "自分のことを短く伝える",
+          "say": "My name is Yuki. I live in Osaka.",
+          "course": "コース「英語の基礎」"
+        },
+        "A2": {
+          "can": "店や駅で用件を伝える",
+          "say": "Can I change my order, please?",
+          "course": "コース「日常会話」"
+        },
+        "B1": {
+          "can": "理由をつけて説明する",
+          "say": "I missed the train, so I'll be ten minutes late.",
+          "course": "コース「TOEIC対策」"
+        },
+        "B2": {
+          "can": "相手を受け止めて、意見を言う",
+          "say": "I see your point, but the deadline worries me.",
+          "course": "AI会話と講師レッスン"
+        },
+        "C1": {
+          "can": "条件を整理して提案する",
+          "say": "If we cut one feature now, we protect the launch.",
+          "course": "AI会話と講師レッスン"
+        },
+        "C2": {
+          "can": "含みのある言い方を使い分ける",
+          "say": "It's not that I disagree. I'd just frame it differently.",
+          "course": "AI会話と講師レッスン"
+        }
+      }
+    },
+    "lesson": {
+      "title": "練習のつまずきを、講師が引き継ぐ。",
+      "body": "AIとの会話で直された表現は、レッスンの前に講師へ渡せます。初回から、あなたに必要な話ができます。",
+      "phases": {
+        "before": {
+          "when": "レッスン前",
+          "title": "話したいことを渡す",
+          "body": "AI会話の記録から、テーマと単語と目標をまとめます。"
+        },
+        "during": {
+          "when": "25分または50分",
+          "title": "ビデオで1対1",
+          "body": "話しながら、チャットと共有ノートに表現を残せます。"
+        },
+        "after": {
+          "when": "レッスン後",
+          "title": "ノートで復習する",
+          "body": "レッスンのまとめを見返して、次の予約へつなげます。"
+        }
+      },
+      "mock": {
+        "example": "レッスン画面の例。映像と写真はイメージです。",
+        "tutor": "講師",
+        "you": "あなた",
+        "notes": "共有ノート",
+        "note1": "a little + 形容詞",
+        "note2": "take it back = 持ち帰る",
+        "note3": "次回：理由をつけて断る",
+        "speaking": "Can you say that another way?",
+        "tutorClip": "画面ごしに説明する講師",
+        "learnerPhoto": "画面に向かう学習者"
+      },
+      "cta": "講師レッスンについて"
+    },
+    "progress": {
+      "title": "話した日が、つながっていく。",
+      "body": "続けた日数と5つの力を記録します。どこが伸びて、どこで止まっているかを見て、次の練習を決められます。",
+      "example": "表示例",
+      "week": "今週の練習",
+      "weekSummary": "7日のうち5日",
+      "days": {
+        "mon": "月",
+        "tue": "火",
+        "wed": "水",
+        "thu": "木",
+        "fri": "金",
+        "sat": "土",
+        "sun": "日"
+      },
+      "practised": "練習した",
+      "rest": "休み",
+      "skillsTitle": "5つの力",
+      "skills": {
+        "grammar": "文法",
+        "vocabulary": "語彙",
+        "listening": "リスニング",
+        "pronunciation": "発音",
+        "fluency": "流暢さ"
+      }
+    },
+    "plans": {
+      "title": "無料で始めて、必要になったら広げる。",
+      "body": "登録はメールアドレスだけ。クレジットカードはいりません。",
+      "link": "料金の詳細を見る"
+    },
+    "faq": {
+      "title": "よくある質問",
+      "q1": "英語がほとんど話せなくても大丈夫ですか？",
+      "a1": "はい。A1のあいさつや自己紹介から始められます。AIはあなたのレベルに合わせて言葉を選びます。",
+      "q2": "無料プランでは何ができますか？",
+      "a2": "AIチャットを1日3回まで使えます。登録にクレジットカードはいりません。",
+      "q3": "AIの直し方は変えられますか？",
+      "a3": "はい。大きな間違いだけ直すか、細かいところまで全部直すかを設定で選べます。話し方の雰囲気も選べます。",
+      "q4": "予約したレッスンはキャンセルできますか？",
+      "a4": "できます。開始の24時間前までなら、レッスンのクレジットが戻ります。",
+      "q5": "TOEICの対策もできますか？",
+      "a5": "TOEIC対策コースがあります。レベルの目安はB1です。"
+    },
+    "closing": {
+      "title1": "最初のひと言は、",
+      "title2": "今日でいい。",
+      "cta": "無料で始める",
+      "note": "クレジットカードはいりません。"
+    },
+    "footer": {
+      "copyright": "© 2026 Blue Connect Eikaiwa",
+      "label": "フッター"
+    },
+    "clip": {
+      "play": "映像を再生",
+      "pause": "映像を止める"
+    }
+  },
+  "coursesPage": {
+    "title": "会話につながる順番で学ぶ。",
+    "subtitle": "読んで、選んで、並べて、声に出す。レベルに合ったコースで、使える形を増やします。",
+    "cta": "無料で始める",
+    "list": {
+      "title": "いま学べるコース",
+      "empty": "公開中のコースはまだありません。",
+      "failed": "コースを読み込めませんでした。時間をおいて、もう一度開いてください。"
+    },
+    "try": {
+      "title": "一問、解いてみる。",
+      "body": "語を選んで、文を完成させてください。",
+      "prompt": "電車に乗り遅れたので、遅れます。",
+      "label": "並べ替えの例題",
+      "answer": "あなたの答え",
+      "words": "使う語",
+      "reset": "やり直す",
+      "correct": "正解です。",
+      "wrong": "もう少しです。語順を見直してみましょう。"
+    },
+    "kinds": {
+      "title": "問題の形が変わるから、同じ表現が身につく。",
+      "input": "わかるようになる",
+      "inputList": "選択問題、穴埋め、組み合わせ",
+      "output": "言えるようになる",
+      "outputList": "並べ替え、自由回答、録音、会話"
+    }
+  },
+  "exercises": {
+    "kinds": {
+      "multiple_choice": "選択問題",
+      "fill_blank": "穴埋め",
+      "matching": "組み合わせ",
+      "reorder": "並べ替え",
+      "free_response": "記述",
+      "comprehension": "リスニング",
+      "dictation": "書き取り",
+      "conversation": "会話"
+    },
+    "check": "回答する",
+    "retry": "もう一度",
+    "hint": "ヒント（残り{count}回）",
+    "cap": "この問題で取れる点は、最高{max}%になりました。",
+    "removed": "ヒントで消えた選択肢",
+    "timeLeft": "残り時間",
+    "correct": "正解です",
+    "wrong": "不正解です",
+    "partial": "{total}個のうち{correct}個が正解です",
+    "correctAnswer": "正しい答え",
+    "correctOrder": "正しい順番",
+    "explanation": "解説",
+    "saveFailed": "結果を保存できませんでした。",
+    "words": "使う言葉",
+    "gap": "空欄{number}",
+    "clearGap": "空欄{number}を消す",
+    "reorderHelp": "矢印で動かすか、2つ選ぶと入れ替わります。",
+    "moveUp": "「{item}」を上へ",
+    "moveDown": "「{item}」を下へ",
+    "matchHelp": "左を選んでから、合うものを右から選びます。",
+    "pair": "組{number}",
+    "play": "音声を聞く",
+    "playAgain": "もう一度聞く",
+    "playing": "再生中",
+    "played": "再生回数: {count}",
+    "listenFirst": "音声を聞いてから答えてください。",
+    "noAudio": "この問題の音声が見つかりません。",
+    "audioFailed": "音声を再生できませんでした。もう一度お試しください。",
+    "dictationPlaceholder": "聞こえた英語を書いてください",
+    "compared": "下線の言葉が、合っていなかったところです。",
+    "scored": "{score}%でした",
+    "aiMarked": "AIが採点します",
+    "answerPlaceholder": "英語で答えを書いてください",
+    "marking": "採点しています",
+    "markFailed": "採点できませんでした。もう一度お試しください。",
+    "good": "よくできました",
+    "close": "もう少しです",
+    "low": "もう一度やってみましょう",
+    "yourAnswer": "あなたの答え",
+    "corrected": "直した文",
+    "fixes": "直したところ",
+    "becomes": "から",
+    "errorTypes": {
+      "grammar": "文法",
+      "vocabulary": "語彙",
+      "usage": "使い方"
+    },
+    "feedback": "コメント",
+    "targetWords": "使ってみる言葉",
+    "turns": "{max}回のうち{count}回",
+    "start": "最初のメッセージを送って、会話を始めましょう。",
+    "messagePlaceholder": "英語でメッセージを書く",
+    "send": "送信",
+    "replying": "返信を書いています",
+    "replyFailed": "返信が届きませんでした。もう一度送ってください。",
+    "wordsUsed": "{total}語のうち{used}語を使いました",
+    "notUsed": "使わなかった言葉",
+    "used": "使いました",
+    "unsupported": "この形式の問題には、まだ対応していません。"
   }
 }

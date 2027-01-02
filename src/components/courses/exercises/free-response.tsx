@@ -1,14 +1,12 @@
 'use client'
 
 import { useState, useRef } from 'react'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
-import { CheckCircle, XCircle, Loader2, Sparkles } from 'lucide-react'
-import { toast } from 'sonner'
 import { submitExerciseAttempt } from '@/lib/actions/exercises'
 import type { CourseExercise } from '@/lib/types/database'
+import { ErrorNote, ExerciseCard, Feedback, Labelled, exerciseText } from './exercise-parts'
 
 interface FreeResponseProps {
   exercise: CourseExercise
@@ -67,17 +65,14 @@ function renderStars(score: number) {
 }
 
 export function FreeResponse({ exercise, locale, testMode: _testMode, onComplete }: FreeResponseProps) {
-  const question =
-    locale === 'ja' ? exercise.question_ja || exercise.question : exercise.question
-  const explanation =
-    locale === 'ja'
-      ? exercise.explanation_ja || exercise.explanation
-      : exercise.explanation
+  const t = useTranslations('exercises')
+  const { question, explanation } = exerciseText(exercise, locale)
 
   const [answer, setAnswer] = useState('')
   const [grading, setGrading] = useState(false)
   const [result, setResult] = useState<GradeResult | null>(null)
   const [completed, setCompleted] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const startTimeRef = useRef(Date.now())
 
@@ -85,6 +80,7 @@ export function FreeResponse({ exercise, locale, testMode: _testMode, onComplete
     if (!answer.trim()) return
 
     setGrading(true)
+    setError(null)
 
     try {
       const response = await fetch('/api/ai/grade', {
@@ -105,14 +101,6 @@ export function FreeResponse({ exercise, locale, testMode: _testMode, onComplete
       const gradeResult: GradeResult = await response.json()
       setResult(gradeResult)
 
-      if (gradeResult.score >= 70) {
-        toast.success('よくできました!')
-      } else if (gradeResult.score >= 50) {
-        toast.info('もう少しです!')
-      } else {
-        toast.error('もう一度挑戦しましょう')
-      }
-
       if (!completed) {
         setCompleted(true)
         const timeSpent = Math.round((Date.now() - startTimeRef.current) / 1000)
@@ -130,13 +118,13 @@ export function FreeResponse({ exercise, locale, testMode: _testMode, onComplete
         })
 
         if (submitResult.error) {
-          toast.error('保存に失敗しました')
+          setError(t('saveFailed'))
         }
 
         onComplete(gradeResult.score)
       }
     } catch {
-      toast.error('採点に失敗しました。もう一度お試しください。')
+      setError(t('markFailed'))
     } finally {
       setGrading(false)
     }
@@ -145,146 +133,80 @@ export function FreeResponse({ exercise, locale, testMode: _testMode, onComplete
   function handleRetry() {
     setAnswer('')
     setResult(null)
+    setError(null)
     startTimeRef.current = Date.now()
   }
 
+  const feedback = result && ((locale === 'ja' && result.feedback_ja) || result.feedback)
+
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center gap-2">
-          <Badge variant="outline">Free Response</Badge>
-          <Badge variant="secondary" className="gap-1">
-            <Sparkles className="h-3 w-3" />
-            AI採点
-          </Badge>
-          {result && (
-            result.score >= 70 ? (
-              <Badge className="bg-success">
-                <CheckCircle className="mr-1 h-3 w-3" /> 合格
-              </Badge>
-            ) : (
-              <Badge variant="destructive">
-                <XCircle className="mr-1 h-3 w-3" /> 再挑戦
-              </Badge>
-            )
+    <ExerciseCard kind={t('kinds.free_response')} question={question} aside={<span>{t('aiMarked')}</span>}>
+      {!result && (
+        <Textarea
+          value={answer}
+          onChange={(e) => setAnswer(e.target.value)}
+          placeholder={t('answerPlaceholder')}
+          aria-label={t('yourAnswer')}
+          rows={5}
+          disabled={grading}
+          className="min-h-36 resize-none rounded-2xl px-4 py-3 text-base md:text-base"
+        />
+      )}
+
+      <Feedback
+        show={result !== null}
+        tone={!result || result.score < 50 ? 'bad' : result.score >= 70 ? 'good' : 'partial'}
+        title={
+          result
+            ? `${t(result.score >= 70 ? 'good' : result.score >= 50 ? 'close' : 'low')}  ${result.score} / 100`
+            : ''
+        }
+        explanation={explanation}
+      />
+
+      {result && (
+        <div className="space-y-5">
+          <Labelled label={t('yourAnswer')}>{answer}</Labelled>
+          <Labelled label={t('corrected')}>
+            <span className="font-medium">{result.corrected}</span>
+          </Labelled>
+          {result.errors.length > 0 && (
+            <Labelled label={t('fixes')}>
+              <ul className="divide-y divide-border border-y border-border">
+                {result.errors.map((item, i) => (
+                  <li key={i} className="py-3">
+                    <p>
+                      <del className="text-destructive">{item.original}</del>
+                      <span aria-hidden> → </span>
+                      <ins className="font-medium no-underline">{item.corrected}</ins>
+                    </p>
+                    {t.has(`errorTypes.${item.type}`) && (
+                      <p className="text-[0.9375rem] text-muted-foreground">{t(`errorTypes.${item.type}`)}</p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </Labelled>
           )}
+          <Labelled label={t('feedback')}>
+            {feedback}
+            {/* The marker writes its praise in Japanese only. */}
+            {locale === 'ja' && result.praise && <p className="mt-2">{result.praise}</p>}
+          </Labelled>
         </div>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        {/* Question */}
-        <p className="text-base font-medium">{question}</p>
+      )}
 
-        {/* Textarea for answer */}
-        {!result && (
-          <>
-            <Textarea
-              value={answer}
-              onChange={(e) => setAnswer(e.target.value)}
-              placeholder={locale === 'ja' ? '英語で回答を入力してください...' : 'Type your answer in English...'}
-              rows={5}
-              disabled={grading}
-              className="resize-none"
-            />
+      {error && <ErrorNote>{error}</ErrorNote>}
 
-            <Button onClick={handleSubmit} disabled={!answer.trim() || grading}>
-              {grading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  AIが採点中...
-                </>
-              ) : (
-                '回答する'
-              )}
-            </Button>
-          </>
-        )}
-
-        {/* Grading results */}
-        {result && (
-          <div className="space-y-4">
-            {/* Score */}
-            <div className={`rounded-lg border p-4 ${getScoreBg(result.score)}`}>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-muted-foreground">スコア</p>
-                  <p className={`text-3xl font-bold ${getScoreColor(result.score)}`}>
-                    {result.score}/100
-                  </p>
-                </div>
-                <div className="text-2xl">
-                  {renderStars(result.score)}
-                </div>
-              </div>
-            </div>
-
-            {/* Corrected version */}
-            <div className="rounded-lg border p-4 space-y-2">
-              <p className="text-sm font-medium text-muted-foreground">修正版:</p>
-              <div className="space-y-1">
-                <p className="text-sm line-through text-destructive">
-                  {answer}
-                </p>
-                <p className="text-sm text-success">
-                  {result.corrected}
-                </p>
-              </div>
-            </div>
-
-            {/* Error list */}
-            {result.errors.length > 0 && (
-              <div className="rounded-lg border p-4 space-y-2">
-                <p className="text-sm font-medium text-muted-foreground">エラー:</p>
-                <ul className="space-y-2">
-                  {result.errors.map((error, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm">
-                      <Badge variant={getErrorBadgeVariant(error.type)} className="text-xs shrink-0 mt-0.5">
-                        {error.type}
-                      </Badge>
-                      <span>
-                        <span className="line-through text-destructive">
-                          {error.original}
-                        </span>
-                        {' → '}
-                        <span className="text-success font-medium">
-                          {error.corrected}
-                        </span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* Feedback */}
-            <div className="rounded-lg bg-muted p-4 text-sm space-y-2">
-              <p className="font-medium">フィードバック:</p>
-              <p>{result.feedback_ja || result.feedback}</p>
-            </div>
-
-            {/* Praise */}
-            {result.praise && (
-              <div className="rounded-lg border border-border bg-accent p-4 text-sm">
-                <p className="font-medium text-primary">
-                  {result.praise}
-                </p>
-              </div>
-            )}
-
-            {/* Explanation */}
-            {explanation && (
-              <div className="rounded-lg bg-muted p-4 text-sm">
-                <p className="font-medium">解説:</p>
-                <p>{explanation}</p>
-              </div>
-            )}
-
-            {/* Retry button */}
-            <Button variant="outline" onClick={handleRetry}>
-              もう一度
-            </Button>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+      {result ? (
+        <Button size="xl" variant="outline" onClick={handleRetry}>
+          {t('retry')}
+        </Button>
+      ) : (
+        <Button size="xl" onClick={handleSubmit} disabled={!answer.trim() || grading}>
+          {grading ? t('marking') : t('check')}
+        </Button>
+      )}
+    </ExerciseCard>
   )
 }

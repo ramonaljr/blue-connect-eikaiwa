@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import type { CourseExercise } from '@/lib/types/database'
 import { MultipleChoice } from './exercises/multiple-choice'
 import { FillBlank } from './exercises/fill-blank'
@@ -17,6 +18,7 @@ interface ExerciseRendererProps {
 }
 
 export function ExerciseRenderer({ exercise, locale, testMode, onComplete }: ExerciseRendererProps) {
+  const t = useTranslations('exercises')
   switch (exercise.type) {
     case 'multiple_choice':
       return <MultipleChoice exercise={exercise} locale={locale} testMode={testMode} onComplete={onComplete} />
@@ -34,9 +36,9 @@ export function ExerciseRenderer({ exercise, locale, testMode, onComplete }: Exe
       return <Reorder exercise={exercise} locale={locale} testMode={testMode} onComplete={onComplete} />
     default:
       return (
-        <div className="rounded-lg border p-6 text-center text-muted-foreground">
-          この練習問題タイプ（{exercise.type}）は近日公開予定です
-        </div>
+        <p className="rounded-[2rem] bg-secondary px-6 py-10 text-base text-muted-foreground">
+          {t('unsupported')}
+        </p>
       )
   }
 }

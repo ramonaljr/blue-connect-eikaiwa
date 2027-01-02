@@ -1,14 +1,20 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { Lightbulb } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { CheckCircle, XCircle, Lightbulb, Timer, RotateCcw } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { toast } from 'sonner'
 import { submitExerciseAttempt } from '@/lib/actions/exercises'
 import type { CourseExercise } from '@/lib/types/database'
+import {
+  Countdown,
+  ErrorNote,
+  ExerciseCard,
+  Feedback,
+  OptionButton,
+  exerciseText,
+  type OptionState,
+} from './exercise-parts'
 
 interface MultipleChoiceProps {
   exercise: CourseExercise
@@ -18,6 +24,7 @@ interface MultipleChoiceProps {
 }
 
 export function MultipleChoice({ exercise, locale, testMode, onComplete }: MultipleChoiceProps) {
+  const t = useTranslations('exercises')
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
   const [isCorrect, setIsCorrect] = useState(false)
@@ -28,16 +35,12 @@ export function MultipleChoice({ exercise, locale, testMode, onComplete }: Multi
     exercise.time_limit_seconds ?? null
   )
   const [completed, setCompleted] = useState(false)
+  const [saveFailed, setSaveFailed] = useState(false)
 
   const startTimeRef = useRef(Date.now())
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
-  const question =
-    locale === 'ja' ? exercise.question_ja || exercise.question : exercise.question
-  const explanation =
-    locale === 'ja'
-      ? exercise.explanation_ja || exercise.explanation
-      : exercise.explanation
+  const { question, explanation } = exerciseText(exercise, locale)
   const options = exercise.options as string[]
 
   const calculateScore = useCallback(
@@ -71,7 +74,7 @@ export function MultipleChoice({ exercise, locale, testMode, onComplete }: Multi
       })
 
       if (result.error) {
-        toast.error('保存に失敗しました')
+        setSaveFailed(true)
       }
 
       onComplete(score)
@@ -118,16 +121,9 @@ export function MultipleChoice({ exercise, locale, testMode, onComplete }: Multi
     const score = calculateScore(correct)
 
     if (correct) {
-      toast.success('正解!')
-    } else if (attemptCount < maxAttempts) {
-      toast.error('不正解')
-    } else {
-      toast.error('不正解')
-      void finalizeSubmission(0)
-    }
-
-    if (correct) {
       void finalizeSubmission(score)
+    } else if (attemptCount >= maxAttempts) {
+      void finalizeSubmission(0)
     }
   }
 
@@ -157,117 +153,68 @@ export function MultipleChoice({ exercise, locale, testMode, onComplete }: Multi
     if (selectedAnswer === toEliminate) {
       setSelectedAnswer(null)
     }
-
-    const maxAfterHint = hintsUsed === 0 ? 70 : 40
-    toast.info(`ヒント使用 (最大スコア: ${maxAfterHint}%)`)
   }
 
-  function formatTime(seconds: number) {
-    const m = Math.floor(seconds / 60)
-    const s = seconds % 60
-    return `${m}:${s.toString().padStart(2, '0')}`
+  function optionState(option: string): OptionState {
+    if (submitted && option.toLowerCase() === exercise.correct_answer.toLowerCase()) return 'correct'
+    if (submitted && option === selectedAnswer) return 'wrong'
+    if (eliminatedOptions.includes(option)) return 'removed'
+    return option === selectedAnswer ? 'selected' : 'idle'
   }
+
+  const bestPossible = calculateScore(true)
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Badge variant="outline">Multiple Choice</Badge>
-            {submitted &&
-              (isCorrect ? (
-                <Badge className="bg-success">
-                  <CheckCircle className="mr-1 h-3 w-3" /> 正解!
-                </Badge>
-              ) : (
-                <Badge variant="destructive">
-                  <XCircle className="mr-1 h-3 w-3" /> 不正解
-                </Badge>
-              ))}
-          </div>
-          <div className="flex items-center gap-2">
-            {!submitted && !completed && maxHints > 0 && hintsUsed < maxHints && (
-              <Button variant="ghost" size="sm" onClick={handleHint}>
-                <Lightbulb className="mr-1 h-4 w-4" />
-                ヒントを見る ({maxHints - hintsUsed})
-              </Button>
-            )}
-            {timeRemaining !== null && (
-              <Badge
-                variant={timeRemaining <= 10 ? 'destructive' : 'secondary'}
-                className="tabular-nums"
-              >
-                <Timer className="mr-1 h-3 w-3" />
-                {formatTime(timeRemaining)}
-              </Badge>
-            )}
-          </div>
-        </div>
-        <p className="text-base font-semibold pt-2">{question}</p>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="space-y-2">
-          {options.map((option, i) => {
-            const isEliminated = eliminatedOptions.includes(option)
-            const isSelected = selectedAnswer === option
-            const isCorrectAnswer =
-              option.toLowerCase() === exercise.correct_answer.toLowerCase()
-
-            return (
-              <button
-                key={i}
-                onClick={() =>
-                  !submitted && !isEliminated && setSelectedAnswer(option)
-                }
-                disabled={submitted || isEliminated}
-                className={cn(
-                  'w-full rounded-lg border p-3 text-left text-sm transition-colors',
-                  isEliminated && 'opacity-50 line-through cursor-not-allowed',
-                  !submitted &&
-                    !isEliminated &&
-                    !isSelected &&
-                    'hover:bg-muted',
-                  !submitted && isSelected && 'border-primary bg-primary/10',
-                  submitted &&
-                    isCorrectAnswer &&
-                    'border-success bg-success/10',
-                  submitted &&
-                    isSelected &&
-                    !isCorrectAnswer &&
-                    'border-destructive bg-destructive/10 '
-                )}
-              >
-                {option}
-              </button>
-            )
-          })}
-        </div>
-
-        <div className="flex gap-2">
-          {!submitted && !completed && (
-            <Button
-              onClick={handleSubmit}
-              disabled={!selectedAnswer}
-            >
-              回答する
+    <ExerciseCard
+      kind={t('kinds.multiple_choice')}
+      question={question}
+      aside={
+        <>
+          {!submitted && !completed && hintsUsed < maxHints && (
+            <Button variant="ghost" size="lg" className="text-base text-foreground" onClick={handleHint}>
+              <Lightbulb className="size-5" />
+              {t('hint', { count: maxHints - hintsUsed })}
             </Button>
           )}
+          {timeRemaining !== null && <Countdown seconds={timeRemaining} />}
+        </>
+      }
+    >
+      <div className="grid gap-2.5">
+        {options.map((option, i) => (
+          <OptionButton
+            key={i}
+            state={optionState(option)}
+            disabled={submitted || eliminatedOptions.includes(option)}
+            onClick={() => setSelectedAnswer(option)}
+          >
+            {option}
+          </OptionButton>
+        ))}
+      </div>
 
-          {submitted && !isCorrect && !completed && attemptCount < maxAttempts && (
-            <Button variant="outline" onClick={handleRetry}>
-              <RotateCcw className="mr-1 h-4 w-4" />
-              もう一度
-            </Button>
-          )}
-        </div>
+      {!submitted && bestPossible < 100 && (
+        <p className="text-base text-muted-foreground">{t('cap', { max: bestPossible })}</p>
+      )}
 
-        {submitted && explanation && !testMode && (
-          <div className="rounded-lg bg-muted p-4 text-sm">
-            <p className="font-medium">解説:</p>
-            <p>{explanation}</p>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+      <Feedback
+        show={submitted}
+        tone={isCorrect ? 'good' : 'bad'}
+        title={isCorrect ? t('correct') : t('wrong')}
+        explanation={testMode ? null : explanation}
+      />
+      {saveFailed && <ErrorNote>{t('saveFailed')}</ErrorNote>}
+
+      {!submitted && !completed && (
+        <Button size="xl" onClick={handleSubmit} disabled={!selectedAnswer}>
+          {t('check')}
+        </Button>
+      )}
+      {submitted && !isCorrect && !completed && attemptCount < maxAttempts && (
+        <Button size="xl" onClick={handleRetry}>
+          {t('retry')}
+        </Button>
+      )}
+    </ExerciseCard>
   )
 }

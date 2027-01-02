@@ -1,15 +1,14 @@
 'use client'
 
 import { useState, useRef, useCallback, useEffect } from 'react'
+import { X } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { CheckCircle, XCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { toast } from 'sonner'
 import { submitExerciseAttempt } from '@/lib/actions/exercises'
 import type { CourseExercise } from '@/lib/types/database'
+import { ErrorNote, ExerciseCard, Feedback, exerciseText } from './exercise-parts'
 
 interface FillBlankProps {
   exercise: CourseExercise
@@ -19,12 +18,8 @@ interface FillBlankProps {
 }
 
 export function FillBlank({ exercise, locale, testMode: _testMode, onComplete }: FillBlankProps) {
-  const question =
-    locale === 'ja' ? exercise.question_ja || exercise.question : exercise.question
-  const explanation =
-    locale === 'ja'
-      ? exercise.explanation_ja || exercise.explanation
-      : exercise.explanation
+  const t = useTranslations('exercises')
+  const { question, explanation } = exerciseText(exercise, locale)
 
   const parts = question.split('___')
   const blankCount = parts.length - 1
@@ -48,6 +43,7 @@ export function FillBlank({ exercise, locale, testMode: _testMode, onComplete }:
   const [blankResults, setBlankResults] = useState<boolean[]>([])
   const [usedWords, setUsedWords] = useState<string[]>([])
   const [completed, setCompleted] = useState(false)
+  const [saveFailed, setSaveFailed] = useState(false)
 
   const startTimeRef = useRef(0)
 
@@ -79,14 +75,6 @@ export function FillBlank({ exercise, locale, testMode: _testMode, onComplete }:
     const correctCount = results.filter(Boolean).length
     const score = Math.round((correctCount / blankCount) * 100)
 
-    if (score === 100) {
-      toast.success('正解!')
-    } else if (score > 0) {
-      toast.info(`${correctCount}/${blankCount} 正解`)
-    } else {
-      toast.error('不正解')
-    }
-
     if (!completed) {
       setCompleted(true)
       const timeSpent = Math.round((Date.now() - startTimeRef.current) / 1000)
@@ -105,7 +93,7 @@ export function FillBlank({ exercise, locale, testMode: _testMode, onComplete }:
       })
 
       if (result.error) {
-        toast.error('保存に失敗しました')
+        setSaveFailed(true)
       }
 
       onComplete(score)
@@ -144,117 +132,94 @@ export function FillBlank({ exercise, locale, testMode: _testMode, onComplete }:
     inputRefs.current[index]?.focus()
   }
 
+  const correctCount = blankResults.filter(Boolean).length
+  const allCorrect = submitted && correctCount === blankCount
+
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center gap-2">
-          <Badge variant="outline">Fill in the Blank</Badge>
-          {submitted &&
-            (blankResults.every(Boolean) ? (
-              <Badge className="bg-success">
-                <CheckCircle className="mr-1 h-3 w-3" /> 正解!
-              </Badge>
-            ) : (
-              <Badge variant="destructive">
-                <XCircle className="mr-1 h-3 w-3" /> 不正解
-              </Badge>
-            ))}
-        </div>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        {/* Word bank */}
-        {hasWordBank && !submitted && (
-          <div className="flex flex-wrap gap-2 mb-4">
+    <ExerciseCard kind={t('kinds.fill_blank')}>
+      <div className="text-xl leading-[3.25rem] font-bold md:text-2xl md:leading-[3.5rem]">
+        {parts.map((part, i) => (
+          <span key={i}>
+            {part}
+            {i < blankCount &&
+              (submitted ? (
+                <span
+                  className={cn(
+                    'mx-1 rounded-lg px-2.5 py-1',
+                    blankResults[i] ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive line-through'
+                  )}
+                >
+                  {answers[i] || '—'}
+                </span>
+              ) : (
+                <span className="mx-1 inline-flex items-center align-middle">
+                  <Input
+                    ref={(el) => {
+                      inputRefs.current[i] = el
+                    }}
+                    value={answers[i]}
+                    onChange={(e) => updateAnswer(i, e.target.value)}
+                    aria-label={t('gap', { number: i + 1 })}
+                    autoCapitalize="none"
+                    autoComplete="off"
+                    spellCheck={false}
+                    className="h-11 w-36 rounded-xl text-center text-lg font-medium md:text-lg"
+                  />
+                  {hasWordBank && answers[i] && (
+                    <Button
+                      variant="ghost"
+                      size="icon-lg"
+                      onClick={() => clearBlank(i)}
+                      aria-label={t('clearGap', { number: i + 1 })}
+                    >
+                      <X className="size-5" />
+                    </Button>
+                  )}
+                </span>
+              ))}
+          </span>
+        ))}
+      </div>
+
+      {hasWordBank && !submitted && (
+        <div>
+          <p className="text-base text-muted-foreground">{t('words')}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
             {wordBankWords.map((word, i) => (
               <button
                 key={`${word}-${i}`}
+                type="button"
                 onClick={() => fillNextBlank(word)}
                 disabled={usedWords.includes(word)}
-                className={cn(
-                  'rounded-full border px-3 py-1 text-sm transition-colors',
-                  usedWords.includes(word)
-                    ? 'opacity-50 cursor-not-allowed'
-                    : 'hover:bg-muted cursor-pointer'
-                )}
+                className="min-h-11 rounded-full border border-input px-5 text-base font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 enabled:hover:border-primary enabled:hover:bg-accent disabled:border-border disabled:text-muted-foreground disabled:line-through"
               >
                 {word}
               </button>
             ))}
           </div>
-        )}
-
-        {/* Question with inline blanks */}
-        <div className="flex flex-wrap items-center gap-1 text-base leading-loose">
-          {parts.map((part, i) => (
-            <span key={i} className="inline-flex items-center gap-1">
-              <span>{part}</span>
-              {i < blankCount && (
-                <span className="inline-flex items-center gap-1">
-                  {submitted ? (
-                    <span
-                      className={cn(
-                        'inline-block rounded border px-2 py-0.5 text-sm font-medium min-w-[80px] text-center',
-                        blankResults[i]
-                          ? 'border-success bg-success/10 text-success '
-                          : 'border-destructive bg-destructive/10 text-destructive '
-                      )}
-                    >
-                      {answers[i] || '—'}
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1">
-                      <Input
-                        ref={(el) => {
-                          inputRefs.current[i] = el
-                        }}
-                        value={answers[i]}
-                        onChange={(e) => updateAnswer(i, e.target.value)}
-                        className="inline-block w-32 h-8 text-sm text-center"
-                        placeholder="___"
-                        disabled={submitted}
-                      />
-                      {hasWordBank && answers[i] && (
-                        <button
-                          onClick={() => clearBlank(i)}
-                          className="text-xs text-muted-foreground hover:text-foreground"
-                          aria-label="Clear"
-                        >
-                          x
-                        </button>
-                      )}
-                    </span>
-                  )}
-                </span>
-              )}
-            </span>
-          ))}
         </div>
+      )}
 
-        {/* Show correct answers after submission if wrong */}
-        {submitted && !blankResults.every(Boolean) && (
-          <div className="rounded-lg border border-success/40 bg-success/10 p-3 text-sm">
-            <p className="font-medium text-success mb-1">
-              正しい答え:
-            </p>
-            <p className="text-success">
-              {correctAnswers.join(', ')}
-            </p>
-          </div>
-        )}
+      <Feedback
+        show={submitted}
+        tone={allCorrect ? 'good' : correctCount > 0 ? 'partial' : 'bad'}
+        title={
+          allCorrect
+            ? t('correct')
+            : correctCount > 0
+              ? t('partial', { correct: correctCount, total: blankCount })
+              : t('wrong')
+        }
+        answer={allCorrect ? undefined : { label: t('correctAnswer'), text: correctAnswers.join(', ') }}
+        explanation={explanation}
+      />
+      {saveFailed && <ErrorNote>{t('saveFailed')}</ErrorNote>}
 
-        {!submitted && (
-          <Button onClick={handleSubmit} disabled={!allFilled}>
-            回答する
-          </Button>
-        )}
-
-        {submitted && explanation && (
-          <div className="rounded-lg bg-muted p-4 text-sm">
-            <p className="font-medium">解説:</p>
-            <p>{explanation}</p>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+      {!submitted && (
+        <Button size="xl" onClick={handleSubmit} disabled={!allFilled}>
+          {t('check')}
+        </Button>
+      )}
+    </ExerciseCard>
   )
 }

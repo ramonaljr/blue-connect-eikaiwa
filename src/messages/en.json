@@ -2482,5 +2482,323 @@
       "play": "Play video",
       "pause": "Pause video"
     }
+  },
+  "landing": {
+    "hero": {
+      "title1": "Say what you",
+      "title2": "meant to say.",
+      "lead": "Practise with AI first, where mistakes cost nothing. Then take it to a real conversation with a tutor. English that starts at your level.",
+      "cta": "Start free",
+      "secondaryCta": "See pricing"
+    },
+    "bridge": {
+      "pick": "Choose a moment",
+      "think": "In your head",
+      "say": "In English",
+      "scenes": {
+        "meeting": {
+          "label": "In a meeting",
+          "think": "少し持ち帰って、考えさせてください。",
+          "say": "Let me take this back and think it over.",
+          "photo": "A person thinking while talking with colleagues"
+        },
+        "travel": {
+          "label": "On a trip",
+          "think": "少し早めに、チェックインできますか？",
+          "say": "Could I check in a little early?",
+          "photo": "A person talking at a hotel front desk"
+        },
+        "smallTalk": {
+          "label": "Making small talk",
+          "think": "それ、もっと聞きたい！",
+          "say": "I'd love to hear more about that.",
+          "photo": "Two people chatting outdoors"
+        }
+      }
+    },
+    "gap": {
+      "title": "You know it. It just won't come out.",
+      "body": "You've studied the words and the grammar. Conversations still stall because you rarely get to practise saying things on the spot.",
+      "ask": "How was your weekend?",
+      "silence": "5 seconds of silence",
+      "thoughts": {
+        "1": "楽しかった… fun? funny?",
+        "2": "家族で温泉に行って…",
+        "3": "How do you say 温泉?"
+      },
+      "answer": "It was… good.",
+      "meant": "What you wanted to say:",
+      "full": "I went to a hot spring with my family. It was so relaxing.",
+      "example": "Example conversation"
+    },
+    "practice": {
+      "title": "Make a mistake. Keep talking.",
+      "body": "The AI plays the other person and speaks at your level. When something sounds off, it fixes it on the spot and explains why in Japanese.",
+      "scenariosTitle": "Situations you can practise",
+      "scenarios": "Restaurant, job interview, airport, meeting, small talk, doctor, shopping, hotel and phone calls. Or bring your own topic.",
+      "panelTitle": "Meeting practice",
+      "example": "Example",
+      "ask": "Do you think we can finish the report by Friday?",
+      "choose": "Which would you say?",
+      "a": "I think it is difficult a little.",
+      "b": "Sorry, I think we need more time.",
+      "fixLabel": "Better",
+      "fixBefore": "difficult a little",
+      "fixAfter": "a little difficult",
+      "fixWhy": "“A little” goes before the adjective.",
+      "okLabel": "That sounds natural",
+      "okWhy": "With nothing to fix, the conversation simply carries on.",
+      "reply": "I see. How much more time do you need?",
+      "again": "Try the other reply"
+    },
+    "voice": {
+      "title": "Hear which sounds trip you up.",
+      "body": "When you practise out loud, each sound gets its own score. Over time you see the ones Japanese speakers find hardest, and which are yours.",
+      "plan": "AI voice is included in Pro and Premium.",
+      "pick": "Choose a highlighted sound for a tip.",
+      "example": "Example. Stock footage.",
+      "score": "Score",
+      "sounds": {
+        "r": {
+          "tip": "Pull the tongue back slightly and let the tip touch nothing."
+        },
+        "l": {
+          "tip": "Keep the tip of the tongue behind your top front teeth as you voice it."
+        },
+        "th": {
+          "tip": "Rest the tip of the tongue lightly between your teeth and let air through."
+        }
+      },
+      "clip": "A person speaking into a headset"
+    },
+    "levels": {
+      "title": "From where you are to the next sentence.",
+      "body": "CEFR levels A1 to C2. Choose one to see a sentence worth being able to say there.",
+      "group": "Choose a level",
+      "courseLabel": "How you study",
+      "items": {
+        "A1": {
+          "can": "Introduce yourself briefly",
+          "say": "My name is Yuki. I live in Osaka.",
+          "course": "English Foundations course"
+        },
+        "A2": {
+          "can": "Ask for what you need in a shop or station",
+          "say": "Can I change my order, please?",
+          "course": "Daily Conversation course"
+        },
+        "B1": {
+          "can": "Explain and give a reason",
+          "say": "I missed the train, so I'll be ten minutes late.",
+          "course": "TOEIC Preparation course"
+        },
+        "B2": {
+          "can": "Acknowledge a view, then give yours",
+          "say": "I see your point, but the deadline worries me.",
+          "course": "AI practice and tutor lessons"
+        },
+        "C1": {
+          "can": "Weigh conditions and make a proposal",
+          "say": "If we cut one feature now, we protect the launch.",
+          "course": "AI practice and tutor lessons"
+        },
+        "C2": {
+          "can": "Choose wording for what it implies",
+          "say": "It's not that I disagree. I'd just frame it differently.",
+          "course": "AI practice and tutor lessons"
+        }
+      }
+    },
+    "lesson": {
+      "title": "Your tutor picks up where you got stuck.",
+      "body": "Pass the corrections from your AI practice to your tutor before the lesson, so the first one is already about what you need.",
+      "phases": {
+        "before": {
+          "when": "Before",
+          "title": "Hand over what to work on",
+          "body": "Your AI practice becomes a topic, a word list and a goal."
+        },
+        "during": {
+          "when": "25 or 50 minutes",
+          "title": "One to one, on video",
+          "body": "Keep useful phrases in the chat and shared notes while you talk."
+        },
+        "after": {
+          "when": "After",
+          "title": "Review your notes",
+          "body": "Go back over the lesson summary, then book the next one."
+        }
+      },
+      "mock": {
+        "example": "Example lesson screen with stock footage",
+        "tutor": "Tutor",
+        "you": "You",
+        "notes": "Shared notes",
+        "note1": "a little + adjective",
+        "note2": "take it back = 持ち帰る",
+        "note3": "Next: decline with a reason",
+        "speaking": "Can you say that another way?",
+        "tutorClip": "A tutor explaining something on a video call",
+        "learnerPhoto": "A learner at a laptop"
+      },
+      "cta": "About tutor lessons"
+    },
+    "progress": {
+      "title": "The days you speak start to connect.",
+      "body": "See your streak and five skills in one place. Notice what's growing and what has stalled, then choose your next practice.",
+      "example": "Example",
+      "week": "This week",
+      "weekSummary": "5 of 7 days",
+      "days": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat",
+        "sun": "Sun"
+      },
+      "practised": "Practised",
+      "rest": "Rest",
+      "skillsTitle": "Five skills",
+      "skills": {
+        "grammar": "Grammar",
+        "vocabulary": "Vocabulary",
+        "listening": "Listening",
+        "pronunciation": "Pronunciation",
+        "fluency": "Fluency"
+      }
+    },
+    "plans": {
+      "title": "Start free. Add more when you need it.",
+      "body": "Sign up with just an email address. No credit card.",
+      "link": "See full pricing"
+    },
+    "faq": {
+      "title": "Questions people ask",
+      "q1": "Can I join if I barely speak any English?",
+      "a1": "Yes. You can start at A1 with greetings and introductions. The AI chooses its words to match your level.",
+      "q2": "What does the free plan include?",
+      "a2": "Up to three AI chats a day. You don't need a credit card to sign up.",
+      "q3": "Can I change how the AI corrects me?",
+      "a3": "Yes. In settings, choose whether it fixes only big mistakes or every detail. You can choose its personality too.",
+      "q4": "Can I cancel a booked lesson?",
+      "a4": "Yes. Cancel at least 24 hours before it starts and your lesson credit comes back.",
+      "q5": "Can I prepare for TOEIC?",
+      "a5": "There is a TOEIC Preparation course, pitched at around B1."
+    },
+    "closing": {
+      "title1": "Your first sentence",
+      "title2": "can be today.",
+      "cta": "Start free",
+      "note": "No credit card needed."
+    },
+    "footer": {
+      "copyright": "© 2026 Blue Connect Eikaiwa",
+      "label": "Footer"
+    },
+    "clip": {
+      "play": "Play video",
+      "pause": "Pause video"
+    }
+  },
+  "coursesPage": {
+    "title": "Learn it in the order you'll use it.",
+    "subtitle": "Read it, choose it, build it, say it. Courses at your level turn what you know into what you can use.",
+    "cta": "Start free",
+    "list": {
+      "title": "Courses you can take now",
+      "empty": "No courses are published yet.",
+      "failed": "We couldn't load the courses. Please try again in a little while."
+    },
+    "try": {
+      "title": "Try one question.",
+      "body": "Choose the words in order to finish the sentence.",
+      "prompt": "電車に乗り遅れたので、遅れます。",
+      "label": "Example word-order exercise",
+      "answer": "Your answer",
+      "words": "Words to use",
+      "reset": "Start again",
+      "correct": "That's right.",
+      "wrong": "Almost. Take another look at the order."
+    },
+    "kinds": {
+      "title": "Meet the same phrase in different ways, and it stays.",
+      "input": "Understand it",
+      "inputList": "Multiple choice, fill in the blank, matching",
+      "output": "Say it yourself",
+      "outputList": "Word order, free response, recording, conversation"
+    }
+  },
+  "exercises": {
+    "kinds": {
+      "multiple_choice": "Choose the answer",
+      "fill_blank": "Fill the gaps",
+      "matching": "Match the pairs",
+      "reorder": "Put in order",
+      "free_response": "Write an answer",
+      "comprehension": "Listening",
+      "dictation": "Dictation",
+      "conversation": "Conversation"
+    },
+    "check": "Check answer",
+    "retry": "Try again",
+    "hint": "Hint ({count} left)",
+    "cap": "The most you can score on this question is now {max}%.",
+    "removed": "Removed by a hint",
+    "timeLeft": "Time left",
+    "correct": "Correct",
+    "wrong": "Not quite",
+    "partial": "{correct} of {total} correct",
+    "correctAnswer": "Correct answer",
+    "correctOrder": "Correct order",
+    "explanation": "Explanation",
+    "saveFailed": "Couldn't save your result.",
+    "words": "Words to use",
+    "gap": "Gap {number}",
+    "clearGap": "Clear gap {number}",
+    "reorderHelp": "Use the arrows, or pick two lines to swap them.",
+    "moveUp": "Move “{item}” up",
+    "moveDown": "Move “{item}” down",
+    "matchHelp": "Pick one on the left, then its match on the right.",
+    "pair": "Pair {number}",
+    "play": "Play audio",
+    "playAgain": "Play again",
+    "playing": "Playing",
+    "played": "Played {count, plural, one {once} other {# times}}",
+    "listenFirst": "Listen before you answer.",
+    "noAudio": "The audio for this question is missing.",
+    "audioFailed": "Couldn't play the audio. Please try again.",
+    "dictationPlaceholder": "Type what you hear",
+    "compared": "The underlined words are the ones you missed.",
+    "scored": "You scored {score}%",
+    "aiMarked": "Marked by AI",
+    "answerPlaceholder": "Write your answer in English",
+    "marking": "Marking your answer",
+    "markFailed": "Couldn't mark your answer. Please try again.",
+    "good": "Well done",
+    "close": "Nearly there",
+    "low": "Have another go",
+    "yourAnswer": "Your answer",
+    "corrected": "Corrected",
+    "fixes": "What changed",
+    "becomes": "becomes",
+    "errorTypes": {
+      "grammar": "Grammar",
+      "vocabulary": "Vocabulary",
+      "usage": "Usage"
+    },
+    "feedback": "Feedback",
+    "targetWords": "Words to try",
+    "turns": "Turn {count} of {max}",
+    "start": "Send a message to start the conversation.",
+    "messagePlaceholder": "Write a message in English",
+    "send": "Send",
+    "replying": "Writing a reply",
+    "replyFailed": "The reply didn't arrive. Please send another message.",
+    "wordsUsed": "You used {used} of {total} words",
+    "notUsed": "Not used this time",
+    "used": "Used",
+    "unsupported": "This type of question isn't available yet."
   }
 }
